@@ -711,7 +711,7 @@ const medios = [
   ],
   [
     "cocina",
-    "La mesa del comedor",
+    "El comedor y la cocina",
     "Búnker"
   ],
   [
@@ -736,7 +736,22 @@ const medios = [
   ],
   [
     "energia",
-    "Las instalaciones del búnker",
+    "El generador y la batería",
+    "Búnker"
+  ],
+  [
+    "piano",
+    "Un piano junto a la chimenea",
+    "Búnker"
+  ],
+  [
+    "deposito",
+    "El depósito de agua",
+    "Búnker"
+  ],
+  [
+    "banco",
+    "El banco de trabajo",
     "Búnker"
   ],
   [

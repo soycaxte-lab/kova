@@ -3,7 +3,7 @@ const $ = s=>document.querySelector(s);
 const $$ = s=>Array.from(document.querySelectorAll(s));
 const esc = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const icon = name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${iconos[name]}</svg>`;
-const img = (name,alt='',lazy=true)=>`<img src="assets/${name}.webp?v=valle17" alt="${esc(alt)}" ${lazy?'loading="lazy"':''}>`;
+const img = (name,alt='',lazy=true)=>`<img src="assets/${name}.webp?v=kova-refugio2" alt="${esc(alt)}" ${lazy?'loading="lazy"':''}>`;
 const fecha = s=>new Date(s+'T12:00:00').toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'numeric'}).replaceAll(' de ',' ');
 const dialog=$('dialog'), inside=$('#inside');
 $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
@@ -56,45 +56,6 @@ function swipe(el,change){
  },{passive:true});
 }
 swipe($('.stage'),slide);
-
-// El ambiente se sintetiza localmente, sólo al pedirlo. Se suspende al abrir una ventana.
-let ctx,master,sound=false;
-function ambience(){
- ctx=new AudioContext();master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
- const noise=ctx.createBuffer(1,ctx.sampleRate*9,ctx.sampleRate);
- const data=noise.getChannelData(0);
- for(let i=0;i<data.length;i++)data[i]=2*Math.random()-1;
- for(let i=0;i<2;i++){
-  const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
-  src.buffer=noise;src.loop=true;filter.type='lowpass';filter.frequency.value=i?550:230;
-  const lfo=ctx.createOscillator(),amp=ctx.createGain();amp.gain.value=i?220:100;lfo.frequency.value=i ? .102 : .071;
-  gain.gain.value=i ? .087 : .31;
-  lfo.connect(amp).connect(filter.frequency);src.connect(filter).connect(gain).connect(master);src.start(0,i*3);lfo.start();
- }
- for(const f of [73.42,110,146.93,220.3]){
-  const src=ctx.createOscillator(),gain=ctx.createGain();src.frequency.value=f;gain.gain.value=.009;
-  src.connect(gain).connect(master);src.start();
- }
-}
-function syncSound(){
- if(!ctx)return;
- const audible=sound&&!document.hidden&&!dialog.open;
- if(audible)ctx.resume();
- master.gain.setTargetAtTime(audible ? .72 : 0,ctx.currentTime,.18);
-}
-let timer;
-function notice(s){$('#notice').textContent=s;clearTimeout(timer);timer=setTimeout(()=>$('#notice').textContent='',2300)}
-$('.audio').onclick=async e=>{
- const b=e.currentTarget;
- try{
-  if(!ctx)ambience();
-  if(!sound)await ctx.resume();
-  sound=!sound;syncSound();b.innerHTML=icon(sound?'Volume2':'VolumeX');
-  b.setAttribute('aria-pressed',String(sound));b.title=(sound?'Silenciar':'Activar')+' sonido ambiente';
-  notice('Sonido ambiente '+(sound?'activado':'silenciado'));
- }catch{notice('Tu navegador no admite el sonido ambiente.')}
-};
-document.addEventListener('visibilitychange',syncSound);
 
 let full=false;
 const small=matchMedia('(max-width:620px)');
@@ -177,7 +138,7 @@ gallery();
 function modal(cls,html){
  inside.innerHTML=html;dialog.className=cls;
  if(!dialog.open)dialog.showModal();
- dialog.scrollTop=0;syncSound();
+ dialog.scrollTop=0;
  inside.querySelectorAll('audio').forEach(m=>m.onplay=()=>inside.querySelectorAll('audio').forEach(o=>{if(o!==m)o.pause()}));
 }
 function showPhoto(n){
@@ -237,7 +198,7 @@ dialog.addEventListener('click',e=>{
  const r=dialog.getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal();
 });
-dialog.onclose=()=>{if(!dialog.open){inside.replaceChildren();syncSound()}};
+dialog.onclose=()=>{if(!dialog.open){inside.replaceChildren();}};
 window.addEventListener('hashchange',article);
 article();scrollNav();
 function share(){
