@@ -160,11 +160,11 @@ document.addEventListener('keydown',e=>{
 function trailer(play){
  modal('cinema',`<section>
    <div class="modalbar"><h3 id="modalTitle">KOVA · Somos dos</h3><b>Tráiler · 1:01</b></div>
-   <video controls playsinline preload="metadata" aria-label="Tráiler de KOVA · Somos dos" aria-describedby="film-desc" poster="assets/poster-junco.webp" src="assets/valle-trailer.mp4?v=somosdos2">
-    <track kind="captions" src="assets/valle-es.vtt?v=somosdos2" srclang="es" label="Español">
+   <video controls playsinline preload="metadata" aria-label="Tráiler de KOVA · Somos dos" aria-describedby="film-desc" poster="assets/portada-liam.webp" src="assets/valle-trailer.mp4?v=liam1">
+    <track kind="captions" src="assets/valle-es.vtt?v=liam1" srclang="es" label="Español">
    </video>
-   <p id="film-desc" class="sr">Tras el accidente del vuelo 72, una superviviente encuentra a un perro lobo con pañuelo rojo. Juntos cruzan la aldea y el pantano del Junco. Las raíces se agitan, un hongo suelta esporas, una flor se cierra y un cocodrilo abre las fauces. Huyen de la tormenta y se reúnen junto al fuego en el búnker, equipado con filtros, huerto y cocina.</p>
-   <div class="film-actions"><a class="more" href="assets/valle-trailer.mp4?v=somosdos2">Abrir vídeo ${icon('ArrowUpRight')}</a><button class="share" aria-label="Copiar enlace del tráiler" data-film-link>${icon('Link2')}<span>Copiar enlace</span></button></div>
+   <p id="film-desc" class="sr">Liam está solo junto a los restos del vuelo 72. Escucha una llamada por la radio de emergencia del avión y responde al operador. En el campamento conoce a un perro lobo con pañuelo rojo. Juntos cruzan la aldea y el pantano del Junco. Las raíces se agitan, un hongo suelta esporas, una flor se cierra y un cocodrilo abre las fauces. Huyen de la tormenta y se reúnen junto al fuego en el búnker, equipado con filtros, huerto y cocina.</p>
+   <div class="film-actions"><a class="more" href="assets/valle-trailer.mp4?v=liam1">Abrir vídeo ${icon('ArrowUpRight')}</a><button class="share" aria-label="Copiar enlace del tráiler" data-film-link>${icon('Link2')}<span>Copiar enlace</span></button></div>
  </section>`);
  const video=inside.querySelector('video');
  if(play)video.play().catch(()=>{}); // Los controles siguen disponibles si el navegador requiere otro toque.
