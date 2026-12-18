@@ -160,11 +160,11 @@ document.addEventListener('keydown',e=>{
 function trailer(play){
  modal('cinema',`<section>
    <div class="modalbar"><h3 id="modalTitle">KOVA · Somos dos</h3><b>Tráiler · 1:01</b></div>
-   <video controls playsinline preload="metadata" aria-label="Tráiler de KOVA · Somos dos" aria-describedby="film-desc" poster="assets/portada-liam.webp" src="assets/valle-trailer.mp4?v=liam1">
-    <track kind="captions" src="assets/valle-es.vtt?v=liam1" srclang="es" label="Español">
+   <video controls playsinline preload="metadata" aria-label="Tráiler de KOVA · Somos dos" aria-describedby="film-desc" poster="assets/portada-liam.webp" src="assets/valle-trailer.mp4?v=luki1">
+    <track kind="captions" src="assets/valle-es.vtt?v=luki1" srclang="es" label="Español">
    </video>
-   <p id="film-desc" class="sr">Liam está solo junto a los restos del vuelo 72. Escucha una llamada por la radio de emergencia del avión y responde al operador. En el campamento conoce a un perro lobo con pañuelo rojo. Juntos cruzan la aldea y el pantano del Junco. Las raíces se agitan, un hongo suelta esporas, una flor se cierra y un cocodrilo abre las fauces. Huyen de la tormenta y se reúnen junto al fuego en el búnker, equipado con filtros, huerto y cocina.</p>
-   <div class="film-actions"><a class="more" href="assets/valle-trailer.mp4?v=liam1">Abrir vídeo ${icon('ArrowUpRight')}</a><button class="share" aria-label="Copiar enlace del tráiler" data-film-link>${icon('Link2')}<span>Copiar enlace</span></button></div>
+   <p id="film-desc" class="sr">Liam está solo junto a los restos del vuelo 72. Escucha una llamada por la radio de emergencia del avión y responde al operador. En el campamento conoce a Luki, un perro lobo que lleva su nombre en un pañuelo rojo. Juntos cruzan la aldea y el pantano del Junco. Las raíces se agitan, un hongo suelta esporas, una flor se cierra y un cocodrilo abre las fauces. Huyen de la tormenta y se reúnen junto al fuego en el búnker, equipado con filtros, huerto y cocina.</p>
+   <div class="film-actions"><a class="more" href="assets/valle-trailer.mp4?v=luki1">Abrir vídeo ${icon('ArrowUpRight')}</a><button class="share" aria-label="Copiar enlace del tráiler" data-film-link>${icon('Link2')}<span>Copiar enlace</span></button></div>
  </section>`);
  const video=inside.querySelector('video');
  if(play)video.play().catch(()=>{}); // Los controles siguen disponibles si el navegador requiere otro toque.
@@ -228,11 +228,11 @@ function share(){
  const p=entradas.find(x=>location.hash==='#entrada/'+x.id);
  const pub=/^https?:$/.test(location.protocol)&&!/^localhost$|^127\.|^0\.|^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\.|^\[::1\]$|\.local$/i.test(location.hostname);
  const section=$('nav a[aria-current]')?.hash;
- const topic=section==='#beta'?['beta','¿Te gustaría probar KOVA en PC? Únete a la lista para explorar el valle con tu perro lobo y construir tu primer búnker.']:
+ const topic=section==='#beta'?['beta','¿Te gustaría probar KOVA en PC? Únete a la lista para explorar el valle con Luki y construir tu primer búnker.']:
   section==='#ruta'?['roadmap','Descubre qué funciona ya en el valle, qué estamos probando y qué planeamos para el búnker, HELIOS‑7 y el cooperativo.']:
   section==='#historia'?['historia','El vuelo 72 se parte sobre el valle. Entre los restos del avión y la próxima tormenta, una señal de radio te pone sobre la pista de HELIOS‑7. Descubre la historia.']:null;
  const url=p||!topic?location.href:location.href.split(/[?#]/)[0]+section;
- const msg=p?'KOVA — '+p.titulo+'\n\n'+p.resumen:topic?'KOVA — '+(section==='#beta'?'Beta para PC':section==='#ruta'?'Roadmap':'La historia')+'\n\n'+topic[1]:'KOVA\n\nEntre los pinos del campamento P24 hay un perro lobo. ¿Qué le enseñarías primero? Descubre el valle, el mercado y la vida bajo tierra antes de que llegue la tormenta.\n\n#KOVA #DesarrolloIndie';
+ const msg=p?'KOVA — '+p.titulo+'\n\n'+p.resumen:topic?'KOVA — '+(section==='#beta'?'Beta para PC':section==='#ruta'?'Roadmap':'La historia')+'\n\n'+topic[1]:'KOVA\n\nEntre los pinos del campamento P24 te espera Luki, el perro lobo. ¿Qué le enseñarías primero? Descubre el valle, el mercado y la vida bajo tierra antes de que llegue la tormenta.\n\n#KOVA #DesarrolloIndie';
  modal('share-dialog',`<section class="sharebox"><h3 id="modalTitle">Compartir ${p?'entrada':topic?.[0]||'proyecto'}</h3><p>${pub?'Copia el texto y el enlace para compartirlos.':'Copia el texto para tus redes. Esta vista local no tiene un enlace público.'}</p><textarea id="message" aria-label="Texto para compartir" rows="6">${esc(msg+(pub?'\n\n'+url:''))}</textarea><button class="btn primary" data-action="copiar">${icon('Copy')}Copiar texto</button></section>`);
 }
 document.addEventListener('click',async e=>{
