@@ -32,13 +32,15 @@ const entradas = [
       "Al acercarte al campamento P24, mira alrededor de la fogata. Cuando descubras al perro, abre el mapa con M y busca la huella. Puedes ir a por suministros y volver después.",
       "Acércate con una venda equipada y pulsa E. Luego ofrécele una botella de agua potable y, por último, una conserva, carne cocida o trucha asada. El agua sucia no sirve. Si le das una conserva, te quedas con la lata vacía.",
       "Cuando confíe en ti, caminará a tu lado y echará a correr si te adelantas. Míralo y pulsa E para que se siente y te espere. La huella vuelve a aparecer en el mapa. Regresa junto a él y pulsa E otra vez para que te siga.",
-      "En una prueba individual le pedimos que esperara, guardamos y volvimos a entrar. Allí seguía. Queremos comprobar cómo se desenvuelve en viajes más largos, en las orillas y en los pasillos estrechos del búnker.",
+      "En el pantano del Junco, tu compañero te avisa si hay una planta peligrosa o un cocodrilo cerca. Las huellas rojas señalan el peligro. Cuando veas una dorada, síguela para encontrar recursos. Para pedirle que rastree más lejos, míralo y pulsa Mayús + E mientras te sigue.",
       "Gracias a quienes propusieron esta compañía y la idea de entrenar juntos. ¿Qué le enseñarías primero, a rastrear una prenda de un pasajero o a caminar en silencio cuando hay lobos cerca?"
     ],
     "firma": "5dade496e6b155db0ad9",
     "fotos": [
       "paseo",
-      "espera"
+      "espera",
+      "trote",
+      "rastro"
     ]
   },
   {
@@ -677,6 +679,11 @@ const medios = [
   [
     "trote",
     "Al trote junto al fuego",
+    "Compañero"
+  ],
+  [
+    "rastro",
+    "Tras una pista en el pantano del Junco",
     "Compañero"
   ],
   [

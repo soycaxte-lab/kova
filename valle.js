@@ -3,7 +3,7 @@ const $ = s=>document.querySelector(s);
 const $$ = s=>Array.from(document.querySelectorAll(s));
 const esc = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const icon = name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${iconos[name]}</svg>`;
-const img = (name,alt='',lazy=true)=>`<img src="assets/${name}.webp?v=kova-refugio2" alt="${esc(alt)}" ${lazy?'loading="lazy"':''}>`;
+const img = (name,alt='',lazy=true)=>`<img src="assets/${name}.webp?v=${['paseo','mirada','trote','espera','rastro'].includes(name)?'huellas1':'kova-refugio2'}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''}>`;
 const fecha = s=>new Date(s+'T12:00:00').toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'numeric'}).replaceAll(' de ',' ');
 const dialog=$('dialog'), inside=$('#inside');
 $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
@@ -160,7 +160,7 @@ document.addEventListener('keydown',e=>{
 function trailer(play){
  modal('cinema',`<section>
    <div class="modalbar"><h3 id="modalTitle">KOVA</h3><b>Tráiler · 0:50</b></div>
-   <video controls playsinline preload="metadata" aria-label="Tráiler de KOVA · El Valle" aria-describedby="film-desc" poster="assets/paseo.webp" src="assets/valle-trailer.mp4">
+   <video controls playsinline preload="metadata" aria-label="Tráiler de KOVA · El Valle" aria-describedby="film-desc" poster="assets/paseo.webp?v=huellas1" src="assets/valle-trailer.mp4">
     <track kind="captions" src="assets/valle-es.vtt" srclang="es" label="Español">
    </video>
    <p id="film-desc" class="sr">Un explorador y un perro lobo recorren el bosque y visitan el mercado de la aldea. Una tormenta tóxica cubre el valle. Bajo tierra los esperan un huerto y el calor de la chimenea.</p>
