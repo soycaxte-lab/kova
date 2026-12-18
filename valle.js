@@ -201,14 +201,38 @@ dialog.addEventListener('click',e=>{
 dialog.onclose=()=>{if(!dialog.open){inside.replaceChildren();}};
 window.addEventListener('hashchange',article);
 article();scrollNav();
+const betaLink=$('#beta-link');
+// En pantallas pequeñas el formulario incrustado de Google recorta el texto.
+const embedBeta=matchMedia('(min-width: 800px) and (min-height: 530px)');
+function betaMode(){
+ if(embedBeta.matches)betaLink.setAttribute('aria-haspopup','dialog');
+ else betaLink.removeAttribute('aria-haspopup');
+}
+betaMode();
+embedBeta.addEventListener('change',betaMode);
+if(location.hash==='#beta'){
+ document.fonts.ready.then(()=>{
+  if(location.hash==='#beta')$('#beta').scrollIntoView({behavior:'instant'});
+ });
+}
+betaLink.addEventListener('click',e=>{
+ if(!embedBeta.matches||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ const embed=new URL(betaLink.href);
+ embed.searchParams.set('embedded','true');
+ modal('beta-dialog',`<div class="modalbar"><h3 id="modalTitle">Lista de espera</h3>
+ <a class="more" href="${esc(betaLink.href)}" target="_blank" rel="noopener noreferrer">Abrir en Google Forms ${icon('ArrowUpRight')}</a></div>
+ <iframe title="Inscripción a la beta de KOVA" src="${esc(embed.href)}" referrerpolicy="no-referrer"></iframe>`);
+});
 function share(){
  const p=entradas.find(x=>location.hash==='#entrada/'+x.id);
  const pub=/^https?:$/.test(location.protocol)&&!/^localhost$|^127\.|^0\.|^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\.|^\[::1\]$|\.local$/i.test(location.hostname);
  const section=$('nav a[aria-current]')?.hash;
- const topic=section==='#ruta'?['roadmap','Descubre qué funciona ya en el valle, qué estamos probando y qué planeamos para el búnker, HELIOS‑7 y el cooperativo.']:
+ const topic=section==='#beta'?['beta','¿Te gustaría probar KOVA en PC? Únete a la lista para explorar el valle con tu perro lobo y construir tu primer búnker.']:
+  section==='#ruta'?['roadmap','Descubre qué funciona ya en el valle, qué estamos probando y qué planeamos para el búnker, HELIOS‑7 y el cooperativo.']:
   section==='#historia'?['historia','El vuelo 72 se parte sobre el valle. Entre los restos del avión y la próxima tormenta, una señal de radio te pone sobre la pista de HELIOS‑7. Descubre la historia.']:null;
- const url=p||!topic?location.href:location.href.split('#')[0]+section;
- const msg=p?'KOVA — '+p.titulo+'\n\n'+p.resumen:topic?'KOVA — '+(section==='#ruta'?'Roadmap':'La historia')+'\n\n'+topic[1]:'KOVA\n\nEntre los pinos del campamento P24 hay un perro lobo. ¿Qué le enseñarías primero? Descubre el valle, el mercado y la vida bajo tierra antes de que llegue la tormenta.\n\n#KOVA #DesarrolloIndie';
+ const url=p||!topic?location.href:location.href.split(/[?#]/)[0]+section;
+ const msg=p?'KOVA — '+p.titulo+'\n\n'+p.resumen:topic?'KOVA — '+(section==='#beta'?'Beta para PC':section==='#ruta'?'Roadmap':'La historia')+'\n\n'+topic[1]:'KOVA\n\nEntre los pinos del campamento P24 hay un perro lobo. ¿Qué le enseñarías primero? Descubre el valle, el mercado y la vida bajo tierra antes de que llegue la tormenta.\n\n#KOVA #DesarrolloIndie';
  modal('share-dialog',`<section class="sharebox"><h3 id="modalTitle">Compartir ${p?'entrada':topic?.[0]||'proyecto'}</h3><p>${pub?'Copia el texto y el enlace para compartirlos.':'Copia el texto para tus redes. Esta vista local no tiene un enlace público.'}</p><textarea id="message" aria-label="Texto para compartir" rows="6">${esc(msg+(pub?'\n\n'+url:''))}</textarea><button class="btn primary" data-action="copiar">${icon('Copy')}Copiar texto</button></section>`);
 }
 document.addEventListener('click',async e=>{

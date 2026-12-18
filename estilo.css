@@ -257,3 +257,24 @@ audio{width:100%;margin-bottom:18px}
  .brand img{height:36px;width:36px}
  .eyebrow{font-size:11px;letter-spacing:.12em}
 }
+
+/* Inscripciones al campamento P24 */
+#beta{background:#123e34;color:var(--paper);overflow:hidden}
+#beta .wrap{position:relative;isolation:isolate}
+#beta img{position:absolute;z-index:-1;right:-10%;top:-12%;width:72%;height:112%;object-position:62% 36%;mask-image:linear-gradient(90deg,transparent,#000 42%,#000 85%,transparent)}
+.beta-dialog .modalbar{padding:16px 65px 16px 20px;flex-wrap:wrap}
+.beta-dialog iframe{display:block;width:100%;height:min(660px,calc(90dvh - 90px));border:0;background:white}
+.beta-copy{padding:clamp(48px,5vw,76px) 0;width:48%;max-width:550px}
+#beta .meta{color:#ffda92;letter-spacing:.055em}
+#beta h2{margin:15px 0;font-size:clamp(38px,4vw,58px)}
+#beta p{color:#eff4e7;max-width:47ch}
+#beta .btn{margin:25px 0 21px;background:#ffcf78;color:#382610;box-shadow:0 4px #b67830}
+#beta .btn:hover{background:#ffe2a4;transform:translateY(-2px)}
+#beta .btn:focus-visible{outline-color:white;outline-offset:7px}
+#beta .beta-note{font-size:13px;max-width:52ch;color:#c6dfd4}
+@media(max-width:800px){
+ #beta img{position:relative;width:112%;max-width:none;right:6%;margin-top:-6%;height:clamp(240px,58vw,365px);object-position:60% 54%;mask-image:linear-gradient(#000 68%,transparent)}
+ .beta-copy{width:100%;margin:-13px auto 0;padding:0 0 45px;text-align:center}
+ #beta h2,#beta .meta{justify-content:center}
+ #beta p{margin-inline:auto}
+}
