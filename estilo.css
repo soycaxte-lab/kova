@@ -278,3 +278,21 @@ audio{width:100%;margin-bottom:18px}
  #beta h2,#beta .meta{justify-content:center}
  #beta p{margin-inline:auto}
 }
+
+/* Aporte voluntario al proyecto */
+.apoya{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+#apoya h2{margin:15px 0 20px}
+.apoya p{margin:0 0 16px;max-width:52ch}
+.apoya .btn{margin:8px 0 20px}
+.apoya .btn svg{width:19px;height:19px}
+.apoya .apoya-note{font-size:13px;margin:0}
+.apoya-uso{list-style:none;margin:0;padding:6px 28px;background:var(--card);border:1px solid #e6e1d0;border-radius:22px;box-shadow:var(--shade)}
+.apoya-uso li{display:flex;gap:17px;align-items:flex-start;padding:21px 0}
+.apoya-uso li+li{border-top:1px solid var(--line)}
+.apoya-uso svg{width:25px;height:25px;margin-top:2px;color:var(--pine)}
+.apoya-uso h3{font-size:21px;margin-bottom:5px}
+.apoya-uso p{font-size:15px;margin:0}
+@media(max-width:800px){
+ .apoya{grid-template-columns:minmax(0,1fr);gap:28px}
+ .apoya-uso{padding-inline:20px}
+}
