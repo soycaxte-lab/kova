@@ -6,11 +6,14 @@
 !/diario.js
 !/valle.js
 !/iconos.js
+!/crafteo.js
+!/fabricar.js
 !/marca.svg
 !/sierra.svg
 !/assets/
 /assets/*
 !/assets/*.webp
+!/assets/crafteo/
 !/assets/*.jpg
 !/assets/*.mp4
 !/assets/*.mp3

@@ -20,10 +20,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="marca.svg?v=kova1">
 <link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=kova5">
+<link rel="stylesheet" href="estilo.css?v=kova6">
 <script src="iconos.js" defer></script>
 <script src="diario.js?v=kova3" defer></script>
 <script src="valle.js?v=kova9" defer></script>
+<script src="crafteo.js?v=8972dbb" defer></script>
+<script src="fabricar.js?v=kova1" defer></script>
 </head>
 <body>
 <a class="skip" href="#diario">Ir al diario</a>
@@ -31,7 +33,7 @@
  <div class="wrap top">
   <a class="brand" href="#inicio"><img src="marca.svg?v=kova1" width="56" height="40" alt="">KOVA</a>
   <nav aria-label="Secciones" id="links">
-   <a href="#inicio" aria-current="location">Inicio</a><a href="#diario">Diario</a><a href="#ruta">Roadmap</a><a href="#historia">Historia</a><a href="#galeria">Galería</a><a href="#juego">El juego</a><a href="#apoya">Apoyar</a>
+   <a href="#inicio" aria-current="location">Inicio</a><a href="#diario">Diario</a><a href="#ruta">Roadmap</a><a href="#historia">Historia</a><a href="#galeria">Galería</a><a href="#juego">El juego</a><a href="#fabricar">Fabricar</a><a href="#apoya">Apoyar</a>
    <a href="#beta">Beta</a>
   </nav>
   <div class="tools">
@@ -151,6 +153,14 @@
    </div>
    <div id="guide"></div>
   </div>
+ </section>
+ <section id="fabricar" class="wrap block" aria-labelledby="craft-title">
+  <div class="row"><h2 id="craft-title"><i data-icon="Hammer"></i>Qué puedes fabricar</h2><div id="craft-filters" role="group" aria-label="Filtrar recetas"></div></div>
+  <p class="craft-intro">Con lo que recoges en el valle puedes hacer herramientas, muebles, máquinas y comida. Aquí está todo lo que ya se puede fabricar y qué materiales pide.</p>
+  <div class="craft-bar"><label class="craft-find"><span>Buscar una receta</span><input id="craft-search" type="search" placeholder="Busca un objeto o un material" autocomplete="off"></label><span id="craft-count" aria-live="polite"></span></div>
+  <div id="craft" class="grid"></div>
+  <div class="end"><button class="btn outline" id="craft-more" aria-controls="craft" aria-expanded="false"></button></div>
+  <p id="craft-note" class="craft-note">Lista sacada del juego en desarrollo ({fecha}). Puede cambiar, y algunas cosas todavía no están en la beta.</p>
  </section>
  <section id="apoya" class="block" aria-labelledby="apoya-title">
   <div class="wrap apoya">

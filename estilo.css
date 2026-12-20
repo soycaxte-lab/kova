@@ -304,3 +304,32 @@ audio{width:100%;margin-bottom:18px}
 #beta .btn.discord:hover{background:#ffffff1f}
 #beta .btn.discord svg{width:19px;height:19px}
 @media(max-width:800px){.beta-actions{justify-content:center}}
+
+/* Qué puedes fabricar */
+#craft-filters{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:700}
+#craft-filters button{border-radius:99px;padding:9px 16px;background:#153f360b}
+#craft-filters [aria-pressed=true]{background:var(--pine);color:white}
+#craft-filters small{font-weight:600;opacity:.75;margin-left:3px}
+.craft-intro{max-width:720px;margin:-10px 0 22px;color:var(--muted)}
+.craft-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.craft-find{flex:1 1 280px;max-width:420px}
+.craft-find span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.craft-find input{width:100%;min-height:48px;padding:10px 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.craft-find input::placeholder{color:var(--muted)}
+#craft-count{font-size:14px;font-weight:700;color:var(--muted)}
+.craft{background:var(--card);border-radius:22px;box-shadow:var(--shade);border:1px solid #e6e1d0;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.craft-top{display:flex;align-items:center;gap:14px}
+.craft-pic{flex:none;width:72px;height:72px;border-radius:18px;background:var(--leaf);display:grid;place-items:center}
+.craft-pic img{width:64px;height:64px;object-fit:contain}
+.craft h3{font-size:21px;padding:0;margin:0 0 7px}
+.craft h3 small{font-family:Inter,Arial,sans-serif;font-size:13px;font-weight:700;letter-spacing:0;color:var(--muted)}
+.craft-where{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;background:#ffedc7;color:#804513}
+.craft-where[data-where=mano]{background:var(--leaf);color:var(--pine)}
+.craft-where[data-where^=fogata]{background:#fde0cf;color:#8a3a12}
+.craft p{font-size:14px;color:var(--muted);margin:0}
+.craft ul{list-style:none;margin:auto 0 0;padding:14px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:6px}
+.craft li{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;background:#153f360b;border-radius:99px;padding:4px 11px 4px 6px}
+.craft li img{width:24px;height:24px;object-fit:contain}
+.craft li b{font-weight:800}
+.craft-empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 0}
+.craft-note{text-align:center;font-size:13px;color:var(--muted);margin-top:22px}
