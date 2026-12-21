@@ -24,11 +24,14 @@ function scrollNav(){
 }
 window.addEventListener('scroll',scrollNav,{passive:true});
 const slides=[
- ['paseo','Supervivencia en desarrollo','KOVA',$('.lead').textContent,$('.actions').innerHTML,'Campamento P24'],
+ ['p24-claro','Supervivencia en desarrollo','KOVA',$('.lead').textContent,$('.actions').innerHTML,'Campamento P24'],
+ ['domo-granja','Cultivo en pruebas','El domo','Venus guardó las semillas. Recupera el invernadero y haz que el agua vuelva a correr antes de la próxima tormenta.', '<a class="btn primary" href="#entrada/semillas-de-venus">Leer la nota de Venus '+icon('ArrowRight')+'</a>','Granja del domo'],
+ ['peces-lago','Exploración en pruebas','El naufragio','Dos barcos descansan en el fondo. Busca peces entre las tablas o espera en la orilla hasta que se hunda la boya.', '<a class="btn primary" href="#entrada/burbujas-en-el-lago">Aprender a pescar '+icon('ArrowRight')+'</a>','Lago de los Adaptados'],
  ['junco','Prototipo de bioma','El pantano','Entre las raíces hay una antena. Sintoniza la radio y sigue las luces azules para encontrar el camino de vuelta.', '<a class="btn primary" href="#entrada/pantano-del-junco">Conocer el pantano '+icon('ArrowRight')+'</a>','Pantano del Junco'],
  ['bahia','Exploración','La laguna','Sigue la orilla hasta el muelle de los Adaptados. Fuera de la muralla, los puestos del mercado ya están abiertos.', '<a class="btn primary" href="#entrada/ocho-lechugas-por-gas">Visitar el mercado '+icon('ArrowRight')+'</a>','Aldea de los Adaptados'],
  ['hogar','Construcción','Bajo tierra','Fuera sopla la tormenta. Dentro, las lámparas del huerto siguen encendidas. ¿Cuánto tiempo aguantarán los filtros?', '<a class="btn primary" href="#entrada/refugio">Descubrir el búnker '+icon('ArrowRight')+'</a>','Interior del búnker']
 ];
+$('.slider .total').textContent='/ '+String(slides.length).padStart(2,'0');
 const logo=$('h1 img');
 let current=0;
 function slide(delta){

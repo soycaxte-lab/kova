@@ -4,6 +4,51 @@ const version = "0.1.2";
 
 const entradas = [
   {
+    "id": "regreso-a-p24",
+    "fecha": "2026-12-20",
+    "tipo": "El valle",
+    "foto": "p24-claro",
+    "titulo": "De vuelta a P24 con Luki",
+    "resumen": "Entre los abetos se distingue una ventana redonda. Un poco más adelante, junto a la fogata, asoma un pañuelo rojo.",
+    "texto": [
+      "Quisimos que al salir del bosque pudieras orientarte de un vistazo. A un lado del claro está la cabaña de tejado rojo. Al otro, la estación de sondeo de HELIOS con su antena. En el centro dejamos sitio para sentarse junto al fuego.",
+      "En el bosque del oeste mezclamos pinos y abetos de distintas alturas. Los helechos crecen en grupos y, por los huecos entre las copas, la luz alcanza el suelo. Si talas uno de los árboles renovados, verás caer su copa y podrás recoger la madera.",
+      "En las últimas pruebas notamos tirones al girar la cámara hacia el valle. Estamos ajustando cuánto detalle se dibuja a lo lejos cuando hay niebla. Estas capturas muestran la versión en desarrollo."
+    ],
+    "fotos": [
+      "bosque-oeste",
+      "p24-cabana"
+    ]
+  },
+  {
+    "id": "semillas-de-venus",
+    "fecha": "2026-12-20",
+    "tipo": "Cultivo",
+    "foto": "domo-granja",
+    "titulo": "Las semillas de Venus",
+    "resumen": "En el tablón del invernadero hay una nota. Venus logró salvar algunas semillas antes de que cediera el techo.",
+    "texto": [
+      "Si llegas con las manos vacías, busca una pieza de madera y cuatro fibras. Con eso puedes hacer un cepillo para retirar la ceniza. Hay cuatro zonas que limpiar. Busca el brillo en los cristales y mantén pulsada la E en cada una.",
+      "Después toca cerrar los huecos del techo. En la mesa de trabajo puedes fabricar los tres paneles y una puerta de dos hojas para cuando se acerque la tormenta.",
+      "A la derecha de la entrada hay otra pista. Al generador P72 le falta un fusible. Tendrás que buscarlo, recuperar la corriente y poner a prueba el riego. Guarda una botella de agua potable para limpiar las tuberías.",
+      "Al terminar tendrás ocho camas de cultivo y las semillas de Venus. Estamos probando esta misión en la versión interna de KOVA."
+    ]
+  },
+  {
+    "id": "burbujas-en-el-lago",
+    "fecha": "2026-12-20",
+    "tipo": "Exploración",
+    "foto": "peces-lago",
+    "titulo": "Burbujas junto al naufragio",
+    "resumen": "Bajo el agua, los peces se escabullen entre las tablas del barco. Desde la orilla, un rastro de burbujas delata su llegada.",
+    "texto": [
+      "En el lago de los Adaptados hay dos barcos hundidos. Si te sumerges junto a ellos, verás cómo los peces se apartan al acercarte. Vigila las burbujas de aire sobre tu barra de objetos para saber cuándo volver a la superficie.",
+      "Para pescar desde la orilla, fabrica la caña con tres piezas de madera, una cuerda y una pieza de chatarra. Puedes armarla a mano y usarla sin cebo.",
+      "Lanza con el clic derecho. Cuando las burbujas se acerquen a la boya, espera un instante más. En cuanto se hunda el corcho, vuelve a pulsar para recoger el sedal.",
+      "Seguimos probando la pesca con dos jugadores para que ambos vean la misma captura y solo quien la saque del agua reciba el premio."
+    ]
+  },
+  {
     "id": "pantano-del-junco",
     "fecha": "2026-12-17",
     "tipo": "Diario de desarrollo",
@@ -632,6 +677,31 @@ const entradas = [
 
 const medios = [
   [
+    "p24-claro",
+    "Luki junto a la fogata de P24",
+    "Compañero"
+  ],
+  [
+    "domo-granja",
+    "El domo de Venus antes de la reparación",
+    "Valle"
+  ],
+  [
+    "peces-lago",
+    "Los peces del naufragio",
+    "Valle"
+  ],
+  [
+    "p24-cabana",
+    "La cabaña de P24-B",
+    "Valle"
+  ],
+  [
+    "bosque-oeste",
+    "Un claro entre los abetos del oeste",
+    "Valle"
+  ],
+  [
     "paseo",
     "Encuentro en P24",
     "Compañero"
@@ -959,6 +1029,24 @@ const etapas = [
     "En pruebas",
     "CircleDot",
     [
+  [
+        "El claro de P24",
+        "Estamos probando los árboles talables, la visibilidad de los accesos y la fluidez al girar la cámara en el campamento.",
+        "valle",
+        "regreso-a-p24"
+      ],
+      [
+        "La granja del domo",
+        "Limpia los cristales, repón los paneles y recupera la energía del generador P72 para regar ocho camas de cultivo.",
+        "valle",
+        "semillas-de-venus"
+      ],
+      [
+        "Pesca con caña en pareja",
+        "Estamos comprobando que los dos jugadores vean el lanzamiento, las burbujas y la captura sin duplicar las recompensas.",
+        "coop",
+        "burbujas-en-el-lago"
+      ],
       [
         "Pantano del Junco",
         "En una copia del valle probamos el cruce entre islotes y una radio que ilumina el regreso. Queda medir el rendimiento y revisar el paso del perro lobo.",
