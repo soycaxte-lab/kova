@@ -4,7 +4,8 @@ const $$ = s=>Array.from(document.querySelectorAll(s));
 const esc = s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const icon = name=>`<svg viewBox="0 0 24 24" aria-hidden="true">${iconos[name]}</svg>`;
 const img = (name,alt='',lazy=true)=>`<img src="assets/${name}.webp?v=${['paseo','mirada','trote','espera','rastro'].includes(name)?'luki2':'kova-refugio2'}" alt="${esc(alt)}" ${lazy?'loading="lazy"':''}>`;
-const fecha = s=>new Date(s+'T12:00:00').toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'numeric'}).replaceAll(' de ',' ');
+const LOCAL = IDIOMA==='en'?'en-US':'es-ES';
+const fecha = s=>new Date(s+'T12:00:00').toLocaleDateString(LOCAL,{day:'2-digit',month:'short',year:'numeric'}).replaceAll(' de ',' ');
 const dialog=$('dialog'), inside=$('#inside');
 $$('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
 
@@ -24,12 +25,12 @@ function scrollNav(){
 }
 window.addEventListener('scroll',scrollNav,{passive:true});
 const slides=[
- ['p24-claro','Supervivencia en desarrollo','KOVA',$('.lead').textContent,$('.actions').innerHTML,'Campamento P24'],
- ['domo-granja','Cultivo en pruebas','El domo','Venus guardó las semillas. Recupera el invernadero y haz que el agua vuelva a correr antes de la próxima tormenta.', '<a class="btn primary" href="#entrada/semillas-de-venus">Leer la nota de Venus '+icon('ArrowRight')+'</a>','Granja del domo'],
- ['peces-lago','Exploración en pruebas','El naufragio','Dos barcos descansan en el fondo. Busca peces entre las tablas o espera en la orilla hasta que se hunda la boya.', '<a class="btn primary" href="#entrada/burbujas-en-el-lago">Aprender a pescar '+icon('ArrowRight')+'</a>','Lago de los Adaptados'],
- ['junco','Prototipo de bioma','El pantano','Entre las raíces hay una antena. Sintoniza la radio y sigue las luces azules para encontrar el camino de vuelta.', '<a class="btn primary" href="#entrada/pantano-del-junco">Conocer el pantano '+icon('ArrowRight')+'</a>','Pantano del Junco'],
- ['bahia','Exploración','La laguna','Sigue la orilla hasta el muelle de los Adaptados. Fuera de la muralla, los puestos del mercado ya están abiertos.', '<a class="btn primary" href="#entrada/ocho-lechugas-por-gas">Visitar el mercado '+icon('ArrowRight')+'</a>','Aldea de los Adaptados'],
- ['hogar','Construcción','Bajo tierra','Fuera sopla la tormenta. Dentro, las lámparas del huerto siguen encendidas. ¿Cuánto tiempo aguantarán los filtros?', '<a class="btn primary" href="#entrada/refugio">Descubrir el búnker '+icon('ArrowRight')+'</a>','Interior del búnker']
+ ['p24-claro',T('Supervivencia en desarrollo'),'KOVA',$('.lead').textContent,$('.actions').innerHTML,T('Campamento P24')],
+ ['domo-granja',T('Cultivo en pruebas'),T('El domo'),T('Venus guardó las semillas. Recupera el invernadero y haz que el agua vuelva a correr antes de la próxima tormenta.'), '<a class="btn primary" href="#entrada/semillas-de-venus">'+T('Leer la nota de Venus')+' '+icon('ArrowRight')+'</a>',T('Granja del domo')],
+ ['peces-lago',T('Exploración en pruebas'),T('El naufragio'),T('Dos barcos descansan en el fondo. Busca peces entre las tablas o espera en la orilla hasta que se hunda la boya.'), '<a class="btn primary" href="#entrada/burbujas-en-el-lago">'+T('Aprender a pescar')+' '+icon('ArrowRight')+'</a>',T('Lago de los Adaptados')],
+ ['junco',T('Prototipo de bioma'),T('El pantano'),T('Entre las raíces hay una antena. Sintoniza la radio y sigue las luces azules para encontrar el camino de vuelta.'), '<a class="btn primary" href="#entrada/pantano-del-junco">'+T('Conocer el pantano')+' '+icon('ArrowRight')+'</a>',T('Pantano del Junco')],
+ ['bahia',T('Exploración'),T('La laguna'),T('Sigue la orilla hasta el muelle de los Adaptados. Fuera de la muralla, los puestos del mercado ya están abiertos.'), '<a class="btn primary" href="#entrada/ocho-lechugas-por-gas">'+T('Visitar el mercado')+' '+icon('ArrowRight')+'</a>',T('Aldea de los Adaptados')],
+ ['hogar',T('Construcción'),T('Bajo tierra'),T('Fuera sopla la tormenta. Dentro, las lámparas del huerto siguen encendidas. ¿Cuánto tiempo aguantarán los filtros?'), '<a class="btn primary" href="#entrada/refugio">'+T('Descubrir el búnker')+' '+icon('ArrowRight')+'</a>',T('Interior del búnker')]
 ];
 $('.slider .total').textContent='/ '+String(slides.length).padStart(2,'0');
 const logo=$('h1 img');
@@ -63,7 +64,7 @@ swipe($('.stage'),slide);
 let full=false;
 const small=matchMedia('(max-width:620px)');
 function moreLabel(){
- $('#more').innerHTML=(full?'Ver menos':small.matches?'Ver todas':'Ver todas las entradas')+icon(full?'ArrowUp':'ArrowRight');
+ $('#more').innerHTML=T(full?'Ver menos':small.matches?'Ver todas':'Ver todas las entradas')+icon(full?'ArrowUp':'ArrowRight');
  $('#more').setAttribute('aria-expanded',full);
  $('#more').hidden=entradas.length<=3;
 }
@@ -71,8 +72,8 @@ function posts(){
  $('#posts').innerHTML=entradas.slice(0,full?entradas.length:3).map(p=>`
   <a class="post" href="#entrada/${p.id}">
     <div class="cover">${img(p.foto)}<span class="tag">${esc(p.tipo)}</span></div>
-    <div class="post-in"><time class="meta" datetime="${p.fecha}">${fecha(p.fecha)}</time><h3>${esc(p.titulo)}</h3>
-    <p>${esc(p.resumen)}</p><span class="more">Leer entrada ${icon('ArrowUpRight')}</span></div>
+    <div class="post-in"><time class="meta" datetime="${p.fecha}">${fecha(p.fecha)}${p.sinIngles?' · ES':''}</time><h3>${esc(p.titulo)}</h3>
+    <p>${esc(p.resumen)}</p><span class="more">${T('Leer entrada')} ${icon('ArrowUpRight')}</span></div>
   </a>`).join('');
  moreLabel();
 }
@@ -80,18 +81,18 @@ $('#more').onclick=()=>{full=!full;posts()};
 small.addEventListener('change',moreLabel);
 posts();
 const detail=([title,desc],ic='')=>`<details><summary>${ic?icon(ic):''}${esc(title)}${icon('ChevronDown')}</summary><p>${esc(desc)}</p></details>`;
-$('#version').textContent='Versión '+version;
+$('#version').textContent=T('Versión')+' '+version;
 const fechaAvance=entradas.map(p=>p.fecha).sort().at(-1);
 if(fechaAvance){
  const sello=$('#ruta time');
  sello.dateTime=fechaAvance.slice(0,7);
- sello.textContent=new Date(fechaAvance+'T12:00:00').toLocaleDateString('es-ES',{month:'short',year:'numeric'}).replace(' de ',' ');
+ sello.textContent=new Date(fechaAvance+'T12:00:00').toLocaleDateString(LOCAL,{month:'short',year:'numeric'}).replace(' de ',' ');
 }
 const temas = [
- ['valle','El valle','Compass','bahia','Explora el pueblo y la ribera.','Calcula el tiempo que te queda para volver antes de la tormenta.'],
- ['base','El búnker','Pickaxe','invernadero','Construye bajo tierra.','Mantén el aire limpio y el huerto en marcha con la energía que consigas.'],
- ['helios','HELIOS‑7','Zap','aerogeneradores','Tres torres, dos en marcha.','Devuelve la luz a la estación y sigue la pista de la red de emergencia.'],
- ['coop','Cooperativo','Radio','campamento','Sobrevivir en pareja.','Probamos cómo compartir el valle con otra persona en una red local.']
+ ['valle',T('El valle'),'Compass','bahia',T('Explora el pueblo y la ribera.'),T('Calcula el tiempo que te queda para volver antes de la tormenta.')],
+ ['base',T('El búnker'),'Pickaxe','invernadero',T('Construye bajo tierra.'),T('Mantén el aire limpio y el huerto en marcha con la energía que consigas.')],
+ ['helios',T('HELIOS‑7'),'Zap','aerogeneradores',T('Tres torres, dos en marcha.'),T('Devuelve la luz a la estación y sigue la pista de la red de emergencia.')],
+ ['coop',T('Cooperativo'),'Radio','campamento',T('Sobrevivir en pareja.'),T('Probamos cómo compartir el valle con otra persona en una red local.')]
 ];
 const objetivos=etapas.flatMap(([estado,ic,items],i)=>items.map(([titulo,info,tema])=>({estado,ic,titulo,info,tema,i})));
 $('#legend').innerHTML=etapas.map(([nombre,ic],i)=>`<span class="phase-${i}">${icon(ic)}${esc(nombre)}</span>`).join('');
@@ -123,7 +124,7 @@ $$('[data-next]').forEach(button=>button.onclick=()=>{
 });
 $('#guide').innerHTML=guia.map(([ic,...d])=>detail(d,ic)).join('');
 
-const tags=['Todo',...new Set(medios.map(m=>m[2]))];
+const tags=[T('Todo'),...new Set(medios.map(m=>m[2]))];
 let filter=0,openGallery=false,items=[],photoIndex=0;
 $('#filters').innerHTML=tags.map((s,i)=>`<button data-filter="${i}">${s}</button>`).join('');
 function gallery(){
@@ -132,7 +133,7 @@ function gallery(){
  $('#gallery').innerHTML=items.slice(0,openGallery?items.length:6).map(([file,title],i)=>`<button data-photo="${i}" class="tile">${img(file)}<span>${esc(title)}${icon('Maximize2')}</span></button>`).join('');
  $('#expand').hidden=items.length<=6;
  $('#expand').setAttribute('aria-expanded',openGallery);
- $('#expand').innerHTML=(openGallery?'Mostrar menos':'Mostrar más ('+(items.length-6)+')')+icon(openGallery?'Minus':'Plus');
+ $('#expand').innerHTML=(openGallery?T('Mostrar menos'):T('Mostrar más ({n})',{n:items.length-6}))+icon(openGallery?'Minus':'Plus');
 }
 $('#filters').onclick=e=>{let b=e.target.closest('button');if(b){filter=Number(b.dataset.filter);openGallery=false;gallery()}};
 $('#expand').onclick=()=>{openGallery=!openGallery;gallery();if(!openGallery)$('#galeria').scrollIntoView()};
@@ -149,7 +150,7 @@ function showPhoto(n){
  const [f,title]=items[photoIndex];
  const focus=document.activeElement?.dataset.shift;
  modal('viewer',`<figure>${img(f,title,false)}<figcaption class="modalbar"><b>${photoIndex+1} / ${items.length}</b><h3 id="modalTitle">${esc(title)}</h3>
- <button class="icon square" aria-label="Anterior" data-shift="-1">${icon('ChevronLeft')}</button><button class="icon square" aria-label="Siguiente" data-shift="1">${icon('ChevronRight')}</button></figcaption></figure>`);
+ <button class="icon square" aria-label="${T('Anterior')}" data-shift="-1">${icon('ChevronLeft')}</button><button class="icon square" aria-label="${T('Siguiente')}" data-shift="1">${icon('ChevronRight')}</button></figcaption></figure>`);
  if(focus)inside.querySelector('[data-shift="'+focus+'"]')?.focus({preventScroll:true});
 }
 swipe(inside,d=>{if(dialog.classList.contains('viewer')&&inside.querySelector('[data-shift]'))showPhoto(photoIndex+d)});
@@ -162,12 +163,12 @@ document.addEventListener('keydown',e=>{
 });
 function trailer(play){
  modal('cinema',`<section>
-   <div class="modalbar"><h3 id="modalTitle">KOVA · Somos dos</h3><b>Tráiler · 1:01</b></div>
-   <video controls playsinline preload="metadata" aria-label="Tráiler de KOVA · Somos dos" aria-describedby="film-desc" poster="assets/portada-liam.webp" src="assets/valle-trailer.mp4?v=luki1">
-    <track kind="captions" src="assets/valle-es.vtt?v=luki1" srclang="es" label="Español">
+   <div class="modalbar"><h3 id="modalTitle">${T('KOVA · Somos dos')}</h3><b>${T('Tráiler · 1:01')}</b></div>
+   <video controls playsinline preload="metadata" aria-label="${T('Tráiler de KOVA · Somos dos')}" aria-describedby="film-desc" poster="assets/portada-liam.webp" src="assets/valle-trailer.mp4?v=luki1">
+    ${IDIOMA==='en'?'<track kind="captions" src="assets/valle-en.vtt?v=en1" srclang="en" label="English" default>':''}<track kind="captions" src="assets/valle-es.vtt?v=luki1" srclang="es" label="Español">
    </video>
-   <p id="film-desc" class="sr">Liam está solo junto a los restos del vuelo 72. Escucha una llamada por la radio de emergencia del avión y responde al operador. En el campamento conoce a Luki, un perro lobo que lleva su nombre en un pañuelo rojo. Juntos cruzan la aldea y el pantano del Junco. Las raíces se agitan, un hongo suelta esporas, una flor se cierra y un cocodrilo abre las fauces. Huyen de la tormenta y se reúnen junto al fuego en el búnker, equipado con filtros, huerto y cocina.</p>
-   <div class="film-actions"><a class="more" href="assets/valle-trailer.mp4?v=luki1">Abrir vídeo ${icon('ArrowUpRight')}</a><button class="share" aria-label="Copiar enlace del tráiler" data-film-link>${icon('Link2')}<span>Copiar enlace</span></button></div>
+   <p id="film-desc" class="sr">${T('Liam está solo junto a los restos del vuelo 72. Escucha una llamada por la radio de emergencia del avión y responde al operador. En el campamento conoce a Luki, un perro lobo que lleva su nombre en un pañuelo rojo. Juntos cruzan la aldea y el pantano del Junco. Las raíces se agitan, un hongo suelta esporas, una flor se cierra y un cocodrilo abre las fauces. Huyen de la tormenta y se reúnen junto al fuego en el búnker, equipado con filtros, huerto y cocina.')}</p>
+   <div class="film-actions"><a class="more" href="assets/valle-trailer.mp4?v=luki1">${T('Abrir vídeo')} ${icon('ArrowUpRight')}</a><button class="share" aria-label="${T('Copiar enlace del tráiler')}" data-film-link>${icon('Link2')}<span>${T('Copiar enlace')}</span></button></div>
  </section>`);
  const video=inside.querySelector('video');
  if(play)video.play().catch(()=>{}); // Los controles siguen disponibles si el navegador requiere otro toque.
@@ -179,11 +180,11 @@ function article(){
  const p=entry;
  modal('reading',`<article class="article">${img(p.foto,p.titulo,false)}
  <div class="inner"><div class="meta"><b>${esc(p.tipo)}</b> · ${fecha(p.fecha)}</div>
- <h3 id="modalTitle">${esc(p.titulo)}</h3>${p.texto.map(t=>'<p>'+esc(t)+'</p>').join('')}
+ <h3 id="modalTitle">${esc(p.titulo)}</h3>${p.sinIngles?'<p class="sin-ingles">This entry is not available in English yet.</p>':''}${p.texto.map(t=>'<p>'+esc(t)+'</p>').join('')}
  ${p.audio?`<div class="sound">${icon('Headphones')}${esc(p.sonido)}</div><audio controls preload="none" src="assets/${p.audio}.mp3"></audio>`:''}
  <div class="photos">${(p.fotos||[]).map(f=>img(f,medios.find(m=>m[0]===f)?.[1]||'',false)).join('')}</div>
- <div class="article-foot"><button data-close class="more">${icon('ArrowLeft')}Volver al diario</button>
- <button class="share" data-action="compartir" aria-label="Compartir entrada">${icon('Share2')}<span>Compartir</span></button></div></div></article>`);
+ <div class="article-foot"><button data-close class="more">${icon('ArrowLeft')}${T('Volver al diario')}</button>
+ <button class="share" data-action="compartir" aria-label="${T('Compartir entrada')}">${icon('Share2')}<span>${T('Compartir')}</span></button></div></div></article>`);
 }
 let cameFrom='';
 function closeModal(){
@@ -223,20 +224,20 @@ betaLink.addEventListener('click',e=>{
  e.preventDefault();
  const embed=new URL(betaLink.href);
  embed.searchParams.set('embedded','true');
- modal('beta-dialog',`<div class="modalbar"><h3 id="modalTitle">Lista de espera</h3>
- <a class="more" href="${esc(betaLink.href)}" target="_blank" rel="noopener noreferrer">Abrir en Google Forms ${icon('ArrowUpRight')}</a></div>
- <iframe title="Inscripción a la beta de KOVA" src="${esc(embed.href)}" referrerpolicy="no-referrer"></iframe>`);
+ modal('beta-dialog',`<div class="modalbar"><h3 id="modalTitle">${T('Lista de espera')}</h3>
+ <a class="more" href="${esc(betaLink.href)}" target="_blank" rel="noopener noreferrer">${T('Abrir en Google Forms')} ${icon('ArrowUpRight')}</a></div>
+ <iframe title="${T('Inscripción a la beta de KOVA')}" src="${esc(embed.href)}" referrerpolicy="no-referrer"></iframe>`);
 });
 function share(){
  const p=entradas.find(x=>location.hash==='#entrada/'+x.id);
  const pub=/^https?:$/.test(location.protocol)&&!/^localhost$|^127\.|^0\.|^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\.|^\[::1\]$|\.local$/i.test(location.hostname);
  const section=$('nav a[aria-current]')?.hash;
- const topic=section==='#beta'?['beta','¿Te gustaría probar KOVA en PC? Únete a la lista para explorar el valle con Luki y construir tu primer búnker.']:
-  section==='#ruta'?['roadmap','Descubre qué funciona ya en el valle, qué estamos probando y qué planeamos para el búnker, HELIOS‑7 y el cooperativo.']:
-  section==='#historia'?['historia','El vuelo 72 se parte sobre el valle. Entre los restos del avión y la próxima tormenta, una señal de radio te pone sobre la pista de HELIOS‑7. Descubre la historia.']:null;
+ const topic=section==='#beta'?['beta',T('¿Te gustaría probar KOVA en PC? Únete a la lista para explorar el valle con Luki y construir tu primer búnker.')]:
+  section==='#ruta'?['roadmap',T('Descubre qué funciona ya en el valle, qué estamos probando y qué planeamos para el búnker, HELIOS‑7 y el cooperativo.')]:
+  section==='#historia'?['historia',T('El vuelo 72 se parte sobre el valle. Entre los restos del avión y la próxima tormenta, una señal de radio te pone sobre la pista de HELIOS‑7. Descubre la historia.')]:null;
  const url=p||!topic?location.href:location.href.split(/[?#]/)[0]+section;
- const msg=p?'KOVA — '+p.titulo+'\n\n'+p.resumen:topic?'KOVA — '+(section==='#beta'?'Beta para PC':section==='#ruta'?'Roadmap':'La historia')+'\n\n'+topic[1]:'KOVA\n\nEntre los pinos del campamento P24 te espera Luki, el perro lobo. ¿Qué le enseñarías primero? Descubre el valle, el mercado y la vida bajo tierra antes de que llegue la tormenta.\n\n#KOVA #DesarrolloIndie';
- modal('share-dialog',`<section class="sharebox"><h3 id="modalTitle">Compartir ${p?'entrada':topic?.[0]||'proyecto'}</h3><p>${pub?'Copia el texto y el enlace para compartirlos.':'Copia el texto para tus redes. Esta vista local no tiene un enlace público.'}</p><textarea id="message" aria-label="Texto para compartir" rows="6">${esc(msg+(pub?'\n\n'+url:''))}</textarea><button class="btn primary" data-action="copiar">${icon('Copy')}Copiar texto</button></section>`);
+ const msg=p?'KOVA — '+p.titulo+'\n\n'+p.resumen:topic?'KOVA — '+T(section==='#beta'?'Beta para PC':section==='#ruta'?'Roadmap':'La historia')+'\n\n'+topic[1]:'KOVA\n\n'+T('Entre los pinos del campamento P24 te espera Luki, el perro lobo. ¿Qué le enseñarías primero? Descubre el valle, el mercado y la vida bajo tierra antes de que llegue la tormenta.')+'\n\n'+T('#KOVA #DesarrolloIndie');
+ modal('share-dialog',`<section class="sharebox"><h3 id="modalTitle">${T('Compartir '+(p?'entrada':topic?.[0]||'proyecto'))}</h3><p>${T(pub?'Copia el texto y el enlace para compartirlos.':'Copia el texto para tus redes. Esta vista local no tiene un enlace público.')}</p><textarea id="message" aria-label="${T('Texto para compartir')}" rows="6">${esc(msg+(pub?'\n\n'+url:''))}</textarea><button class="btn primary" data-action="copiar">${icon('Copy')}${T('Copiar texto')}</button></section>`);
 }
 document.addEventListener('click',async e=>{
  const t=e.target.closest('a,button');if(!t)return;
@@ -245,8 +246,8 @@ document.addEventListener('click',async e=>{
  }
  if(t.hasAttribute('data-film-link')){
    const url=document.querySelector('link[rel=canonical]').href+'#trailer';
-   try{await navigator.clipboard.writeText(url);t.innerHTML=icon('Check')+'Enlace copiado';t.classList.add('copied')}
-   catch{t.outerHTML='<input aria-label="Enlace del tráiler" readonly value="'+esc(url)+'">';inside.querySelector('input').select()}
+   try{await navigator.clipboard.writeText(url);t.innerHTML=icon('Check')+T('Enlace copiado');t.classList.add('copied')}
+   catch{t.outerHTML='<input aria-label="'+T('Enlace del tráiler')+'" readonly value="'+esc(url)+'">';inside.querySelector('input').select()}
    return;
  }
  if(t.matches('a[href^="#entrada/"]'))cameFrom=location.href;
@@ -257,8 +258,8 @@ document.addEventListener('click',async e=>{
  if(t.dataset.action==='copiar'){
   const area=$('#message');area.focus();area.select();
   try{await navigator.clipboard.writeText(area.value)}
-  catch{if(!document.execCommand('copy')){t.textContent='Selecciona y copia el texto';return}}
-  t.innerHTML=icon('Check')+'Texto copiado';setTimeout(()=>t.innerHTML=icon('Copy')+'Copiar texto',1800);
+  catch{if(!document.execCommand('copy')){t.textContent=T('Selecciona y copia el texto');return}}
+  t.innerHTML=icon('Check')+T('Texto copiado');setTimeout(()=>t.innerHTML=icon('Copy')+T('Copiar texto'),1800);
  }
 });
 

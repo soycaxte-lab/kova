@@ -6,7 +6,7 @@
  const O=crafteo.objetos,v=crafteo.rev;
  const pic=(id,n)=>O[id][3]?`<img src="assets/crafteo/${id}.webp?v=${v}" width="${n}" height="${n}" alt="" loading="lazy">`:'';
  const limpio=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- const grupos=[['Todo',null],['A mano',['']],['Mesa de trabajo',['mesa_trabajo']],['Fogata',['fogata','fogata_olla']]];
+ const grupos=[[T('Todo'),null],[T('A mano'),['']],[T('Mesa de trabajo'),['mesa_trabajo']],[T('Fogata'),['fogata','fogata_olla']]];
  const recetas=crafteo.recetas.map(r=>({...r,busca:limpio([O[r.r][0],...r.i.map(([id])=>O[id][0])].join(' '))}));
  const cuantas=g=>recetas.filter(r=>!g[1]||g[1].includes(r.e)).length;
  const corto=9;
@@ -16,19 +16,19 @@
  nota.textContent=nota.textContent.replace('{fecha}',fecha(crafteo.fecha));
  function tarjeta(r){
   const [nombre,nota]=O[r.r];
-  return `<article class="craft"><div class="craft-top"><span class="craft-pic">${pic(r.r,64)}</span><div><h3>${esc(nombre)}${r.c>1?` <small>×${r.c}</small>`:''}</h3><span class="craft-where" data-where="${r.e||'mano'}">${esc(crafteo.estaciones[r.e]||r.e)}</span></div></div><p>${esc(nota)}</p><ul aria-label="Materiales">${r.i.map(([id,n])=>`<li>${pic(id,24)}<b>${n}</b>${esc(O[id][0])}</li>`).join('')}</ul></article>`;
+  return `<article class="craft"><div class="craft-top"><span class="craft-pic">${pic(r.r,64)}</span><div><h3>${esc(nombre)}${r.c>1?` <small>×${r.c}</small>`:''}</h3><span class="craft-where" data-where="${r.e||'mano'}">${esc(crafteo.estaciones[r.e]||r.e)}</span></div></div><p>${esc(nota)}</p><ul aria-label="${T('Materiales')}">${r.i.map(([id,n])=>`<li>${pic(id,24)}<b>${n}</b>${esc(O[id][0])}</li>`).join('')}</ul></article>`;
  }
  function pintar(){
   const g=grupos[grupo],q=limpio(texto.trim());
   const hay=recetas.filter(r=>(!g[1]||g[1].includes(r.e))&&(!q||r.busca.includes(q)));
   const todo=abierto||q||hay.length<=corto+3;
   $$('[data-craft]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===grupo)));
-  lista.innerHTML=hay.slice(0,todo?hay.length:corto).map(tarjeta).join('')||'<p class="craft-empty">No hay ninguna receta con ese nombre.</p>';
-  $('#craft-count').textContent=hay.length===1?'1 receta':hay.length+' recetas';
+  lista.innerHTML=hay.slice(0,todo?hay.length:corto).map(tarjeta).join('')||'<p class="craft-empty">'+T('No hay ninguna receta con ese nombre.')+'</p>';
+  $('#craft-count').textContent=hay.length===1?T('1 receta'):T('{n} recetas',{n:hay.length});
   const mas=$('#craft-more');
   mas.hidden=!!q||hay.length<=corto+3;
   mas.setAttribute('aria-expanded',String(abierto));
-  mas.innerHTML=(abierto?'Ver menos':`Ver las ${hay.length} recetas`)+icon(abierto?'Minus':'Plus');
+  mas.innerHTML=(abierto?T('Ver menos'):T('Ver las {n} recetas',{n:hay.length}))+icon(abierto?'Minus':'Plus');
  }
  $('#craft-filters').onclick=e=>{
   const b=e.target.closest('[data-craft]');

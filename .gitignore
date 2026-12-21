@@ -8,6 +8,9 @@
 !/iconos.js
 !/crafteo.js
 !/fabricar.js
+!/idioma.js
+!/ingles.js
+!/revisar-ingles.js
 !/marca.svg
 !/sierra.svg
 !/assets/
@@ -20,4 +23,5 @@
 !/assets/*.woff2
 !/assets/*-LICENSE.txt
 !/assets/valle-es.vtt
+!/assets/valle-en.vtt
 !/README.md

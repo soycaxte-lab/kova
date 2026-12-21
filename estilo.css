@@ -41,6 +41,9 @@ nav a:hover,.more:hover{color:#a44d19}
 .share:hover,.primary:hover{background:var(--ink);transform:translateY(-2px)}
 .share svg,.more svg{width:18px}
 .burger{display:none}
+.lang{display:flex;align-items:center;justify-content:center;min-width:42px;height:42px;padding:0 12px;border-radius:99px;border:1.5px solid #20604d55;letter-spacing:.04em}
+.lang:hover{background:#cfe2ca;color:var(--ink)}
+.sin-ingles{font-size:14px;font-style:italic;border-left:3px solid var(--accent);padding-left:12px}
 .hero{position:relative;isolation:isolate;background:linear-gradient(#e7f2e9,#fff2cf 70%)}
 .hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}
 .hero:before{background:url(sierra.svg) center bottom/100% 100% no-repeat}
@@ -203,6 +206,7 @@ audio{width:100%;margin-bottom:18px}
  :root{--head:62px}.wrap{width:90%}.top{width:94%}.brand{font-size:19px;gap:4px}.brand img{width:39px}
  .tools{gap:5px}.share span,.row time,h2 i{display:none}
  .icon,.share{width:37px;height:37px;padding:0;flex:none}
+ .lang{min-width:37px;height:37px;padding:0 9px;font-size:13px}
  .tools svg{width:18px}.stage{gap:33px;padding-bottom:44px}
  .eyebrow{font-size:11px}.lead{font-size:15px;line-height:1.5;max-width:24em}
  .actions{gap:18px}.actions .more,.btn,.more{font-size:14px;gap:5px}
