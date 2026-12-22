@@ -6,7 +6,7 @@
  const O=crafteo.objetos,v=crafteo.rev;
  const pic=(id,n)=>O[id][3]?`<img src="assets/crafteo/${id}.webp?v=${v}" width="${n}" height="${n}" alt="" loading="lazy">`:'';
  const limpio=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
- const grupos=[[T('Todo'),null],[T('A mano'),['']],[T('Mesa de trabajo'),['mesa_trabajo']],[T('Fogata'),['fogata','fogata_olla']]];
+ const grupos=[[T('Todo'),null],[T('A mano'),['']],[T('Mesa de trabajo'),['mesa_trabajo']],[T('Fogata'),['fogata','fogata_olla']],[T('Laboratorio J-17'),['laboratorio_j17']]];
  const recetas=crafteo.recetas.map(r=>({...r,busca:limpio([O[r.r][0],...r.i.map(([id])=>O[id][0])].join(' '))}));
  const cuantas=g=>recetas.filter(r=>!g[1]||g[1].includes(r.e)).length;
  const corto=9;

@@ -160,6 +160,7 @@ window.EN = {
   "Mesa de trabajo": "Workbench",
   "Fogata": "Campfire",
   "Fogata con olla": "Campfire with pot",
+  "Laboratorio J-17": "J-17 laboratory",
   "Materiales": "Materials",
   "No hay ninguna receta con ese nombre.": "No recipe matches that name.",
   "1 receta": "1 recipe",
@@ -745,6 +746,12 @@ window.EN = {
   "balizas": "The way back to the bridge · Prototype"
  },
  crafteo: {
+  "antidoto_agua": ["Water antidote", "Not for drinking. Pour it into one of the valley's springs: the water clears, the flowers return and the animals that drink there are cured."],
+  "vacuna_valle": ["Valley vaccine", "Not for drinking. Pour it into a spring you've already cured: animals that live nearby or drink there no longer fall ill when a storm passes."],
+  "petalo_junco": ["Devourer petal", "From the Junco flower. Mix two with fiber to make a balm."],
+  "espora_junco": ["Violet spore", "From the poisonous mushroom. Filter two with coal to prepare the antidote."],
+  "zarcillo_junco": ["Hunter tendril", "From the Junco root. Crush two with berries to make a tonic."],
+  "botella_agua": ["Water bottle", "Clean, sealed water."],
   "antorcha": ["Torch", "Gives light while you hold it."],
   "antorcha_pared": ["Wall torch", "Lights up the wall. In the bunker it makes smoke; several together need ventilation."],
   "bateria": ["Battery", "Stores 2000 Wh for the night and for storms."],
