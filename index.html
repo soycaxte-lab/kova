@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KOVA — Diario de desarrollo</title>
 <meta name="description" content="Sigue el desarrollo de KOVA, una aventura de supervivencia en primera y tercera persona. Descubre el valle, el búnker, las tormentas de HELIOS y los planes del proyecto.">
-<meta name="theme-color" content="#fff9ea">
+<meta name="theme-color" content="#14241f">
 <meta property="og:title" content="KOVA · Diario de desarrollo">
 <meta property="og:description" content="Luki, el perro lobo, te espera en el campamento. Explora el valle y construye un hogar bajo tierra antes de la próxima tormenta.">
 <meta property="og:type" content="website">
@@ -15,76 +15,136 @@
 <link rel="alternate" hreflang="x-default" href="https://soycaxte-lab.github.io/kova/">
 <meta property="og:url" content="https://soycaxte-lab.github.io/kova/">
 <meta property="og:site_name" content="KOVA">
-<meta property="og:image" content="https://soycaxte-lab.github.io/kova/assets/kova.jpg">
+<meta property="og:image" content="https://soycaxte-lab.github.io/kova/assets/kova-compartir.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
-<meta property="og:image:alt" content="KOVA en madera, piedra y musgo con una luz turquesa en el centro.">
+<meta property="og:image:alt" content="KOVA en letras de madera y piedra, junto a una casa con las luces encendidas en el pantano.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="marca.svg?v=kova1">
 <link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=kova7">
-<script src="iconos.js" defer></script>
-<script src="ingles.js?v=en2" defer></script>
-<script src="diario.js?v=valle20" defer></script>
-<script src="crafteo.js?v=valle22" defer></script>
-<script src="idioma.js?v=en1" defer></script>
-<script src="valle.js?v=valle21" defer></script>
-<script src="fabricar.js?v=kova3" defer></script>
+<link rel="stylesheet" href="estilo.css?v=kova9">
+<script src="iconos.js?v=kova8" defer></script>
+<script src="ingles.js?v=en4" defer></script>
+<script src="diario.js?v=valle22" defer></script>
+<script src="crafteo.js?v=valle23" defer></script>
+<script src="idioma.js?v=en2" defer></script>
+<script src="valle.js?v=valle23" defer></script>
+<script src="fabricar.js?v=kova4" defer></script>
 </head>
 <body>
-<a class="skip" href="#diario">Ir al diario</a>
+<a class="skip" href="#juego">Ir al contenido</a>
 <header>
  <div class="wrap top">
-  <a class="brand" href="#inicio"><img src="marca.svg?v=kova1" width="56" height="40" alt="">KOVA</a>
+  <a class="brand" href="#inicio"><img src="marca.svg?v=kova1" width="38" height="38" alt="">KOVA</a>
   <nav aria-label="Secciones" id="links">
-   <a href="#inicio" aria-current="location">Inicio</a><a href="#diario">Diario</a><a href="#ruta">Roadmap</a><a href="#historia">Historia</a><a href="#galeria">Galería</a><a href="#juego">El juego</a><a href="#fabricar">Fabricar</a><a href="#apoya">Apoyar</a>
-   <a href="#beta">Beta</a>
+   <a href="#juego">El juego</a><a href="#historia">Historia</a><a href="#galeria">Galería</a><a href="#fabricar">Fabricar</a><a href="#diario">Diario</a><a href="#ruta">Roadmap</a><a href="#apoya">Apoyar</a><a class="cta" href="#playtest">Playtest</a>
   </nav>
   <div class="tools">
    <a class="lang" id="idioma" href="?lang=en" hreflang="en" lang="en" title="English" aria-label="Read this page in English">EN</a>
-   <button aria-label="Compartir" class="share" data-action="compartir"><i data-icon="Share2"></i><span>Compartir</span></button>
+   <button aria-label="Compartir" title="Compartir" class="icon" data-action="compartir" data-icon="Share2"></button>
    <button class="icon burger" data-icon="Menu" aria-label="Menú" aria-controls="links" aria-expanded="false"></button>
   </div>
  </div>
 </header>
 <main>
  <section id="inicio" class="hero" aria-label="Presentación" aria-roledescription="carrusel">
+  <div class="landscape"><picture><source media="(max-width:760px)" srcset="assets/valle-tarde-v.webp?v=kova8"><img src="assets/valle-tarde.webp?v=kova8" class="show" alt="Una casa de madera con las luces encendidas, entre setas azules y un árbol rosa, en el pantano del Junco." width="2400" height="1350" fetchpriority="high"></picture></div>
+  <div class="luces" aria-hidden="true"></div>
   <div class="wrap stage">
    <div class="copy" aria-live="polite">
-    <div class="eyebrow"><span></span><b id="kicker">Supervivencia en desarrollo</b></div>
-    <h1><img src="assets/kova.jpg" alt="KOVA" width="1280" height="720" fetchpriority="high"></h1>
+    <h1><img src="assets/kova-logo.webp?v=kova8" alt="KOVA" width="1200" height="409" fetchpriority="high"></h1>
+    <p class="kicker" id="kicker">Playtest · sábado 26 de diciembre</p>
     <p class="lead">Gánate la confianza de Luki, el perro lobo, explora el valle y construye un hogar bajo tierra antes de que vuelva la tormenta.</p>
     <div class="actions">
-     <a class="btn primary" data-trailer href="#trailer" aria-haspopup="dialog"><i data-icon="Play"></i>Ver tráiler</a>
-     <a class="more" href="#beta">Únete a la beta<i data-icon="ArrowDown"></i></a>
+     <a class="btn luz" href="#playtest">Apúntate al playtest</a>
+     <a class="btn claro" data-trailer href="#trailer" aria-haspopup="dialog"><i data-icon="Play"></i>Ver tráiler</a>
     </div>
    </div>
-   <figure class="album">
-    <div class="landscape"><img src="assets/p24-claro.webp?v=kova-refugio2" class="show" alt="Luki entre la cabaña de tejado rojo y la estación HELIOS del campamento P24." fetchpriority="high"></div>
-    <figcaption class="slider">
-     <i data-icon="MapPin"></i><strong id="lugar">Campamento P24</strong>
-     <button class="icon square" data-slide="-1" aria-label="Anterior" data-icon="ChevronLeft"></button>
-     <span id="num">01</span><span class="total">/ 06</span>
-     <button class="icon square" data-slide="1" aria-label="Siguiente" data-icon="ChevronRight"></button>
-    </figcaption>
-   </figure>
-  </div>
- </section>
- <section id="diario" class="block wrap">
-  <div class="row"><h2><i data-icon="BookOpen"></i>Diario de desarrollo</h2><button id="more" class="more" aria-expanded="false" aria-controls="posts">Ver todas las entradas<i data-icon="ArrowRight"></i></button></div>
-  <div id="posts" class="grid"></div>
- </section>
- <section id="ruta" class="block">
-  <div class="wrap">
-   <div class="row"><h2><i data-icon="Map"></i>Roadmap <time datetime="2026-12">Dic 2026</time></h2><span id="version"></span></div>
-   <div class="road-info">
-    <p>Así avanza la versión interna de <strong>KOVA</strong>. Abre cada objetivo para ver los detalles.</p>
-    <div id="legend" aria-label="Estado de los objetivos" role="group"></div>
+   <div class="slider">
+    <strong id="lugar">Laboratorio J-17</strong>
+    <span class="cuenta"><span id="num">01</span> <span class="total">/ 06</span></span>
+    <button class="icon" data-slide="-1" aria-label="Anterior" data-icon="ChevronLeft"></button>
+    <button class="icon" data-slide="1" aria-label="Siguiente" data-icon="ChevronRight"></button>
    </div>
-   <div id="plan" class="grid"></div>
   </div>
  </section>
+ <section id="juego" class="wrap block" aria-labelledby="juego-title">
+  <h2 id="juego-title" class="frase">Un avión caído, un valle abandonado y un perro lobo que quiere conocerte.</h2>
+  <p class="intro">KOVA es una aventura de supervivencia para PC, en primera y tercera persona.</p>
+  <div class="pilares">
+   <article><img loading="lazy" src="assets/mirada.webp?v=luki2" alt="Luki con su pañuelo rojo en el campamento P24" width="1800" height="1140"><h3>Conoce a Luki</h3><p>Gánate su confianza en el campamento. Después te acompaña por el valle y te ayuda a seguir pistas.</p></article>
+   <article><img loading="lazy" src="assets/hogar.webp?v=kova-refugio2" alt="Dos sillones verdes frente a una chimenea encendida dentro del búnker" width="1920" height="1080"><h3>Vive bajo tierra</h3><p>Excava habitaciones, enciende la chimenea y mantén el aire limpio hasta que pase la tormenta.</p></article>
+   <article><img loading="lazy" src="assets/manantial.webp?v=kova8" alt="Un manantial de agua clara rodeado de flores junto al lago" width="1280" height="800"><h3>Haz que el valle reviva</h3><p>Filtra el aire del pantano y limpia los manantiales. Allí donde lo consigues, vuelven las flores. <em>En desarrollo.</em></p></article>
+  </div>
+  <div class="dudas"><h3>Preguntas rápidas</h3><div id="guide"></div></div>
+ </section>
+ <section id="historia" class="wrap block" aria-labelledby="storyTitle">
+  <div class="row"><h2 id="storyTitle">La historia</h2>
+  <div class="chapters" role="group" aria-label="Capítulos de la historia">
+   <button aria-pressed="true" aria-controls="vuelo"><span>01</span> Vuelo 72</button>
+   <button aria-pressed="false" aria-controls="ventanas"><span>02</span> Las ventanas</button>
+   <button aria-pressed="false" aria-controls="senal"><span>03</span> La señal</button>
+  </div>
+  </div>
+  <div class="scenes" aria-live="polite">
+   <article class="scene" id="vuelo">
+    <img loading="lazy" src="assets/avion.webp" alt="Liam frente a los restos del vuelo 72">
+    <div class="scene-text">
+     <div><span class="meta"><i data-icon="MapPin"></i> Sector B6 · 2049</span><h3>El último vuelo</h3></div>
+     <div>
+     <p>Desde la ventanilla alcanzas a ver un puente y los tejados del pueblo. Un motor se incendia. El avión se parte en el aire.</p>
+     <p>Vuelves en ti entre los pinos. Hay maletas abiertas, un trozo de fuselaje y un silencio que dura hasta el primer aullido. Tienes que encontrar refugio antes de que cambie el cielo.</p>
+     <button class="more" data-next="1">Las ventanas <i data-icon="ArrowRight"></i></button>
+     </div>
+    </div>
+   </article>
+   <article class="scene" id="ventanas" hidden>
+    <img loading="lazy" src="assets/tormenta.webp" alt="Niebla tóxica sobre el claro del avión">
+    <div class="scene-text">
+     <div><span class="meta"><i data-icon="CloudLightning"></i> El valle · Superficie</span><h3>El aire tiene un límite</h3></div>
+     <div>
+     <p>HELIOS debía controlar el clima. Algo salió mal. Ahora las tormentas eléctricas traen consigo una nube tóxica y hasta el agua del lago está contaminada.</p>
+     <p>Entre tormentas se abre una «ventana» de aire limpio. Tienes tiempo para cruzar el bosque, registrar el pueblo y volver. Al otro lado del puente queda una casa por explorar. La alerta acaba de sonar. ¿Te arriesgas?</p>
+     <button class="more" data-next="2">La señal <i data-icon="ArrowRight"></i></button>
+     </div>
+    </div>
+   </article>
+   <article class="scene" id="senal" hidden>
+    <img loading="lazy" src="assets/aerogeneradores.webp" alt="Los molinos de HELIOS entre los pinos">
+    <div class="scene-text">
+     <div><span class="meta"><i data-icon="Radio"></i> Red de emergencia</span><h3>Una voz bajo tierra</h3></div>
+     <div>
+     <p>«…Habla la red de emergencia. Las tormentas envenenaron el lago y el agua de la superficie. Pero hay agua bajo tierra, a más de 6 metros».</p>
+     <p>Primero, la radio te ayuda a sobrevivir. Después te guía hasta HELIOS‑7. Dos molinos mantienen encendidas las luces de emergencia. El tercero está parado. ¿Qué pasó aquí la última vez que alguien abrió la compuerta?</p>
+     <a class="more" href="#juego">Cómo se juega <i data-icon="ArrowUp"></i></a>
+     </div>
+    </div>
+   </article>
+  </div>
+ </section>
+ <section id="galeria" class="wrap block">
+  <div class="row"><h2>Galería</h2><div id="filters" class="tabs" role="group" aria-label="Filtrar galería"></div></div>
+  <div id="gallery"></div>
+  <div class="end"><button class="btn suave" id="expand" aria-controls="gallery" aria-expanded="false"></button></div>
+ </section>
+ <section id="fabricar" class="block" aria-labelledby="craft-title">
+  <div class="wrap">
+   <div class="row"><h2 id="craft-title">Qué puedes fabricar</h2><label class="craft-find"><span class="sr">Buscar una receta</span><i data-icon="Search"></i><input id="craft-search" type="search" placeholder="Busca un objeto o un material" autocomplete="off"></label></div>
+   <div class="craft-bar"><div id="craft-filters" class="tabs" role="group" aria-label="Filtrar recetas"></div><span id="craft-count" aria-live="polite"></span></div>
+   <div id="craft"></div>
+   <div class="end"><button class="btn suave" id="craft-more" aria-controls="craft" aria-expanded="false"></button></div>
+   <p id="craft-note" class="nota">Lista sacada del juego en desarrollo ({fecha}). Puede cambiar, y algunas cosas no estarán en el playtest.</p>
+  </div>
+ </section>
+ <section id="diario" class="wrap block">
+  <div class="row"><h2>Diario de desarrollo</h2><button id="more" class="more" aria-expanded="false" aria-controls="posts">Ver todas las entradas<i data-icon="ArrowRight"></i></button></div>
+  <div id="posts"></div>
+ </section>
+ <section id="ruta" class="wrap block">
+  <div class="row"><h2>Roadmap</h2><p class="sello"><span id="version"></span> · <time datetime="2026-12">Dic 2026</time></p></div>
+  <div class="ruta-bar"><div id="temas" class="tabs" role="group" aria-label="Partes del juego"></div><div id="legend" aria-label="Estado de los objetivos" role="group"></div></div>
+  <div id="plan" aria-live="polite"></div>
  <aside id="coop" aria-labelledby="coop-title">
   <div class="wrap">
    <div class="coop-intro">
@@ -105,102 +165,36 @@
    </div>
   </div>
  </aside>
- <section id="historia" class="wrap block" aria-labelledby="storyTitle">
-  <div class="row"><h2 id="storyTitle"><i data-icon="Compass"></i>La historia</h2><a class="more" href="#entrada/vuelo-72">El accidente<i data-icon="ArrowUpRight"></i></a></div>
-  <div class="chapters" role="group" aria-label="Capítulos de la historia">
-   <button aria-pressed="true" aria-controls="vuelo"><span>01</span> Vuelo 72</button>
-   <button aria-pressed="false" aria-controls="ventanas"><span>02</span> Las ventanas</button>
-   <button aria-pressed="false" aria-controls="senal"><span>03</span> La señal</button>
-  </div>
-  <div class="scenes" aria-live="polite">
-   <article class="scene" id="vuelo">
-    <img loading="lazy" src="assets/avion.webp" alt="Liam frente a los restos del vuelo 72">
-    <div>
-     <span class="meta"><i data-icon="MapPin"></i> Sector B6 · 2049</span>
-     <h3>El último vuelo</h3>
-     <p>Desde la ventanilla alcanzas a ver un puente y los tejados del pueblo. Un motor se incendia. El avión se parte en el aire.</p>
-     <p>Vuelves en ti entre los pinos. Hay maletas abiertas, un trozo de fuselaje y un silencio que dura hasta el primer aullido. Tienes que encontrar refugio antes de que cambie el cielo.</p>
-     <button class="more" data-next="1">Las ventanas <i data-icon="ArrowRight"></i></button>
-    </div>
-   </article>
-   <article class="scene" id="ventanas" hidden>
-    <img loading="lazy" src="assets/tormenta.webp" alt="Niebla tóxica sobre el claro del avión">
-    <div>
-     <span class="meta"><i data-icon="CloudLightning"></i> El valle · Superficie</span>
-     <h3>El aire tiene un límite</h3>
-     <p>HELIOS debía controlar el clima. Algo salió mal. Ahora las tormentas eléctricas traen consigo una nube tóxica y hasta el agua del lago está contaminada.</p>
-     <p>Entre tormentas se abre una «ventana» de aire limpio. Tienes tiempo para cruzar el bosque, registrar el pueblo y volver. Al otro lado del puente queda una casa por explorar. La alerta acaba de sonar. ¿Te arriesgas?</p>
-     <button class="more" data-next="2">La señal <i data-icon="ArrowRight"></i></button>
-    </div>
-   </article>
-   <article class="scene" id="senal" hidden>
-    <img loading="lazy" src="assets/aerogeneradores.webp" alt="Los molinos de HELIOS entre los pinos">
-    <div>
-     <span class="meta"><i data-icon="Radio"></i> Red de emergencia</span>
-     <h3>Una voz bajo tierra</h3>
-     <p>«…Habla la red de emergencia. Las tormentas envenenaron el lago y el agua de la superficie. Pero hay agua bajo tierra, a más de 6 metros».</p>
-     <p>Primero, la radio te ayuda a sobrevivir. Después te guía hasta HELIOS‑7. Dos molinos mantienen encendidas las luces de emergencia. El tercero está parado. ¿Qué pasó aquí la última vez que alguien abrió la compuerta?</p>
-     <a class="more" href="#juego">Cómo se juega <i data-icon="ArrowDown"></i></a>
-    </div>
-   </article>
-  </div>
  </section>
- <section id="galeria" class="wrap block">
-  <div class="row"><h2><i data-icon="Image"></i>Galería</h2><div id="filters" role="group" aria-label="Filtrar galería"></div></div>
-  <div id="gallery" class="grid"></div>
-  <div class="end"><button class="btn outline" id="expand" aria-controls="gallery" aria-expanded="false"></button></div>
- </section>
- <section id="juego" class="block">
-  <div class="wrap about">
-   <div><h2>El juego</h2>
-    <p>KOVA es una aventura de supervivencia para PC. Puedes alternar entre primera y tercera persona. Sales al valle con espacio limitado en la mochila. ¿Vuelves con semillas para el huerto o con las piezas que le faltan al generador?</p>
-    <p>Bajo tierra, cada decisión cuenta. Un segundo piso te da espacio para cultivar, pero las lámparas gastan energía y los generadores llenan el refugio de humo. Cuando cierres la escotilla, tendrás que mantener el aire limpio hasta que pase la tormenta.</p>
-    <a class="btn primary" href="#entrada/huellas-en-el-bosque">Conoce a Luki<i data-icon="ArrowRight"></i></a>
-   </div>
-   <div id="guide"></div>
-  </div>
- </section>
- <section id="fabricar" class="wrap block" aria-labelledby="craft-title">
-  <div class="row"><h2 id="craft-title"><i data-icon="Hammer"></i>Qué puedes fabricar</h2><div id="craft-filters" role="group" aria-label="Filtrar recetas"></div></div>
-  <p class="craft-intro">Con lo que recoges en el valle puedes hacer herramientas, muebles, máquinas y comida. Busca una receta para ver los materiales y dónde fabricarla.</p>
-  <div class="craft-bar"><label class="craft-find"><span>Buscar una receta</span><input id="craft-search" type="search" placeholder="Busca un objeto o un material" autocomplete="off"></label><span id="craft-count" aria-live="polite"></span></div>
-  <div id="craft" class="grid"></div>
-  <div class="end"><button class="btn outline" id="craft-more" aria-controls="craft" aria-expanded="false"></button></div>
-  <p id="craft-note" class="craft-note">Lista sacada del juego en desarrollo ({fecha}). Puede cambiar, y algunas cosas todavía no están en la beta.</p>
- </section>
- <section id="apoya" class="block" aria-labelledby="apoya-title">
-  <div class="wrap apoya">
+ <section id="apoya" class="wrap block" aria-labelledby="apoya-title">
+  <div class="apoya">
+   <h2 id="apoya-title">Apoya el desarrollo de KOVA</h2>
    <div>
-    <span class="meta"><b>Aporte voluntario</b> Proyecto independiente</span>
-    <h2 id="apoya-title">Apoya el desarrollo de KOVA</h2>
     <p>KOVA es un proyecto independiente. Si te gusta lo que lees en el diario, puedes invitarnos un café. Cada aporte se convierte en más horas de trabajo en el valle.</p>
-    <a class="btn primary" id="apoya-link" href="https://ko-fi.com/caxte" target="_blank" rel="noopener noreferrer"><i data-icon="Heart"></i>Apoyar en Ko-fi</a>
-    <p class="apoya-note">Es un aporte voluntario: no compra el juego ni reserva una plaza en la beta. Si quieres, pondremos tu nombre en los agradecimientos.</p>
+    <a class="btn oscuro" id="apoya-link" href="https://ko-fi.com/caxte" target="_blank" rel="noopener noreferrer"><i data-icon="Heart"></i>Apoyar en Ko-fi</a>
    </div>
-   <ul class="apoya-uso" aria-label="A qué va tu aporte">
-    <li><i data-icon="AudioLines"></i><div><h3>Música y sonido</h3><p>Las voces, el ambiente del valle y la radio de emergencia.</p></div></li>
-    <li><i data-icon="Hammer"></i><div><h3>Modelos y animaciones</h3><p>Más objetos para el búnker, el pueblo y los pasos de Luki.</p></div></li>
-    <li><i data-icon="CalendarDays"></i><div><h3>Más horas de desarrollo</h3><p>Pruebas, arreglos y nuevas entradas del diario.</p></div></li>
-   </ul>
   </div>
+  <ul class="apoya-uso" aria-label="A qué va tu aporte">
+   <li><h3>Música y sonido</h3><p>Las voces, el ambiente del valle y la radio de emergencia.</p></li>
+   <li><h3>Modelos y animaciones</h3><p>Más objetos para el búnker, el pueblo y los pasos de Luki.</p></li>
+   <li><h3>Más horas de desarrollo</h3><p>Pruebas, arreglos y nuevas entradas del diario.</p></li>
+  </ul>
+  <p class="nota">Es un aporte voluntario: no compra el juego ni reserva una plaza en el playtest. Si quieres, pondremos tu nombre en los agradecimientos.</p>
  </section>
- <section id="beta" aria-labelledby="beta-title">
-  <div class="wrap">
-   <img src="assets/mirada.webp?v=luki2" loading="lazy" alt="Luki con su nombre en el pañuelo rojo en el campamento P24" width="1800" height="1140">
-   <div class="beta-copy">
-    <span class="meta"><i data-icon="Radio"></i> Prueba para PC · Windows 64 bits</span>
-    <h2 id="beta-title">Únete a la beta de KOVA</h2>
-    <p>¿Dónde construirías tu primer búnker? Apúntate para explorar el valle con Luki y contarnos cómo fue tu primera tormenta.</p>
-    <div class="beta-actions">
-     <a class="btn" id="beta-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfdf_PLGhvy2w2_bl3yW54itf8_WtUMJFgXrW-W30E2gnNjLQ/viewform?hl=es" target="_blank" rel="noopener noreferrer">Quiero participar<i data-icon="ArrowRight"></i></a>
-     <a class="btn discord" href="https://discord.gg/GxBXBzqAqT" target="_blank" rel="noopener noreferrer"><i data-icon="MessageCircle"></i>Únete al Discord</a>
-    </div>
-    <p class="beta-note">Solo usaremos tu correo para la beta. Si hay una plaza para ti, te enviaremos una invitación.</p>
+ <section id="playtest" aria-labelledby="beta-title">
+  <img src="assets/luki-campamento.webp?v=kova8" loading="lazy" alt="Luki mira de frente con su pañuelo rojo, junto a la fogata y la tienda del campamento" width="2200" height="1238">
+  <div class="wrap beta-copy">
+   <h2 id="beta-title">Juega KOVA este sábado</h2>
+   <p>El playtest es el sábado 26 de diciembre y las inscripciones ya están abiertas. Ven a conocer a Luki y cuéntanos cómo fue tu primera tormenta.</p>
+   <div class="actions">
+    <a class="btn luz" id="beta-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfdf_PLGhvy2w2_bl3yW54itf8_WtUMJFgXrW-W30E2gnNjLQ/viewform?hl=es" target="_blank" rel="noopener noreferrer">Quiero participar</a>
+    <a class="btn claro" href="https://discord.gg/GxBXBzqAqT" target="_blank" rel="noopener noreferrer"><i data-icon="MessageCircle"></i>Únete al Discord</a>
    </div>
+   <p class="nota">Prueba para PC con Windows de 64 bits. Solo usaremos tu correo para el playtest. Si hay una plaza para ti, te enviaremos una invitación.</p>
   </div>
  </section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#inicio"><img src="marca.svg?v=kova1" width="46" height="35" alt="">KOVA</a><span>Proyecto independiente en desarrollo · 2026</span><a href="https://discord.gg/GxBXBzqAqT" target="_blank" rel="noopener noreferrer">Discord<i data-icon="ArrowUpRight"></i></a><a href="#inicio">Volver arriba<i data-icon="ArrowUp"></i></a></div></footer>
+<footer><div class="wrap"><a class="brand" href="#inicio"><img src="marca.svg?v=kova1" width="34" height="34" alt="">KOVA</a><span>Proyecto independiente en desarrollo · 2026</span><a href="https://discord.gg/GxBXBzqAqT" target="_blank" rel="noopener noreferrer">Discord</a><a href="https://ko-fi.com/caxte" target="_blank" rel="noopener noreferrer">Ko-fi</a><a href="#inicio">Volver arriba</a></div></footer>
 <dialog aria-labelledby="modalTitle"><button class="icon close" aria-label="Cerrar" data-close data-icon="X"></button><div id="inside"></div></dialog>
 <noscript><a href="assets/valle-trailer.mp4?v=luki1">Ver el tráiler de KOVA</a>. Activa JavaScript para ver las entradas, la galería y el roadmap.</noscript>
 </body></html>

@@ -1,4 +1,4 @@
-[![KOVA](assets/kova.jpg)](https://soycaxte-lab.github.io/kova/)
+[![KOVA](assets/kova-compartir.jpg)](https://soycaxte-lab.github.io/kova/)
 
 # KOVA
 
@@ -19,4 +19,4 @@ La página se escribe en español y también se puede leer en inglés. El botón
 - Lo que no tenga inglés se sigue viendo en español, así que una entrada nueva nunca rompe la página.
 - Al añadir o cambiar un texto en español, hay que añadir o cambiar su inglés en `ingles.js`. `node revisar-ingles.js` dice qué falta.
 - El juego está en español: en el inglés, los nombres de menús y misiones van en español con la traducción entre paréntesis.
-- Al cambiar `valle.js`, `idioma.js` o `ingles.js`, subir el número de `?v=` de ese archivo en `index.html`.
+- Al cambiar `estilo.css`, `valle.js`, `fabricar.js`, `crafteo.js`, `diario.js`, `idioma.js` o `ingles.js`, subir el número de `?v=` de ese archivo en `index.html`.

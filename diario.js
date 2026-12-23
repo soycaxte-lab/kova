@@ -4,6 +4,35 @@ const version = "0.1.2";
 
 const entradas = [
   {
+    "id": "playtest-26-diciembre",
+    "fecha": "2026-12-23",
+    "tipo": "Jugabilidad",
+    "foto": "luki-campamento",
+    "titulo": "Este sábado se juega KOVA",
+    "resumen": "El 26 de diciembre abrimos el valle a los primeros jugadores. Las inscripciones ya están abiertas.",
+    "texto": [
+      "Buscamos personas que quieran jugar y contarnos la verdad: qué se entiende, dónde se pierden y en qué momento se divierten.",
+      "Para participar necesitas un PC con Windows de 64 bits. Deja tu correo en la sección Playtest de esta página. Si hay una plaza para ti, te enviaremos una invitación.",
+      "En nuestro Discord puedes conocer a los demás jugadores y avisarnos si algo falla. KOVA sigue en desarrollo, así que encontrarás cosas por pulir."
+    ]
+  },
+  {
+    "id": "crea-tu-personaje",
+    "fecha": "2026-12-23",
+    "tipo": "Jugabilidad",
+    "foto": "crea-personaje",
+    "titulo": "¿Quién llega al valle?",
+    "resumen": "Niño, niña, hombre o mujer. Ahora eliges quién sobrevive al accidente.",
+    "texto": [
+      "Al empezar una partida puedes crear tu personaje: hay seis peinados, colores para el pelo, la piel, los ojos y la camisa, y un sombrero que puedes llevar puesto o guardar.",
+      "El color de piel que elijas se ve también en tus manos cuando juegas en primera persona. Si cambias de idea, puedes modificar tu aspecto desde la pausa sin perder el progreso.",
+      "Lo estamos probando en la versión interna. El vídeo del comienzo todavía muestra siempre a Liam."
+    ],
+    "fotos": [
+      "personajes"
+    ]
+  },
+  {
     "id": "regreso-a-p24",
     "fecha": "2026-12-20",
     "tipo": "El valle",
@@ -677,6 +706,46 @@ const entradas = [
 
 const medios = [
   [
+    "personajes",
+    "Los cuatro personajes que puedes elegir",
+    "Valle"
+  ],
+  [
+    "j17-rueda",
+    "La casa del pantano, con su rueda de agua",
+    "Valle"
+  ],
+  [
+    "j17-hogar",
+    "El laboratorio J-17 por dentro",
+    "Valle"
+  ],
+  [
+    "pension",
+    "El porche de la pensión de Ana",
+    "Valle"
+  ],
+  [
+    "puesto-24",
+    "La cabaña del guardabosques",
+    "Valle"
+  ],
+  [
+    "pasarela",
+    "La pasarela del Junco con el aire limpio",
+    "Valle"
+  ],
+  [
+    "casa-pinos",
+    "La casa de los pinos al caer la tarde",
+    "Valle"
+  ],
+  [
+    "manantial",
+    "Un manantial curado junto al lago",
+    "Valle"
+  ],
+  [
     "p24-claro",
     "Luki junto a la fogata de P24",
     "Compañero"
@@ -1172,6 +1241,6 @@ const guia = [
   [
     "Radio",
     "¿Cuándo se podrá jugar?",
-    "La prueba 0.1.2 para Windows de 64 bits es privada y se distribuye por invitación a través de itch.io. El cooperativo para dos jugadores es experimental. Todavía no hay fecha para una versión pública."
+    "El playtest es el sábado 26 de diciembre, en PC con Windows de 64 bits. Apúntate en esta página y, si hay una plaza para ti, te enviaremos una invitación. El cooperativo para dos jugadores es experimental. Todavía no hay fecha para una versión pública."
   ]
 ];

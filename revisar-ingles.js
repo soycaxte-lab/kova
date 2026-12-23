@@ -51,7 +51,7 @@ let html=lee('index.html').replace(/<noscript>[\s\S]*?<\/noscript>/g,'').replace
 const limpio=s=>s.replace(/\s+/g,' ').trim();
 const usadas=new Set();
 const tiene=s=>{if(Object.hasOwn(EN.textos,s)){usadas.add(s);return true}return false};
-const iguales=/^(KOVA|Roadmap|Beta|Discord|EN|HELIOS‑7|Dic 2026|Sector B6 · 2049|[\d\s/·→.:,()-]*)$/; // se escriben igual en los dos idiomas o las cambia el código
+const iguales=/^(KOVA|Roadmap|Playtest|Discord|EN|HELIOS‑7|Dic 2026|Sector B6 · 2049|[\d\s/·→.:,()-]*)$/; // se escriben igual en los dos idiomas o las cambia el código
 const corta=t=>'"'+t.slice(0,70)+(t.length>70?'…':'')+'"';
 // Primero los bloques que se traducen enteros (con sus negritas, teclas o enlaces dentro)…
 for(const etiqueta of ['p','li','h1','h2','h3','a','button','span','label'])
@@ -68,7 +68,7 @@ for(const m of lee('index.html').matchAll(/(?:aria-label|aria-roledescription|al
 }
 for(const archivo of ['valle.js','fabricar.js'])for(const m of lee(archivo).matchAll(/\bT\('((?:[^'\\]|\\.)+)'/g))
  if(!tiene(m[1])&&m[1]!=='Compartir '&&!iguales.test(m[1]))faltan.push(archivo+': falta la frase "'+m[1].slice(0,70)+'"');
-['Compartir entrada','Compartir beta','Compartir roadmap','Compartir historia','Compartir proyecto','Ver menos','Ver todas','Beta para PC','La historia',
+['Compartir entrada','Compartir playtest','Compartir roadmap','Compartir historia','Compartir proyecto','Ver menos','Ver todas','Playtest para PC','La historia',
  'Copia el texto para tus redes. Esta vista local no tiene un enlace público.','Copia el texto y el enlace para compartirlos.','KOVA — Diario de desarrollo'].forEach(tiene);
 for(const lista of [entradas.map(p=>p.tipo),etapas.map(e=>e[0]),medios.map(m=>m[2]),guia.flatMap(g=>[g[1],g[2]]),Object.values(crafteo.estaciones)])lista.forEach(tiene);
 const sinUso=Object.keys(EN.textos).filter(k=>!usadas.has(k));

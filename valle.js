@@ -19,13 +19,14 @@ document.addEventListener('click',e=>{if(!e.composedPath().includes($('.burger')
 const nav=$$('nav a');
 const sections=nav.map(a=>$(a.hash));
 function scrollNav(){
- let index=sections.findLastIndex(s=>s.getBoundingClientRect().top<=115);
+ $('header').classList.toggle('lleno',scrollY>40);
+ let index=sections.findLastIndex(s=>s.getBoundingClientRect().top<=140);
  if(scrollY+innerHeight>=document.documentElement.scrollHeight-5)index=sections.length-1;
  nav.forEach((el,k)=>k===index?el.setAttribute('aria-current','location'):el.removeAttribute('aria-current'));
 }
 window.addEventListener('scroll',scrollNav,{passive:true});
 const slides=[
- ['p24-claro',T('Supervivencia en desarrollo'),'KOVA',$('.lead').textContent,$('.actions').innerHTML,T('Campamento P24')],
+ ['valle-tarde',T('Playtest · sábado 26 de diciembre'),'KOVA',$('.lead').textContent,$('.actions').innerHTML,T('Laboratorio J-17')],
  ['domo-granja',T('Cultivo en pruebas'),T('El domo'),T('Venus guardó las semillas. Recupera el invernadero y haz que el agua vuelva a correr antes de la próxima tormenta.'), '<a class="btn primary" href="#entrada/semillas-de-venus">'+T('Leer la nota de Venus')+' '+icon('ArrowRight')+'</a>',T('Granja del domo')],
  ['peces-lago',T('Exploración en pruebas'),T('El naufragio'),T('Dos barcos descansan en el fondo. Busca peces entre las tablas o espera en la orilla hasta que se hunda la boya.'), '<a class="btn primary" href="#entrada/burbujas-en-el-lago">'+T('Aprender a pescar')+' '+icon('ArrowRight')+'</a>',T('Lago de los Adaptados')],
  ['junco',T('Prototipo de bioma'),T('El pantano'),T('Entre las raíces hay una antena. Sintoniza la radio y sigue las luces azules para encontrar el camino de vuelta.'), '<a class="btn primary" href="#entrada/pantano-del-junco">'+T('Conocer el pantano')+' '+icon('ArrowRight')+'</a>',T('Pantano del Junco')],
@@ -34,16 +35,28 @@ const slides=[
 ];
 $('.slider .total').textContent='/ '+String(slides.length).padStart(2,'0');
 const logo=$('h1 img');
+// La portada sigue la hora de quien la mira: de día, al atardecer o de noche.
+const h=new Date().getHours(),momento=h>=7&&h<17?'dia':h>=17&&h<21?'tarde':'noche';
+const portada=$('.landscape img');
+$('.landscape source').srcset=`assets/valle-${momento}-v.webp?v=kova8`;
+portada.src=`assets/valle-${momento}.webp?v=kova8`;
+$('.luces').innerHTML='<b></b>'.repeat(14);
+$$('.luces b').forEach((b,i)=>{
+ const s=n=>{const x=Math.sin((i+1)*n)*1e4;return x-Math.floor(x)};
+ b.style.left=30+s(12.9)*68+'%';b.style.top=42+s(78.2)*48+'%';
+ b.style.setProperty('--x',(s(3.1)-.5)*120+'px');b.style.setProperty('--y',-30-s(5.7)*90+'px');
+ b.style.setProperty('--t',7+s(9.4)*8+'s');b.style.setProperty('--d',-s(4.4)*12+'s');
+});
 let current=0;
 function slide(delta){
  current=(current+delta+slides.length)%slides.length;
  let [,label,title,desc,buttons,lugar]=slides[current];
- let photo=$('.landscape img:nth-child('+(current+1)+')');
+ let photo=$$('.landscape img')[current];
  if(!photo){
    for(let i=$$('.landscape img').length;i<=current;i++)$('.landscape').insertAdjacentHTML('beforeend',img(slides[i][0],slides[i][5],false));
  }
  $$('.landscape img').forEach((el,i)=>{el.classList.toggle('show',i===current);el.setAttribute('aria-hidden',i!==current)});
- $('.hero').classList.toggle('alt',current!==0);
+ $('.hero').classList.toggle('alt',current!==0);$('.luces').hidden=current!==0;
  $('#kicker').textContent=label;$('h1').replaceChildren(current===0?logo:title);$('.lead').textContent=desc;
  $('.actions').innerHTML=buttons;$('#num').textContent=String(current+1).padStart(2,'0');
  $('#lugar').textContent=lugar;
@@ -62,7 +75,7 @@ function swipe(el,change){
 swipe($('.stage'),slide);
 
 let full=false;
-const small=matchMedia('(max-width:620px)');
+const small=matchMedia('(max-width:760px)');
 function moreLabel(){
  $('#more').innerHTML=T(full?'Ver menos':small.matches?'Ver todas':'Ver todas las entradas')+icon(full?'ArrowUp':'ArrowRight');
  $('#more').setAttribute('aria-expanded',full);
@@ -71,9 +84,9 @@ function moreLabel(){
 function posts(){
  $('#posts').innerHTML=entradas.slice(0,full?entradas.length:3).map(p=>`
   <a class="post" href="#entrada/${p.id}">
-    <div class="cover">${img(p.foto)}<span class="tag">${esc(p.tipo)}</span></div>
-    <div class="post-in"><time class="meta" datetime="${p.fecha}">${fecha(p.fecha)}${p.sinIngles?' · ES':''}</time><h3>${esc(p.titulo)}</h3>
-    <p>${esc(p.resumen)}</p><span class="more">${T('Leer entrada')} ${icon('ArrowUpRight')}</span></div>
+    <div class="cover">${img(p.foto)}</div>
+    <span class="meta"><time datetime="${p.fecha}">${fecha(p.fecha)}</time> · ${esc(p.tipo)}${p.sinIngles?' · ES':''}</span><h3>${esc(p.titulo)}</h3>
+    <p>${esc(p.resumen)}</p>
   </a>`).join('');
  moreLabel();
 }
@@ -96,17 +109,22 @@ const temas = [
 ];
 const objetivos=etapas.flatMap(([estado,ic,items],i)=>items.map(([titulo,info,tema])=>({estado,ic,titulo,info,tema,i})));
 $('#legend').innerHTML=etapas.map(([nombre,ic],i)=>`<span class="phase-${i}">${icon(ic)}${esc(nombre)}</span>`).join('');
-$('#plan').innerHTML=temas.map(([id,titulo,ic,foto,clave,desc])=>{
- const tareas=objetivos.filter(t=>t.tema===id);
- return `<section class="step">
-  <h3>${icon(ic)}${esc(titulo)}</h3>${img(foto)}
-  <p class="hook"><strong>${esc(clave)}</strong> ${esc(desc)}</p>
-  <div>${tareas.map(t=>`<details class="phase-${t.i}">
+let tema=0;
+$('#temas').innerHTML=temas.map((t,i)=>`<button data-tema="${i}">${esc(t[1])}</button>`).join('');
+function plan(){
+ const [id,titulo,,foto,clave,desc]=temas[tema],tareas=objetivos.filter(t=>t.tema===id);
+ const n=k=>tareas.filter(t=>t.i===k).length,parte=k=>(100*n(k)/tareas.length).toFixed(1)+'%';
+ $$('[data-tema]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tema)));
+ $('#plan').innerHTML=`<div class="tema"><div>${img(foto,titulo)}<p><strong>${esc(clave)}</strong> ${esc(desc)}</p>
+  <div class="avance" aria-hidden="true"><b></b><u></u></div><p>${T('{n} de {total} objetivos listos',{n:n(0),total:tareas.length})}</p></div>
+  <div class="objetivos">${tareas.map(t=>`<details class="phase-${t.i}">
    <summary>${icon(t.ic)}<span><span class="sr">${esc(t.estado)}. </span>${esc(t.titulo)}</span>${icon('ChevronDown')}</summary>
    <p><b>${esc(t.estado)}</b> ${esc(t.info)}</p>
-  </details>`).join('')}</div>
- </section>`;
-}).join('');
+  </details>`).join('')}</div></div>`;
+ $('.avance b').style.width=parte(0);$('.avance u').style.width=parte(1);
+}
+$('#temas').onclick=e=>{const b=e.target.closest('button');if(b){tema=+b.dataset.tema;plan()}};
+plan();
 
 const chapters=$$('.chapters button');
 function readChapter(index){
@@ -127,13 +145,15 @@ $('#guide').innerHTML=guia.map(([ic,...d])=>detail(d,ic)).join('');
 const tags=[T('Todo'),...new Set(medios.map(m=>m[2]))];
 let filter=0,openGallery=false,items=[],photoIndex=0;
 $('#filters').innerHTML=tags.map((s,i)=>`<button data-filter="${i}">${s}</button>`).join('');
+small.addEventListener('change',()=>gallery());
 function gallery(){
+ const corto=small.matches?5:9;
  items=medios.filter(m=>!filter||m[2]===tags[filter]);
  $$('[data-filter]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===filter)));
- $('#gallery').innerHTML=items.slice(0,openGallery?items.length:6).map(([file,title],i)=>`<button data-photo="${i}" class="tile">${img(file)}<span>${esc(title)}${icon('Maximize2')}</span></button>`).join('');
- $('#expand').hidden=items.length<=6;
+ $('#gallery').innerHTML=items.slice(0,openGallery?items.length:corto).map(([file,title],i)=>`<button data-photo="${i}" class="tile">${img(file)}<span>${esc(title)}${icon('Maximize2')}</span></button>`).join('');
+ $('#expand').hidden=items.length<=corto;
  $('#expand').setAttribute('aria-expanded',openGallery);
- $('#expand').innerHTML=(openGallery?T('Mostrar menos'):T('Mostrar más ({n})',{n:items.length-6}))+icon(openGallery?'Minus':'Plus');
+ $('#expand').innerHTML=(openGallery?T('Mostrar menos'):T('Mostrar más ({n})',{n:items.length-corto}))+icon(openGallery?'Minus':'Plus');
 }
 $('#filters').onclick=e=>{let b=e.target.closest('button');if(b){filter=Number(b.dataset.filter);openGallery=false;gallery()}};
 $('#expand').onclick=()=>{openGallery=!openGallery;gallery();if(!openGallery)$('#galeria').scrollIntoView()};
@@ -214,9 +234,11 @@ function betaMode(){
 }
 betaMode();
 embedBeta.addEventListener('change',betaMode);
-if(location.hash==='#beta'){
+// Los enlaces antiguos a #beta siguen llevando a la inscripción.
+if(location.hash==='#beta')history.replaceState(null,'','#playtest');
+if(location.hash==='#playtest'){
  document.fonts.ready.then(()=>{
-  if(location.hash==='#beta')$('#beta').scrollIntoView({behavior:'instant'});
+  if(location.hash==='#playtest')$('#playtest').scrollIntoView({behavior:'instant'});
  });
 }
 betaLink.addEventListener('click',e=>{
@@ -224,19 +246,19 @@ betaLink.addEventListener('click',e=>{
  e.preventDefault();
  const embed=new URL(betaLink.href);
  embed.searchParams.set('embedded','true');
- modal('beta-dialog',`<div class="modalbar"><h3 id="modalTitle">${T('Lista de espera')}</h3>
+ modal('beta-dialog',`<div class="modalbar"><h3 id="modalTitle">${T('Inscripción al playtest')}</h3>
  <a class="more" href="${esc(betaLink.href)}" target="_blank" rel="noopener noreferrer">${T('Abrir en Google Forms')} ${icon('ArrowUpRight')}</a></div>
- <iframe title="${T('Inscripción a la beta de KOVA')}" src="${esc(embed.href)}" referrerpolicy="no-referrer"></iframe>`);
+ <iframe title="${T('Inscripción al playtest de KOVA')}" src="${esc(embed.href)}" referrerpolicy="no-referrer"></iframe>`);
 });
 function share(){
  const p=entradas.find(x=>location.hash==='#entrada/'+x.id);
  const pub=/^https?:$/.test(location.protocol)&&!/^localhost$|^127\.|^0\.|^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\.|^\[::1\]$|\.local$/i.test(location.hostname);
  const section=$('nav a[aria-current]')?.hash;
- const topic=section==='#beta'?['beta',T('¿Te gustaría probar KOVA en PC? Únete a la lista para explorar el valle con Luki y construir tu primer búnker.')]:
+ const topic=section==='#playtest'?['playtest',T('El sábado 26 de diciembre se juega el playtest de KOVA para PC. Apúntate, conoce a Luki y sobrevive a tu primera tormenta.')]:
   section==='#ruta'?['roadmap',T('Descubre qué funciona ya en el valle, qué estamos probando y qué planeamos para el búnker, HELIOS‑7 y el cooperativo.')]:
   section==='#historia'?['historia',T('El vuelo 72 se parte sobre el valle. Entre los restos del avión y la próxima tormenta, una señal de radio te pone sobre la pista de HELIOS‑7. Descubre la historia.')]:null;
  const url=p||!topic?location.href:location.href.split(/[?#]/)[0]+section;
- const msg=p?'KOVA — '+p.titulo+'\n\n'+p.resumen:topic?'KOVA — '+T(section==='#beta'?'Beta para PC':section==='#ruta'?'Roadmap':'La historia')+'\n\n'+topic[1]:'KOVA\n\n'+T('Entre los pinos del campamento P24 te espera Luki, el perro lobo. ¿Qué le enseñarías primero? Descubre el valle, el mercado y la vida bajo tierra antes de que llegue la tormenta.')+'\n\n'+T('#KOVA #DesarrolloIndie');
+ const msg=p?'KOVA — '+p.titulo+'\n\n'+p.resumen:topic?'KOVA — '+T(section==='#playtest'?'Playtest para PC':section==='#ruta'?'Roadmap':'La historia')+'\n\n'+topic[1]:'KOVA\n\n'+T('Entre los pinos del campamento P24 te espera Luki, el perro lobo. ¿Qué le enseñarías primero? Descubre el valle, el mercado y la vida bajo tierra antes de que llegue la tormenta.')+'\n\n'+T('#KOVA #DesarrolloIndie');
  modal('share-dialog',`<section class="sharebox"><h3 id="modalTitle">${T('Compartir '+(p?'entrada':topic?.[0]||'proyecto'))}</h3><p>${T(pub?'Copia el texto y el enlace para compartirlos.':'Copia el texto para tus redes. Esta vista local no tiene un enlace público.')}</p><textarea id="message" aria-label="${T('Texto para compartir')}" rows="6">${esc(msg+(pub?'\n\n'+url:''))}</textarea><button class="btn primary" data-action="copiar">${icon('Copy')}${T('Copiar texto')}</button></section>`);
 }
 document.addEventListener('click',async e=>{
