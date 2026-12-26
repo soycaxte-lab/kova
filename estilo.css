@@ -187,6 +187,26 @@ details p{padding:0 32px 20px 0;max-width:66ch}
 #plan details p{font-size:15px;padding-right:0}
 #plan details b{display:block;color:var(--state);font-weight:640}
 
+/* Camino */
+.camino-intro{margin:-12px 0 22px;max-width:46em}
+.camino-clave{list-style:none;padding:0;display:flex;gap:8px 22px;flex-wrap:wrap;font-size:14px;color:var(--musgo)}
+.camino-clave li{display:flex;align-items:center;gap:7px}
+.camino-clave svg,.tramo li>i svg{color:var(--state);width:19px}
+.camino{list-style:none;margin:0;padding:0}
+.tramo{display:grid;grid-template-columns:1fr 1.7fr;gap:28px clamp(32px,5vw,72px);align-items:start;padding-block:clamp(32px,4vw,52px);border-top:1px solid var(--linea)}
+.camino-clave+.camino .tramo:first-child{border-top:0;padding-top:28px}
+.tramo img{width:100%;height:auto;aspect-ratio:3/2;border-radius:var(--radio);margin-bottom:20px}
+.tramo h3{font-size:clamp(28px,2.8vw,38px);margin:4px 0 10px}
+.tramo ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px 36px}
+.tramo li{display:flex;gap:12px}
+.tramo li>i{padding-top:3px}
+.tramo h4{margin:0 0 3px;font-size:17px;font-weight:640;line-height:1.4}
+.tramo li p{font-size:15px;line-height:1.55}
+.detalle>summary{font-size:18px;padding-block:22px}
+.detalle[open]{padding-bottom:12px}
+@media(max-width:1000px){.tramo ul{grid-template-columns:1fr;gap:20px}}
+@media(max-width:760px){.tramo{grid-template-columns:minmax(0,1fr)}}
+
 /* Jugar de a dos */
 #coop{background:var(--hoja);border-radius:var(--radio);margin-top:clamp(40px,5vw,64px);padding:clamp(26px,3.6vw,46px)}
 #coop .wrap{width:100%}

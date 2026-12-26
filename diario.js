@@ -1,6 +1,6 @@
 const revision = "01e388bc-0deb-4315-bdd9-a2575de6e0a6";
 
-const version = "0.1.2";
+const version = "0.2.14";
 
 const entradas = [
   {
@@ -1241,6 +1241,6 @@ const guia = [
   [
     "Radio",
     "¿Cuándo se podrá jugar?",
-    "El playtest es el sábado 26 de diciembre, en PC con Windows de 64 bits. Apúntate en esta página y, si hay una plaza para ti, te enviaremos una invitación. El cooperativo para dos jugadores es experimental. Todavía no hay fecha para una versión pública."
+    "El playtest ya está abierto en PC con Windows de 64 bits: la descarga está en nuestro Discord. Después vendrá la beta oficial, que queremos lanzar en Steam. Todavía no hay fecha."
   ]
 ];

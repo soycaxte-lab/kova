@@ -26,7 +26,7 @@ function scrollNav(){
 }
 window.addEventListener('scroll',scrollNav,{passive:true});
 const slides=[
- ['valle-tarde',T('Playtest · sábado 26 de diciembre'),'KOVA',$('.lead').textContent,$('.actions').innerHTML,T('Laboratorio J-17')],
+ ['valle-tarde',T('Playtest abierto · Primer capítulo'),'KOVA',$('.lead').textContent,$('.actions').innerHTML,T('Laboratorio J-17')],
  ['domo-granja',T('Cultivo en pruebas'),T('El domo'),T('Venus guardó las semillas. Recupera el invernadero y haz que el agua vuelva a correr antes de la próxima tormenta.'), '<a class="btn primary" href="#entrada/semillas-de-venus">'+T('Leer la nota de Venus')+' '+icon('ArrowRight')+'</a>',T('Granja del domo')],
  ['peces-lago',T('Exploración en pruebas'),T('El naufragio'),T('Dos barcos descansan en el fondo. Busca peces entre las tablas o espera en la orilla hasta que se hunda la boya.'), '<a class="btn primary" href="#entrada/burbujas-en-el-lago">'+T('Aprender a pescar')+' '+icon('ArrowRight')+'</a>',T('Lago de los Adaptados')],
  ['junco',T('Prototipo de bioma'),T('El pantano'),T('Entre las raíces hay una antena. Sintoniza la radio y sigue las luces azules para encontrar el camino de vuelta.'), '<a class="btn primary" href="#entrada/pantano-del-junco">'+T('Conocer el pantano')+' '+icon('ArrowRight')+'</a>',T('Pantano del Junco')],
@@ -225,37 +225,19 @@ dialog.addEventListener('click',e=>{
 dialog.onclose=()=>{if(!dialog.open){inside.replaceChildren();}};
 window.addEventListener('hashchange',article);
 article();scrollNav();
-const betaLink=$('#beta-link');
-// En pantallas pequeñas el formulario incrustado de Google recorta el texto.
-const embedBeta=matchMedia('(min-width: 800px) and (min-height: 530px)');
-function betaMode(){
- if(embedBeta.matches)betaLink.setAttribute('aria-haspopup','dialog');
- else betaLink.removeAttribute('aria-haspopup');
-}
-betaMode();
-embedBeta.addEventListener('change',betaMode);
-// Los enlaces antiguos a #beta siguen llevando a la inscripción.
+// Los enlaces antiguos a #beta siguen llevando al playtest.
 if(location.hash==='#beta')history.replaceState(null,'','#playtest');
 if(location.hash==='#playtest'){
  document.fonts.ready.then(()=>{
   if(location.hash==='#playtest')$('#playtest').scrollIntoView({behavior:'instant'});
  });
 }
-betaLink.addEventListener('click',e=>{
- if(!embedBeta.matches||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
- e.preventDefault();
- const embed=new URL(betaLink.href);
- embed.searchParams.set('embedded','true');
- modal('beta-dialog',`<div class="modalbar"><h3 id="modalTitle">${T('Inscripción al playtest')}</h3>
- <a class="more" href="${esc(betaLink.href)}" target="_blank" rel="noopener noreferrer">${T('Abrir en Google Forms')} ${icon('ArrowUpRight')}</a></div>
- <iframe title="${T('Inscripción al playtest de KOVA')}" src="${esc(embed.href)}" referrerpolicy="no-referrer"></iframe>`);
-});
 function share(){
  const p=entradas.find(x=>location.hash==='#entrada/'+x.id);
  const pub=/^https?:$/.test(location.protocol)&&!/^localhost$|^127\.|^0\.|^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\.|^\[::1\]$|\.local$/i.test(location.hostname);
  const section=$('nav a[aria-current]')?.hash;
- const topic=section==='#playtest'?['playtest',T('El sábado 26 de diciembre se juega el playtest de KOVA para PC. Apúntate, conoce a Luki y sobrevive a tu primera tormenta.')]:
-  section==='#ruta'?['roadmap',T('Descubre qué funciona ya en el valle, qué estamos probando y qué planeamos para el búnker, HELIOS‑7 y el cooperativo.')]:
+ const topic=section==='#playtest'?['playtest',T('El playtest de KOVA para PC ya está abierto. Conoce a Luki y sobrevive a tu primera tormenta.')]:
+  section==='#ruta'?['roadmap',T('Del playtest a la beta oficial y al juego completo: nuevos biomas, tormentas de nieve, inundaciones y más. Mira lo que viene en KOVA.')]:
   section==='#historia'?['historia',T('El vuelo 72 se parte sobre el valle. Entre los restos del avión y la próxima tormenta, una señal de radio te pone sobre la pista de HELIOS‑7. Descubre la historia.')]:null;
  const url=p||!topic?location.href:location.href.split(/[?#]/)[0]+section;
  const msg=p?'KOVA — '+p.titulo+'\n\n'+p.resumen:topic?'KOVA — '+T(section==='#playtest'?'Playtest para PC':section==='#ruta'?'Roadmap':'La historia')+'\n\n'+topic[1]:'KOVA\n\n'+T('Entre los pinos del campamento P24 te espera Luki, el perro lobo. ¿Qué le enseñarías primero? Descubre el valle, el mercado y la vida bajo tierra antes de que llegue la tormenta.')+'\n\n'+T('#KOVA #DesarrolloIndie');
