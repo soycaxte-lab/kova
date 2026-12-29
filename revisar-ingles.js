@@ -12,6 +12,20 @@ vm.runInContext(lee('diario.js')+'\n;this.d={entradas,medios,etapas,guia};',caja
 vm.runInContext(lee('crafteo.js')+'\n;this.c=crafteo;',caja);
 const EN=caja.window.EN,{entradas,medios,etapas,guia}=caja.d,crafteo=caja.c;
 const faltan=[],sobran=[];
+// Un enlace compartido debe abrir la misma entrada con cualquiera de los dos idiomas.
+const ids=new Set(),archivos=new Set(fs.readdirSync(path.join(__dirname,'assets')));
+const medio=nombre=>{if(!archivos.has(nombre))faltan.push('No se encuentra assets/'+nombre)};
+for(const p of entradas){
+ if(ids.has(p.id))faltan.push('Entrada duplicada: '+p.id);
+ ids.add(p.id);
+ for(const foto of [p.foto,...(p.fotos||[])])medio(foto+'.webp');
+ if(p.audio)medio(p.audio+'.mp3');
+ if(p.cepillos)for(let i=1;i<=3;i++)medio('cepillo-'+i+'.webp');
+}
+for(const [foto] of medios)medio(foto+'.webp');
+for(const m of lee('index.html').matchAll(/href="#entrada\/([^"]+)"/g))
+ if(!ids.has(m[1]))faltan.push('Enlace a entrada inexistente: '+m[1]);
+for(const m of lee('index.html').matchAll(/(?:src|poster)="assets\/([^"?/]+)/g))medio(m[1]);
 
 for(const p of entradas){
  const e=EN.entradas[p.id];

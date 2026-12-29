@@ -23,13 +23,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="marca.svg?v=kova1">
 <link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=kova11">
+<link rel="stylesheet" href="estilo.css?v=kova29a">
 <script src="iconos.js?v=kova8" defer></script>
-<script src="ingles.js?v=en6" defer></script>
-<script src="diario.js?v=valle23" defer></script>
+<script src="ingles.js?v=kova29a" defer></script>
+<script src="diario.js?v=kova29a" defer></script>
 <script src="crafteo.js?v=valle25" defer></script>
 <script src="idioma.js?v=en2" defer></script>
-<script src="valle.js?v=valle24" defer></script>
+<script src="valle.js?v=kova29a" defer></script>
 <script src="fabricar.js?v=kova4" defer></script>
 </head>
 <body>
@@ -69,6 +69,38 @@
    </div>
   </div>
  </section>
+ <section class="wrap block" id="camara" aria-labelledby="cam-title">
+  <div class="spotlight">
+   <div class="camera-copy">
+    <div class="meta"><b><span>Playtest</span> 0.2.19</b><time datetime="2026-12-29">29 / 12 / 2026</time></div>
+    <h2 id="cam-title">Elige tu vista del valle</h2>
+    <p>Compara el mismo sendero y mira cómo gira la cámara al correr. ¿Qué vista dejarías por defecto?</p>
+    <div class="camera-links"><a class="btn luz" href="https://discord.gg/GxBXBzqAqT" target="_blank" rel="noopener noreferrer"><i data-icon="MessageCircle"></i>Opina en Discord</a>
+    <a class="more" href="#entrada/camara-al-hombro">Ver los ajustes<i data-icon="ArrowRight"></i></a></div>
+   </div>
+   <div id="camera-demo" class="camera-demo">
+    <div class="camera-view">
+     <video controls muted playsinline preload="none" poster="assets/camara-hombro.webp" src="assets/camara-valle.mp4" aria-label="Cámara clásica y al hombro"></video>
+     <img hidden loading="lazy" width="1280" height="720" alt="">
+    </div>
+    <div class="camera-modes" role="group" aria-label="Comparar cámaras">
+     <button type="button" aria-pressed="false" data-view="camara-clasica">Antes · Clásica</button>
+     <button type="button" aria-pressed="false" data-view="camara-hombro">Ahora · Al hombro</button>
+     <button type="button" aria-pressed="true" data-view="video">Vídeo · 12 s</button>
+    </div>
+   </div>
+  </div>
+  <details class="patches">
+   <summary>Cambios del playtest<i data-icon="ChevronDown"></i></summary>
+   <p><strong>0.2.19</strong> Vista al hombro, ajustes de cámara y brillo, y controles para ROG Ally.</p>
+   <p><strong>0.2.18</strong> Sonidos de animales, pasos, radio y agua. Nueva entrada a HELIOS‑7.</p>
+   <p><strong>0.2.17</strong> El botón A confirma una sola opción por pulsación.</p>
+   <p><strong>0.2.15 – 0.2.16</strong> Descarga más ligera y calidad Mínima para equipos modestos.</p>
+   <p><strong>0.3.3 · <span>En pruebas internas</span></strong> Domo, patio de gallinas y cooperativo para dos.</p>
+   <p>La versión que puedes descargar está en #anuncios de Discord.</p>
+   <a class="more" href="#diario">Leer el diario<i data-icon="ArrowRight"></i></a>
+  </details>
+ </section>
  <section id="juego" class="wrap block" aria-labelledby="juego-title">
   <h2 id="juego-title" class="frase">Un avión caído, un valle abandonado y un perro lobo que quiere conocerte.</h2>
   <p class="intro">KOVA es una aventura de supervivencia para PC, en primera y tercera persona.</p>
@@ -104,7 +136,7 @@
     <div class="scene-text">
      <div><span class="meta"><i data-icon="CloudLightning"></i> El valle · Superficie</span><h3>El aire tiene un límite</h3></div>
      <div>
-     <p>HELIOS debía controlar el clima. Algo salió mal. Ahora las tormentas eléctricas traen consigo una nube tóxica y hasta el agua del lago está contaminada.</p>
+     <p>La compañía HELIOS abandonó el valle. Las tormentas eléctricas arrastran una nube tóxica y hasta el agua del lago está contaminada.</p>
      <p>Entre tormentas se abre una «ventana» de aire limpio. Tienes tiempo para cruzar el bosque, registrar el pueblo y volver. Al otro lado del puente queda una casa por explorar. La alerta acaba de sonar. ¿Te arriesgas?</p>
      <button class="more" data-next="2">La señal <i data-icon="ArrowRight"></i></button>
      </div>
@@ -134,7 +166,7 @@
    <div class="craft-bar"><div id="craft-filters" class="tabs" role="group" aria-label="Filtrar recetas"></div><span id="craft-count" aria-live="polite"></span></div>
    <div id="craft"></div>
    <div class="end"><button class="btn suave" id="craft-more" aria-controls="craft" aria-expanded="false"></button></div>
-   <p id="craft-note" class="nota">Lista sacada del juego en desarrollo ({fecha}). Puede cambiar. En el playtest del 26 faltan algunas cosas y otras se fabrican con materiales distintos.</p>
+   <p id="craft-note" class="nota">Recetas de la versión en desarrollo ({fecha}). En el playtest pueden variar los materiales y algunas recetas aún no están disponibles.</p>
   </div>
  </section>
  <section id="diario" class="wrap block">
@@ -155,10 +187,12 @@
     </div>
     <ul>
      <li class="phase-0"><i data-icon="CircleCheck"></i><div><h4>El vuelo 72 <span class="sr">Listo</span></h4><p>Despiertas entre los restos y buscas con qué sobrevivir.</p></div></li>
+     <li class="phase-0"><i data-icon="CircleCheck"></i><div><h4>Cámara y controles <span class="sr">Listo</span></h4><p>Alterna entre la vista clásica y la cámara al hombro. Ajusta la altura, la distancia y el brillo.</p></div></li>
+     <li class="phase-0"><i data-icon="CircleCheck"></i><div><h4>Un valle de sonidos <span class="sr">Listo</span></h4><p>Escucha los pasos, la radio, los animales y las señales de salud baja.</p></div></li>
      <li class="phase-0"><i data-icon="CircleCheck"></i><div><h4>Tu primer refugio <span class="sr">Listo</span></h4><p>Cavas, cierras la escotilla y esperas a que pase la tormenta tóxica.</p></div></li>
      <li class="phase-0"><i data-icon="CircleCheck"></i><div><h4>Luki <span class="sr">Listo</span></h4><p>Lo curas, te ganas su confianza y te acompaña.</p></div></li>
      <li class="phase-0"><i data-icon="CircleCheck"></i><div><h4>El pantano y su manantial <span class="sr">Listo</span></h4><p>Entras con máscara y limpias la primera agua del valle.</p></div></li>
-     <li class="phase-0"><i data-icon="CircleCheck"></i><div><h4>Nidos y un pollito <span class="sr">Listo</span></h4><p>Hay nidos escondidos. De un huevo sale Rayito.</p></div></li>
+     <li class="phase-0"><i data-icon="CircleCheck"></i><div><h4>Nidos y un pollito <span class="sr">Listo</span></h4><p>Busca entre ocho nidos y lleva el huevo a J‑17 para conocer a Rayito.</p></div></li>
     </ul>
    </li>
    <li class="tramo">
@@ -170,6 +204,7 @@
     </div>
     <ul>
      <li class="phase-1"><i data-icon="CircleDot"></i><div><h4>Todo el valle <span class="sr">En pruebas</span></h4><p>El pueblo, la granja, el lago, el oasis, la montaña y el mercado de Los Adaptados.</p></div></li>
+     <li class="phase-1"><i data-icon="CircleDot"></i><div><h4>El cepillo del domo <span class="sr">En pruebas</span></h4><p>Comparte las mejoras del cepillo y pule los cristales después de una tormenta si te apetece.</p></div></li>
      <li class="phase-1"><i data-icon="CircleDot"></i><div><h4>HELIOS‑7 por dentro <span class="sr">En pruebas</span></h4><p>Cruza la puerta y descubre qué dejó encendido la compañía.</p></div></li>
      <li class="phase-1"><i data-icon="CircleDot"></i><div><h4>Devolver la vida al valle <span class="sr">En pruebas</span></h4><p>Recupera la luz, limpia los manantiales y cura a los animales.</p></div></li>
      <li class="phase-1"><i data-icon="CircleDot"></i><div><h4>Las cuatro estaciones <span class="sr">En pruebas</span></h4><p>En invierno el valle se cubre de nieve, el lago se congela y hace falta ropa de abrigo.</p></div></li>
@@ -191,7 +226,7 @@
      <li class="phase-2"><i data-icon="CircleDashed"></i><div><h4>Inundaciones <span class="sr">En el plan</span></h4><p>El río crece, corta los caminos y amenaza tu refugio.</p></div></li>
      <li class="phase-2"><i data-icon="CircleDashed"></i><div><h4>Más estaciones de HELIOS <span class="sr">En el plan</span></h4><p>Sigue la señal hasta el final de la historia.</p></div></li>
      <li class="phase-2"><i data-icon="CircleDashed"></i><div><h4>Luki crece <span class="sr">En el plan</span></h4><p>Entrena su olfato y prepárale su rincón en el búnker.</p></div></li>
-     <li class="phase-2"><i data-icon="CircleDashed"></i><div><h4>Más huevos por encontrar <span class="sr">En el plan</span></h4><p>Cada uno esconde una gallina distinta.</p></div></li>
+     <li class="phase-1"><i data-icon="CircleDot"></i><div><h4>El patio de las gallinas <span class="sr">En pruebas</span></h4><p>Estamos probando doce nidos, un diario de búsqueda y una recompensa.</p></div></li>
     </ul>
    </li>
   </ol>
@@ -211,7 +246,7 @@
    </div>
    <div id="coop-guide" hidden>
     <ol>
-     <li><h3>Preparen los dos PC</h3><p>Con su invitación de itch.io, descarguen los dos el ZIP 0.1.2. Esta prueba empieza con un guardado nuevo y conserva aparte el de la 0.1.1. Extraigan la carpeta completa y abran el ejecutable incluido en esa versión.</p></li>
+     <li><h3>Preparen los dos PC</h3><p>Para esta prueba privada necesitan la misma versión cooperativa en ambos equipos. Extraigan la carpeta completa y sigan las instrucciones de la invitación. El playtest público es para una persona.</p></li>
      <li><h3>Creen la partida</h3><p>Entren al valle en la misma red privada. El anfitrión guarda con <kbd>F5</kbd> y abre <kbd>Esc</kbd> → Jugar de a dos → <strong>Crear partida aquí</strong>.</p></li>
      <li><h3>Reúnanse en el valle</h3><p>En la misma red, el invitado elige <strong>Unirme (misma Wi-Fi)</strong>. Desde otra casa, prueben con una red privada virtual compartida. Escriban la dirección del anfitrión en esa red y pulsen <strong>Unirme con esa dirección</strong>.</p></li>
     </ol>

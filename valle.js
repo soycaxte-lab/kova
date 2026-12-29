@@ -94,7 +94,7 @@ $('#more').onclick=()=>{full=!full;posts()};
 small.addEventListener('change',moreLabel);
 posts();
 const detail=([title,desc],ic='')=>`<details><summary>${ic?icon(ic):''}${esc(title)}${icon('ChevronDown')}</summary><p>${esc(desc)}</p></details>`;
-$('#version').textContent=T('Versión')+' '+version;
+$('#version').textContent=T('Versión del playtest')+' '+version;
 const fechaAvance=entradas.map(p=>p.fecha).sort().at(-1);
 if(fechaAvance){
  const sello=$('#ruta time');
@@ -193,14 +193,41 @@ function trailer(play){
  const video=inside.querySelector('video');
  if(play)video.play().catch(()=>{}); // Los controles siguen disponibles si el navegador requiere otro toque.
 }
+// Tanto el enlace directo del diario como la portada ofrecen la misma comparación.
+const demo=$('#camera-demo');
+const player=demo.querySelector('video');
+function selectCamera(root,button){
+ const video=root.querySelector('video'),still=root.querySelector('img');
+ const view=button.dataset.view;
+ root.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b===button));
+ video.hidden=view!=='video';
+ still.hidden=!video.hidden;
+ if(video.hidden){
+  video.pause();
+  still.alt=medios.find(m=>m[0]===view)[1];
+  still.src='assets/'+view+'.webp';
+ }else video.play().catch(()=>{});
+}
+document.addEventListener('click',e=>{
+ const choice=e.target.closest('[data-view]');
+ if(choice)selectCamera(choice.closest('.camera-demo'),choice);
+});
+dialog.addEventListener('beforetoggle',e=>{if(e.newState==='open')player.pause()});
+function brushGallery(){
+ const names=[T('Rústico'),T('Restaurado'),'HELIOS'];
+ return `<div class="brushes" role="group" aria-label="${T('Del cepillo rústico al HELIOS')}">
+ ${names.map((name,i)=>`<figure><img src="assets/cepillo-${i+1}.webp" alt=""><figcaption>${esc(name)}</figcaption></figure>`).join('')}</div>`;
+}
 function article(){
  if(location.hash==='#trailer'){trailer(false);return}
  const entry=entradas.find(p=>location.hash==='#entrada/'+p.id);
  if(!entry){if(dialog.open)dialog.close();return}
  const p=entry;
- modal('reading',`<article class="article">${img(p.foto,p.titulo,false)}
+ modal('reading',`<article class="article">${p.comparar?'<div class="camera-demo">'+demo.innerHTML+'</div>':img(p.foto,p.titulo,false)}
  <div class="inner"><div class="meta"><b>${esc(p.tipo)}</b> · ${fecha(p.fecha)}</div>
  <h3 id="modalTitle">${esc(p.titulo)}</h3>${p.sinIngles?'<p class="sin-ingles">This entry is not available in English yet.</p>':''}${p.texto.map(t=>'<p>'+esc(t)+'</p>').join('')}
+ ${p.cepillos?brushGallery():''}
+ ${p.comparar?`<a class="btn luz" href="${$('#camara .camera-links a').href}" target="_blank" rel="noopener noreferrer">${icon('MessageCircle')}${T('Opina en Discord')}</a>`:''}
  ${p.audio?`<div class="sound">${icon('Headphones')}${esc(p.sonido)}</div><audio controls preload="none" src="assets/${p.audio}.mp3"></audio>`:''}
  <div class="photos">${(p.fotos||[]).map(f=>img(f,medios.find(m=>m[0]===f)?.[1]||'',false)).join('')}</div>
  <div class="article-foot"><button data-close class="more">${icon('ArrowLeft')}${T('Volver al diario')}</button>
@@ -239,7 +266,7 @@ function share(){
  const topic=section==='#playtest'?['playtest',T('El playtest de KOVA para PC ya está abierto. Conoce a Luki y sobrevive a tu primera tormenta.')]:
   section==='#ruta'?['roadmap',T('Del playtest a la beta oficial y al juego completo: nuevos biomas, tormentas de nieve, inundaciones y más. Mira lo que viene en KOVA.')]:
   section==='#historia'?['historia',T('El vuelo 72 se parte sobre el valle. Entre los restos del avión y la próxima tormenta, una señal de radio te pone sobre la pista de HELIOS‑7. Descubre la historia.')]:null;
- const url=p||!topic?location.href:location.href.split(/[?#]/)[0]+section;
+ const url=location.origin+location.pathname+'?lang='+IDIOMA+(p||!topic?location.hash:section);
  const msg=p?'KOVA — '+p.titulo+'\n\n'+p.resumen:topic?'KOVA — '+T(section==='#playtest'?'Playtest para PC':section==='#ruta'?'Roadmap':'La historia')+'\n\n'+topic[1]:'KOVA\n\n'+T('Entre los pinos del campamento P24 te espera Luki, el perro lobo. ¿Qué le enseñarías primero? Descubre el valle, el mercado y la vida bajo tierra antes de que llegue la tormenta.')+'\n\n'+T('#KOVA #DesarrolloIndie');
  modal('share-dialog',`<section class="sharebox"><h3 id="modalTitle">${T('Compartir '+(p?'entrada':topic?.[0]||'proyecto'))}</h3><p>${T(pub?'Copia el texto y el enlace para compartirlos.':'Copia el texto para tus redes. Esta vista local no tiene un enlace público.')}</p><textarea id="message" aria-label="${T('Texto para compartir')}" rows="6">${esc(msg+(pub?'\n\n'+url:''))}</textarea><button class="btn primary" data-action="copiar">${icon('Copy')}${T('Copiar texto')}</button></section>`);
 }
@@ -249,7 +276,7 @@ document.addEventListener('click',async e=>{
    e.preventDefault();cameFrom=location.href;history.pushState(null,'','#trailer');trailer(true);return;
  }
  if(t.hasAttribute('data-film-link')){
-   const url=document.querySelector('link[rel=canonical]').href+'#trailer';
+   const url=document.querySelector('link[rel=canonical]').href+'?lang='+IDIOMA+'#trailer';
    try{await navigator.clipboard.writeText(url);t.innerHTML=icon('Check')+T('Enlace copiado');t.classList.add('copied')}
    catch{t.outerHTML='<input aria-label="'+T('Enlace del tráiler')+'" readonly value="'+esc(url)+'">';inside.querySelector('input').select()}
    return;

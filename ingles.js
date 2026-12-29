@@ -8,6 +8,34 @@
 // Lo que no esté aquí se muestra en español; nada se rompe.
 window.EN = {
  textos: {
+  "Cámara y controles": "Camera and controls",
+  "Alterna entre la vista clásica y la cámara al hombro. Ajusta la altura, la distancia y el brillo.": "Switch between classic and over-the-shoulder views. Adjust height, distance and brightness.",
+  "Un valle de sonidos": "Sounds of the valley",
+  "Escucha los pasos, la radio, los animales y las señales de salud baja.": "Listen for footsteps, the radio, animals and low health cues.",
+  "El cepillo del domo": "The dome brush",
+  "Comparte las mejoras del cepillo y pule los cristales después de una tormenta si te apetece.": "Share brush upgrades and polish the panes after a storm whenever you like.",
+  "Cámara clásica y al hombro": "Classic and over-the-shoulder cameras",
+  "Antes · Clásica": "Before · Classic",
+  "Ahora · Al hombro": "Now · Shoulder",
+  "Vídeo · 12 s": "Video · 12s",
+  "Comparar cámaras": "Compare cameras",
+  "Elige tu vista del valle": "Find your view of the valley",
+  "Compara el mismo sendero y mira cómo gira la cámara al correr. ¿Qué vista dejarías por defecto?": "Compare the same trail and see how the camera turns as you run. Which view would you set as the default?",
+  "Opina en Discord": "Join the discussion on Discord",
+  "Ver los ajustes": "See camera settings",
+  "Cambios del playtest": "Playtest changes",
+  "Vista al hombro, ajustes de cámara y brillo, y controles para ROG Ally.": "Shoulder view, camera and brightness settings, and ROG Ally controls.",
+  "Sonidos de animales, pasos, radio y agua. Nueva entrada a HELIOS‑7.": "Animal calls, footsteps, radio and water sounds. A new opening at HELIOS‑7.",
+  "El botón A confirma una sola opción por pulsación.": "The A button confirms one choice per press.",
+  "Descarga más ligera y calidad Mínima para equipos modestos.": "Smaller download and Mínima (Minimum) graphics for modest PCs.",
+  "En pruebas internas": "In internal testing",
+  "Domo, patio de gallinas y cooperativo para dos.": "Greenhouse, chicken yard and two-player co-op.",
+  "Del cepillo rústico al HELIOS": "From the rustic brush to HELIOS",
+  "Rústico": "Rustic",
+  "Restaurado": "Restored",
+  "La versión que puedes descargar está en #anuncios de Discord.": "Check #anuncios on Discord for the current download.",
+  "Versión del playtest": "Playtest build",
+  "Leer el diario": "Read the devlog",
   // --- Página nueva (dic 2026) ---
   "Ir al contenido": "Skip to content",
   "Un avión caído, un valle abandonado y un perro lobo que quiere conocerte.": "A fallen plane, an abandoned valley and a wolfdog who wants to meet you.",
@@ -101,7 +129,7 @@ window.EN = {
   "El pantano y su manantial": "The swamp and its spring",
   "Entras con máscara y limpias la primera agua del valle.": "You go in with a mask and clean the first water in the valley.",
   "Nidos y un pollito": "Nests and a chick",
-  "Hay nidos escondidos. De un huevo sale Rayito.": "There are hidden nests. Rayito hatches from one egg.",
+  "Busca entre ocho nidos y lleva el huevo a J‑17 para conocer a Rayito.": "Search eight nests and take the egg to J‑17 to meet Rayito.",
   "El campamento P24 cubierto de nieve, en una prueba del invierno": "Camp P24 covered in snow, in a winter test",
   "Lo próximo": "Up next",
   "La beta oficial": "The official beta",
@@ -134,8 +162,8 @@ window.EN = {
   "Sigue la señal hasta el final de la historia.": "Follow the signal to the end of the story.",
   "Luki crece": "Luki grows up",
   "Entrena su olfato y prepárale su rincón en el búnker.": "Train his nose and set up his own corner in the bunker.",
-  "Más huevos por encontrar": "More eggs to find",
-  "Cada uno esconde una gallina distinta.": "Each one hides a different hen.",
+  "El patio de las gallinas": "The chicken yard",
+  "Estamos probando doce nidos, un diario de búsqueda y una recompensa.": "We’re testing twelve nests, a field journal and a reward.",
   "Así va cada parte del juego": "How each part of the game is going",
   "Playtest abierto · Primer capítulo": "Playtest open · First chapter",
   "Juega el playtest": "Play the playtest",
@@ -151,7 +179,6 @@ window.EN = {
 
   // --- Roadmap ---
   "Estado de los objetivos": "Goal status",
-  "Versión": "Version",
   "Implementado": "Done",
   "En pruebas": "In testing",
   "En el plan": "Planned",
@@ -173,7 +200,7 @@ window.EN = {
   "Un búnker entre dos": "One bunker, two survivors",
   "Cómo jugar juntos": "How to play together",
   "Preparen los dos PC": "Get both PCs ready",
-  "Con su invitación de itch.io, descarguen los dos el ZIP 0.1.2. Esta prueba empieza con un guardado nuevo y conserva aparte el de la 0.1.1. Extraigan la carpeta completa y abran el ejecutable incluido en esa versión.": "With your itch.io invitation, both of you download the 0.1.2 ZIP. This test starts with a new save and keeps the 0.1.1 save separate. Extract the whole folder and open the executable included in that version.",
+  "Para esta prueba privada necesitan la misma versión cooperativa en ambos equipos. Extraigan la carpeta completa y sigan las instrucciones de la invitación. El playtest público es para una persona.": "For this private test, install the same co-op build on both PCs. Extract the entire folder and follow the instructions in the invitation. The public playtest is single-player.",
   "Creen la partida": "Host the game",
   "Entren al valle en la misma red privada. El anfitrión guarda con <kbd>F5</kbd> y abre <kbd>Esc</kbd> → Jugar de a dos → <strong>Crear partida aquí</strong>.": "Enter the valley on the same private network. The host saves with <kbd>F5</kbd> and opens <kbd>Esc</kbd> → Jugar de a dos (Play together) → <strong>Crear partida aquí</strong> (Host a game here).",
   "Reúnanse en el valle": "Meet in the valley",
@@ -193,7 +220,7 @@ window.EN = {
   "Niebla tóxica sobre el claro del avión": "Toxic fog over the crash clearing",
   "El valle · Superficie": "The valley · Surface",
   "El aire tiene un límite": "The air has a limit",
-  "HELIOS debía controlar el clima. Algo salió mal. Ahora las tormentas eléctricas traen consigo una nube tóxica y hasta el agua del lago está contaminada.": "HELIOS was supposed to control the weather. Something went wrong. Now the lightning storms bring a toxic cloud with them, and even the lake water is contaminated.",
+  "La compañía HELIOS abandonó el valle. Las tormentas eléctricas arrastran una nube tóxica y hasta el agua del lago está contaminada.": "The HELIOS company abandoned the valley. Electrical storms bring a toxic cloud, and even the lake water is contaminated.",
   "Entre tormentas se abre una «ventana» de aire limpio. Tienes tiempo para cruzar el bosque, registrar el pueblo y volver. Al otro lado del puente queda una casa por explorar. La alerta acaba de sonar. ¿Te arriesgas?": "Between storms, a “window” of clean air opens. You have time to cross the forest, search the town and get back. Across the bridge there's one house left to explore. The alert has just sounded. Do you risk it?",
   "Los molinos de HELIOS entre los pinos": "The HELIOS wind turbines among the pines",
   "Red de emergencia": "Emergency network",
@@ -227,7 +254,7 @@ window.EN = {
   "Filtrar recetas": "Filter recipes",
   "Buscar una receta": "Search for a recipe",
   "Busca un objeto o un material": "Search for an item or a material",
-  "Lista sacada del juego en desarrollo ({fecha}). Puede cambiar. En el playtest del 26 faltan algunas cosas y otras se fabrican con materiales distintos.": "List taken from the game in development ({fecha}). It may change. In the playtest on the 26th some items are missing and others use different materials.",
+  "Recetas de la versión en desarrollo ({fecha}). En el playtest pueden variar los materiales y algunas recetas aún no están disponibles.": "Recipes from the development build ({fecha}). Some recipes are unavailable in the playtest or use different ingredients.",
   "A mano": "By hand",
   "Mesa de trabajo": "Workbench",
   "Fogata": "Campfire",
@@ -301,22 +328,83 @@ window.EN = {
  },
 
  entradas: {
-  "playtest-26-diciembre": {
-   titulo: "Play KOVA this Saturday",
-   resumen: "On December 26 we open the valley to its first players. Sign-ups are open now.",
-   texto: [
-    "We're looking for people who want to play and tell us the truth: what makes sense, where you get lost and when you have fun.",
-    "To take part you need a 64-bit Windows PC. Leave your email in the Playtest section of this page. If there's a spot for you, we'll send you an invitation. The game is in Spanish for now.",
-    "On our Discord you can meet the other players and let us know if something breaks. KOVA is still in development, so expect some rough edges."
-   ]
+  "camara-al-hombro": {
+    "titulo": "Over the shoulder in the valley",
+    "resumen": "See the same trail through both cameras in playtest 0.2.19. Which would you start with?",
+    "texto": [
+      "Run down a trail and your character moves off center, leaving the path in view. Step inside a cabin and the camera moves closer to your shoulder so you can still see your character. Press V when you want to switch to first person.",
+      "Go to Esc → Opciones (Options) → Tercera persona (Third person) to choose Al hombro (Shoulder) or Clásica (Classic) and adjust distance and height. Hold Alt to look around as you walk.",
+      "Watch the turn six seconds in. Does the camera keep up or feel a little slow? Tell us which view you prefer in #ideas-y-sugerencias on Discord."
+    ]
   },
+  "luki-al-atardecer": {
+    "titulo": "Luki comes running",
+    "resumen": "Sunset is at 10 pm. If you’re still outside, listen for owls.",
+    "texto": [
+      "Playtest 0.2.19 softens the midday light and the glare on snow. Adjust brightness in Opciones (Options). More animals come out after dark and you can hear owls.",
+      "Pick a face and body separately. You’ll see both hands at work when you search for supplies, and Luki runs to meet you.",
+      "We also sealed a sliver of light at the shelter entrance and cleared the grass that hovered over its edge."
+    ]
+  },
+  "tres-cepillos": {
+    "titulo": "Three brushes for the dome",
+    "resumen": "In testing for the full game. The brush you craft changes as you restore the greenhouse.",
+    "texto": [
+      "Your first brush is wood and rope. Clean the second pane and the rustic brush gets an upgrade. Restore power with the P‑72 to unlock the HELIOS model.",
+      "In co-op testing, you share each upgrade. Once either player cleans that second pane, both can use the restored brush.",
+      "After a storm you can come back to polish the panes with HELIOS. If you’d rather explore, your crops keep growing."
+    ]
+  },
+  "sonidos-del-valle": {
+    "titulo": "Listen to the valley",
+    "resumen": "Playtest 0.2.18 gives you more to listen for from your very first steps.",
+    "texto": [
+      "You start at grass level facing the door to HELIOS‑7. Out in the valley you can hear footsteps, a door swinging open and the radio. Animals have voices of their own, too.",
+      "Sound follows your movement as you swim or fall. Taking a hit, running low on health and finishing a mission each have their own cue so you can keep your eyes on the trail."
+    ]
+  },
+  "mando-en-el-valle": {
+    "titulo": "One press, one action",
+    "resumen": "Better gamepad controls on Windows and a way to check inputs on ROG Ally.",
+    "texto": [
+      "In 0.2.17 we fixed a bug where pressing A to confirm a choice could also activate the next one. The D-pad now moves one item at a time. The game can read controllers directly through Windows if they aren’t recognized at first.",
+      "In 0.2.19 you can walk with the arrow keys. On ROG Ally, open the pause menu to check whether the game sees your button presses or the controls are acting as a mouse."
+    ]
+  },
+  "doce-nidos": {
+    "titulo": "A yard for twelve hens",
+    "resumen": "The playtest hides eight nests and one egg. We’re testing a longer search in the full game.",
+    "texto": [
+      "In chapter one you can take an egg to the incubator at J‑17. If you’ve met Rayito, you’ve seen how this story begins.",
+      "The internal build has twelve nests, a chicken yard and a journal to track the search. There’s a reward for completing the collection.",
+      "We’re also testing the start of the chapter with two players. The public playtest remains single-player."
+    ]
+  },
+  "valle-mas-ligero": {
+    "titulo": "A lighter valley",
+    "resumen": "A graphics option for modest PCs and a smaller download in 0.2.16.",
+    "texto": [
+      "With 0.2.15 we added Mínima (Minimum) quality and simplified distant scenery. Try this setting if your frame rate drops as you cross the forest.",
+      "The 0.2.16 download went from 2.26 to 1.59 GB. Those sizes apply to that release. Check #anuncios on Discord for the current download.",
+      "You can also drop items from your backpack and rotate interior walls with the mouse wheel before placing them.",
+      "Underground, your shelter gets darker the deeper you dig. Take a lamp before you open another tunnel."
+    ]
+  },
+  "playtest-26-diciembre": {
+  "titulo": "Chapter one opens",
+  "resumen": "On December 26 we welcomed our first players to the valley.",
+  "texto": [
+    "The download for 64-bit Windows PCs is in #anuncios on our Discord. Chapter one is single-player and in Spanish.",
+    "Where did you get lost? What did you do when you heard the first warning? Tell us in #ideas-y-sugerencias."
+  ]
+},
   "crea-tu-personaje": {
    titulo: "Who arrives in the valley?",
-   resumen: "Boy, girl, man or woman. Now you choose who survives the crash.",
+   resumen: "A look back at our first character customization options for the crash survivor.",
    texto: [
     "When you start a game you can create your character: there are six hairstyles, colors for hair, skin, eyes and shirt, and a hat you can wear or put away.",
     "The skin color you choose also shows on your hands in first person. If you change your mind, you can edit your look from the pause menu without losing progress.",
-    "We're testing it in the internal version. The opening video still always shows Liam."
+    "These images show the December prototype. Since 0.2.19 you can choose your face and body separately."
    ]
   },
   "regreso-a-p24": {
@@ -734,6 +822,22 @@ window.EN = {
  },
 
  ruta: {
+  "valle-v2": [
+    "Camera and controls",
+    "Switch between classic and over-the-shoulder views. Adjust height, distance and brightness."
+  ],
+  "voz-valle": [
+    "Sounds of the valley",
+    "Listen for footsteps, the radio, animals and low health cues."
+  ],
+  "cepillo-p72": [
+    "The dome brush",
+    "Share brush upgrades and polish the panes after a storm whenever you like."
+  ],
+  "doce-nidos": [
+    "The chicken yard",
+    "We’re testing twelve nests, a field journal and a reward."
+  ],
   "exploracion": ["Explore the valley", "Follow the mission on the map, mark routes and listen to the howls to tell packs apart. At outpost P24-B you can salvage parts from the generator with the wrench. If you die, open the map with M and look for «Tus cosas» (Your things) to recover what you lost."],
   "excavacion": ["Dig and reinforce", "Dig out rooms and connect floors with stairs. Use B to find and place pieces. The hammer reinforces walls and armors partitions."],
   "cultivos": ["Grow and cook", "Each crop has its own watering needs. The garden missions guide you to your first harvest."],
@@ -765,7 +869,6 @@ window.EN = {
   "mundo-compartido": ["A shared world", "Both players share tunnels, doors, cables, boxes, storms and the HELIOS‑7 network. In local tests the loot, the suit's wear, the market lights and the progress of «El último pozo» (The Last Well) matched. Each player keeps their own backpack, health and trades. Opening suitcases at the same time and reconnecting on two PCs still need testing."],
   "paneles-habitaciones": ["Panels for every room", "Try different finishes in the bunker. You can choose aged wood, galvanized steel or leave the wall bare. Each room keeps its own style."],
   "rafagas-temporal": ["Gusts during the storm", "On the surface we're testing changes to the number and movement of particles so you can tell when the wind picks up during the storm."],
-  "valle-v2": ["El Valle in third person", "Switch the camera with V on the surface and F9 underground. The explorer carries equipped items in their hands. We're still adjusting the poses and grips for tools and supplies."],
   "regreso-al-valle": ["Getting back after a fall", "The map and a beam of light help you recover your things. We're testing getting out of the river, the stairs, the respawn points and returning to a clear area after saving and reloading."],
   "perro-lobo": ["The P24 wolfdog", "Heal him, give him drinking water and food. He can follow you or sit and wait. A paw print on the map lets you find him. The single-player test kept the bond and the waiting spot after loading the game."],
   "perro-rutas": ["Traveling with the wolfdog", "The dog matches his pace to the distance. We still need to thoroughly test how he catches up if he falls behind, his warning when predators are near, shorelines and entering the bunker."],
@@ -776,7 +879,11 @@ window.EN = {
  },
 
  medios: {
-  "personajes": "The four characters you can choose",
+  "camara-clasica": "Classic view on the trail",
+  "camara-hombro": "The same trail over the shoulder",
+  "camara-carrera": "Running through the valley",
+  "camara-perfil": "Side view of the explorer",
+  "personajes": "The four characters in the December prototype",
   "j17-rueda": "The swamp house and its water wheel",
   "j17-hogar": "Inside the J-17 laboratory",
   "pension": "The porch of Ana's guesthouse",

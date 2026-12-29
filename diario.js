@@ -1,19 +1,110 @@
 const revision = "01e388bc-0deb-4315-bdd9-a2575de6e0a6";
 
-const version = "0.2.14";
+const version = "0.2.19";
 
 const entradas = [
   {
+    "id": "camara-al-hombro",
+    "fecha": "2026-12-29",
+    "tipo": "Jugabilidad",
+    "foto": "camara-hombro",
+    "titulo": "El valle desde el hombro",
+    "resumen": "Mira el mismo sendero con las dos cámaras del playtest 0.2.19. ¿Con cuál empezarías la partida?",
+    "texto": [
+      "Al correr, tu personaje queda a un lado y ves el camino por delante. Al entrar en una cabaña, la cámara se acerca al hombro para que sigas viendo al personaje. Tú decides cuándo pasar a primera persona con V.",
+      "En Esc → Opciones → Tercera persona puedes elegir Al hombro o Clásica y ajustar la distancia y la altura. Mantén Alt para mirar alrededor mientras caminas.",
+      "Fíjate en el giro del segundo seis. ¿La cámara te sigue a tiempo o la notas demasiado suave? Cuéntanos qué vista prefieres en #ideas-y-sugerencias de Discord."
+    ],
+    "comparar": true
+  },
+  {
+    "id": "luki-al-atardecer",
+    "fecha": "2026-12-29",
+    "tipo": "Jugabilidad",
+    "foto": "trote",
+    "titulo": "Luki llega corriendo",
+    "resumen": "El sol se pone a las diez de la noche. Si sigues fuera, presta oído a los búhos.",
+    "texto": [
+      "En el playtest 0.2.19 suavizamos la luz del mediodía y el reflejo de la nieve. Puedes ajustar el brillo en Opciones. Al caer la noche hay más animales y se oyen búhos.",
+      "Ahora eliges la cara y el cuerpo por separado. Al buscar objetos ves las dos manos en acción y cuando Luki viene a tu encuentro lo hace a la carrera.",
+      "También cerramos una pequeña rendija de luz en la entrada del refugio y retiramos la hierba que flotaba sobre el borde."
+    ]
+  },
+  {
+    "id": "tres-cepillos",
+    "fecha": "2026-12-28",
+    "tipo": "Jugabilidad",
+    "foto": "domo-granja",
+    "titulo": "Tres cepillos para el domo",
+    "resumen": "En pruebas para el juego completo. El cepillo que fabricas cambia con cada paso de la restauración.",
+    "texto": [
+      "Empiezas con madera y cuerda. Al limpiar el segundo cristal, el cepillo rústico pasa a su versión restaurada. Cuando recuperas la corriente con el P‑72, desbloqueas el modelo HELIOS.",
+      "En la prueba cooperativa la mejora es compartida. Si alguien termina ese segundo cristal, los dos pueden usar la nueva herramienta.",
+      "Después de una tormenta puedes volver para pulir los cristales con HELIOS. Si prefieres salir a explorar, tus cultivos siguen creciendo."
+    ],
+    "cepillos": true
+  },
+  {
+    "id": "sonidos-del-valle",
+    "fecha": "2026-12-28",
+    "tipo": "Jugabilidad",
+    "foto": "p24-claro",
+    "titulo": "El valle se oye distinto",
+    "resumen": "En el playtest 0.2.18, escucha lo que pasa a tu alrededor desde los primeros pasos.",
+    "texto": [
+      "La partida empieza a ras de la hierba, frente a la puerta de HELIOS‑7. Una vez dentro del valle puedes reconocer los pasos, el movimiento de una puerta y la radio. Los animales también tienen voz.",
+      "Al nadar o caer, el sonido acompaña el movimiento. Un golpe, la salud baja y una misión cumplida tienen señales distintas para que puedas mantener la vista en el camino."
+    ]
+  },
+  {
+    "id": "mando-en-el-valle",
+    "fecha": "2026-12-28",
+    "tipo": "Jugabilidad",
+    "foto": "camara-perfil",
+    "titulo": "Un toque, una acción",
+    "resumen": "Mejoras para jugar con mando en Windows y probar los controles de la ROG Ally.",
+    "texto": [
+      "En la 0.2.17 corregimos el botón A para que al confirmar una opción no se activara también la siguiente. La cruceta ya avanza de una en una y el juego puede leer el mando desde Windows si no lo reconoce a la primera.",
+      "En la 0.2.19 puedes caminar con las flechas. Si usas una ROG Ally, abre la pausa para comprobar si llegan las pulsaciones o si los controles están actuando como ratón."
+    ]
+  },
+  {
+    "id": "doce-nidos",
+    "fecha": "2026-12-27",
+    "tipo": "Jugabilidad",
+    "foto": "j17-rueda",
+    "titulo": "Un patio para doce gallinas",
+    "resumen": "El playtest esconde ocho nidos y un huevo. En la versión completa estamos probando una búsqueda más larga.",
+    "texto": [
+      "En el primer capítulo hay un huevo que puedes llevar a la incubadora de J‑17. Si ya conociste a Rayito, has visto el comienzo de esta historia.",
+      "En la versión interna hay doce nidos, un patio para las gallinas y un diario donde seguir la búsqueda. Completar la colección tiene premio.",
+      "También estamos probando el inicio del capítulo con dos jugadores. El playtest público sigue siendo para una persona."
+    ]
+  },
+  {
+    "id": "valle-mas-ligero",
+    "fecha": "2026-12-26",
+    "tipo": "Jugabilidad",
+    "foto": "hogar",
+    "titulo": "Un valle más ligero",
+    "resumen": "Una opción gráfica para equipos modestos y una descarga más pequeña en la 0.2.16.",
+    "texto": [
+      "Con la 0.2.15 añadimos la calidad Mínima y simplificamos lo que se dibuja a distancia. Si te cuesta mantener el ritmo al cruzar el bosque, prueba ese ajuste.",
+      "En la 0.2.16 el archivo de descarga bajó de 2,26 a 1,59 GB. Son las medidas de esa versión. Consulta #anuncios en Discord para localizar la descarga vigente.",
+      "También puedes soltar objetos desde la mochila y girar las paredes interiores con la rueda del ratón antes de colocarlas.",
+      "Bajo tierra, el refugio se oscurece a medida que bajas. Lleva una lámpara antes de abrir otra galería."
+    ]
+  },
+  {
     "id": "playtest-26-diciembre",
-    "fecha": "2026-12-23",
+    "fecha": "2026-12-26",
     "tipo": "Jugabilidad",
     "foto": "luki-campamento",
-    "titulo": "Este sábado se juega KOVA",
-    "resumen": "El 26 de diciembre abrimos el valle a los primeros jugadores. Las inscripciones ya están abiertas.",
+    "titulo": "Abrimos el primer capítulo",
+    "resumen": "El 26 de diciembre abrimos el valle a los primeros jugadores.",
     "texto": [
-      "Buscamos personas que quieran jugar y contarnos la verdad: qué se entiende, dónde se pierden y en qué momento se divierten.",
-      "Para participar necesitas un PC con Windows de 64 bits. Deja tu correo en la sección Playtest de esta página. Si hay una plaza para ti, te enviaremos una invitación.",
-      "En nuestro Discord puedes conocer a los demás jugadores y avisarnos si algo falla. KOVA sigue en desarrollo, así que encontrarás cosas por pulir."
+      "La descarga para PC con Windows de 64 bits está en #anuncios de nuestro Discord. El primer capítulo se juega en solitario y en español.",
+      "¿En qué momento te perdiste? ¿Qué hiciste al oír la primera alerta? Cuéntanos tu experiencia en #ideas-y-sugerencias."
     ]
   },
   {
@@ -22,11 +113,11 @@ const entradas = [
     "tipo": "Jugabilidad",
     "foto": "crea-personaje",
     "titulo": "¿Quién llega al valle?",
-    "resumen": "Niño, niña, hombre o mujer. Ahora eliges quién sobrevive al accidente.",
+    "resumen": "Así probamos las primeras opciones para personalizar a quien sobrevive al accidente.",
     "texto": [
       "Al empezar una partida puedes crear tu personaje: hay seis peinados, colores para el pelo, la piel, los ojos y la camisa, y un sombrero que puedes llevar puesto o guardar.",
       "El color de piel que elijas se ve también en tus manos cuando juegas en primera persona. Si cambias de idea, puedes modificar tu aspecto desde la pausa sin perder el progreso.",
-      "Lo estamos probando en la versión interna. El vídeo del comienzo todavía muestra siempre a Liam."
+      "Estas imágenes son del prototipo de diciembre. Desde la 0.2.19 la cara y el cuerpo se eligen por separado."
     ],
     "fotos": [
       "personajes"
@@ -706,8 +797,28 @@ const entradas = [
 
 const medios = [
   [
+    "camara-clasica",
+    "Vista clásica en el sendero",
+    "Valle"
+  ],
+  [
+    "camara-hombro",
+    "El mismo sendero al hombro",
+    "Valle"
+  ],
+  [
+    "camara-carrera",
+    "A la carrera por el valle",
+    "Valle"
+  ],
+  [
+    "camara-perfil",
+    "El personaje de perfil",
+    "Valle"
+  ],
+  [
     "personajes",
-    "Los cuatro personajes que puedes elegir",
+    "Los cuatro personajes del prototipo de diciembre",
     "Valle"
   ],
   [
@@ -1091,6 +1202,18 @@ const etapas = [
         "Los muebles, adornos, filtros y depósitos tienen iconos y vistas de construcción que muestran el modelo que vas a colocar.",
         "base",
         "hogar-kova"
+      ],
+      [
+        "Cámara y controles",
+        "Alterna entre la vista clásica y la cámara al hombro. Ajusta la altura, la distancia y el brillo.",
+        "valle",
+        "valle-v2"
+      ],
+      [
+        "Un valle de sonidos",
+        "Escucha los pasos, la radio, los animales y las señales de salud baja.",
+        "valle",
+        "voz-valle"
       ]
     ]
   ],
@@ -1098,7 +1221,7 @@ const etapas = [
     "En pruebas",
     "CircleDot",
     [
-  [
+      [
         "El claro de P24",
         "Estamos probando los árboles talables, la visibilidad de los accesos y la fluidez al girar la cámara en el campamento.",
         "valle",
@@ -1165,12 +1288,6 @@ const etapas = [
         "rafagas-temporal"
       ],
       [
-        "El Valle en tercera persona",
-        "Alterna la cámara con V en la superficie y F9 bajo tierra. El explorador lleva en las manos los objetos equipados. Seguimos ajustando las posturas y los agarres de herramientas y suministros.",
-        "valle",
-        "valle-v2"
-      ],
-      [
         "El regreso tras una caída",
         "El mapa y una señal de luz te ayudan a recuperar tus cosas. Estamos probando la salida del río, las escaleras, los lugares de reaparición y el regreso a una zona despejada tras guardar y volver a entrar.",
         "valle",
@@ -1187,6 +1304,18 @@ const etapas = [
         "El perro adapta el paso a la distancia. Queda probar a fondo la recuperación si se queda atrás, el aviso ante depredadores, las orillas y la entrada al búnker.",
         "valle",
         "perro-rutas"
+      ],
+      [
+        "El cepillo del domo",
+        "Comparte las mejoras del cepillo y pule los cristales después de una tormenta si te apetece.",
+        "valle",
+        "cepillo-p72"
+      ],
+      [
+        "El patio de las gallinas",
+        "Estamos probando doce nidos, un diario de búsqueda y una recompensa.",
+        "valle",
+        "doce-nidos"
       ]
     ]
   ],
