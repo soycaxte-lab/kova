@@ -8,6 +8,15 @@
 // Lo que no esté aquí se muestra en español; nada se rompe.
 window.EN = {
  textos: {
+  "KOVA Lite": "KOVA Lite",
+  "Playtest en desarrollo": "PC development build",
+  "Prueba para iPhone anunciada en Discord el 28 de diciembre a través de TestFlight.": "iPhone test announced on Discord on December 28 via TestFlight.",
+  "En el taller": "In the works",
+  "Probamos las voces del valle y la jaula con campana en la versión interna.": "We’re testing the voices and the cage in our internal build.",
+  "KOVA Lite en iPhone": "KOVA Lite on iPhone",
+  "Prueba para una persona en horizontal mediante TestFlight.": "A single-player landscape test through TestFlight.",
+  "Las voces del valle": "Voices of the valley",
+  "HELIOS da prioridad a las alertas. Las voces tienen subtítulos y volumen propio.": "HELIOS warnings take priority. Voices have subtitles and a separate volume control.",
   "Cámara y controles": "Camera and controls",
   "Alterna entre la vista clásica y la cámara al hombro. Ajusta la altura, la distancia y el brillo.": "Switch between classic and over-the-shoulder views. Adjust height, distance and brightness.",
   "Un valle de sonidos": "Sounds of the valley",
@@ -23,7 +32,7 @@ window.EN = {
   "Compara el mismo sendero y mira cómo gira la cámara al correr. ¿Qué vista dejarías por defecto?": "Compare the same trail and see how the camera turns as you run. Which view would you set as the default?",
   "Opina en Discord": "Join the discussion on Discord",
   "Ver los ajustes": "See camera settings",
-  "Cambios del playtest": "Playtest changes",
+  "Versiones y pruebas": "Builds and playtests",
   "Vista al hombro, ajustes de cámara y brillo, y controles para ROG Ally.": "Shoulder view, camera and brightness settings, and ROG Ally controls.",
   "Sonidos de animales, pasos, radio y agua. Nueva entrada a HELIOS‑7.": "Animal calls, footsteps, radio and water sounds. A new opening at HELIOS‑7.",
   "El botón A confirma una sola opción por pulsación.": "The A button confirms one choice per press.",
@@ -33,8 +42,8 @@ window.EN = {
   "Del cepillo rústico al HELIOS": "From the rustic brush to HELIOS",
   "Rústico": "Rustic",
   "Restaurado": "Restored",
-  "La versión que puedes descargar está en #anuncios de Discord.": "Check #anuncios on Discord for the current download.",
-  "Versión del playtest": "Playtest build",
+  "Consulta #anuncios en Discord para descargar el playtest de Windows. El anuncio no especifica la versión.": "See #anuncios on Discord for the Windows playtest download. The announcement doesn’t specify a build number.",
+  "Playtest de PC en desarrollo": "PC playtest in development",
   "Leer el diario": "Read the devlog",
   // --- Página nueva (dic 2026) ---
   "Ir al contenido": "Skip to content",
@@ -163,18 +172,18 @@ window.EN = {
   "Luki crece": "Luki grows up",
   "Entrena su olfato y prepárale su rincón en el búnker.": "Train his nose and set up his own corner in the bunker.",
   "El patio de las gallinas": "The chicken yard",
-  "Estamos probando doce nidos, un diario de búsqueda y una recompensa.": "We’re testing twelve nests, a field journal and a reward.",
+  "Probamos doce nidos, un diario de búsqueda, una recompensa y una jaula con campana. Falta que entren las gallinas silvestres.": "We’re testing twelve nests, a field journal, a reward and a cage with a bell. Wild chickens still need to learn to enter it.",
   "Así va cada parte del juego": "How each part of the game is going",
   "Playtest abierto · Primer capítulo": "Playtest open · First chapter",
   "Juega el playtest": "Play the playtest",
-  "El playtest ya está abierto": "The playtest is open",
-  "Ya puedes jugar el primer capítulo. La descarga está en el canal #anuncios de nuestro Discord. Conoce a Luki y cuéntanos cómo fue tu primera tormenta.": "You can play the first chapter now. The download is in the #anuncios (announcements) channel on our Discord. Meet Luki and tell us how your first storm went.",
+  "Prueba KOVA en PC o iPhone": "Try KOVA on PC or iPhone",
+  "En #anuncios de Discord encontrarás la descarga para Windows y la invitación a KOVA Lite para iPhone. Abre la invitación desde el teléfono con TestFlight instalado.": "In #anuncios (announcements) on Discord, you’ll find the Windows download and the KOVA Lite invitation for iPhone. Install TestFlight and open the invitation on your phone.",
   "Uno excava la galería. El otro conecta las luces. El playtest actual se juega en solitario; el modo para dos sigue en pruebas para la beta.": "One digs the tunnel. The other wires up the lights. The current playtest is single-player; two-player mode is still being tested for the beta.",
-  "Para PC con Windows 10 u 11 de 64 bits y tarjeta gráfica dedicada. Es una versión de prueba y puede fallar.": "For PCs with 64-bit Windows 10 or 11 and a dedicated graphics card. The game is in Spanish for now. This is a test build, so things may break.",
-  "Descargar en Discord": "Download on Discord",
+  "PC con Windows 10 u 11 de 64 bits y gráfica dedicada. En iPhone, juega en horizontal. Ambas pruebas son para una persona.": "PC requires 64-bit Windows 10 or 11 and a dedicated graphics card. On iPhone, play in landscape. Both tests are single-player.",
+  "Ver enlaces en Discord": "Find links on Discord",
   "Ver qué viene después": "See what comes next",
   "El playtest ya está abierto en PC con Windows de 64 bits: la descarga está en nuestro Discord. Después vendrá la beta oficial, que queremos lanzar en Steam. Todavía no hay fecha.": "The playtest is open now on 64-bit Windows PCs: the download is on our Discord. The official beta comes after that, and we want to launch it on Steam. There is no date yet.",
-  "El playtest de KOVA para PC ya está abierto. Conoce a Luki y sobrevive a tu primera tormenta.": "The KOVA playtest for PC is open. Meet Luki and survive your first storm.",
+  "Consulta en Discord la descarga del playtest de Windows y la invitación a KOVA Lite para iPhone.": "Visit Discord for the Windows playtest download and the KOVA Lite invitation for iPhone.",
   "Del playtest a la beta oficial y al juego completo: nuevos biomas, tormentas de nieve, inundaciones y más. Mira lo que viene en KOVA.": "From the playtest to the official beta and the full game: new biomes, snowstorms, floods and more. See what is coming to KOVA.",
 
   // --- Roadmap ---
@@ -297,7 +306,7 @@ window.EN = {
 
   // --- Compartir ---
   "El vuelo 72 se parte sobre el valle. Entre los restos del avión y la próxima tormenta, una señal de radio te pone sobre la pista de HELIOS‑7. Descubre la historia.": "Flight 72 breaks apart over the valley. Between the wreckage and the next storm, a radio signal puts you on the trail of HELIOS‑7. Discover the story.",
-  "Playtest para PC": "PC playtest",
+  "Pruebas para PC y iPhone": "PC and iPhone playtests",
   "Entre los pinos del campamento P24 te espera Luki, el perro lobo. ¿Qué le enseñarías primero? Descubre el valle, el mercado y la vida bajo tierra antes de que llegue la tormenta.": "Luki the wolfdog is waiting for you among the pines of Camp P24. What would you teach him first? Discover the valley, the market and life underground before the storm arrives.",
   "#KOVA #DesarrolloIndie": "#KOVA #IndieDev",
   "Compartir playtest": "Share the playtest",
@@ -328,6 +337,33 @@ window.EN = {
  },
 
  entradas: {
+  "voces-del-valle": {
+    "titulo": "HELIOS cuts in",
+    "resumen": "What does the valley sound like when a storm rolls in? Listen to HELIOS, Venus and Viktor in this 18-second preview.",
+    "texto": [
+      "In an internal test, Venus greeted us just as a storm warning came in. HELIOS cut in and finished the warning, even when we tried talking to Viktor.",
+      "We’re testing 26 lines in Spanish and four sound effects. They include messages from Flight 72, lab recordings and greetings at the market. Under Esc → Opciones (Options) → Volumen de voces (Voice volume), you can turn voices all the way down and still read the Spanish subtitles.",
+      "In this sample, HELIOS says, “A strong storm is approaching. Return to your shelter and close the hatch.” Venus explains why she grows crops in buckets, and Viktor offers to check the seams of your suit."
+    ],
+    "sonido": "Internal test · Spanish audio · HELIOS, Venus and Viktor"
+  },
+  "campana-del-corral": {
+    "titulo": "One ring in the chicken yard",
+    "resumen": "Lettuce seeds, a door and a lantern. Here’s how we’re testing the new chicken trap.",
+    "texto": [
+      "In our internal build, we can craft the cage, set it in the grass and bait it with lettuce seeds. When we test the trigger, the door drops, the bell rings once and the lantern turns green.",
+      "Load a save with the door already closed and the lantern stays green, but the bell stays quiet. That way you only hear the bell when the door actually drops.",
+      "We still need to get wild chickens to approach the bait and walk in on their own. The trap isn’t in the playtest."
+    ]
+  },
+  "kova-lite-iphone": {
+    "titulo": "KOVA Lite on iPhone",
+    "resumen": "We announced a single-player test on TestFlight. Turn your phone sideways to play.",
+    "texto": [
+      "On December 28 we shared the KOVA Lite invitation in #anuncios (announcements) on Discord. Install Apple’s TestFlight app and open the invitation on your iPhone. The Windows playtest has a separate download.",
+      "If the game closes or your phone runs hot, please send a screenshot through TestFlight with your iPhone model and what you were doing. The picture in this entry shows the valley on PC."
+    ]
+  },
   "camara-al-hombro": {
     "titulo": "Over the shoulder in the valley",
     "resumen": "See the same trail through both cameras in playtest 0.2.19. Which would you start with?",
@@ -834,9 +870,17 @@ window.EN = {
     "The dome brush",
     "Share brush upgrades and polish the panes after a storm whenever you like."
   ],
+  "kova-lite-iphone": [
+    "KOVA Lite on iPhone",
+    "A single-player landscape test through TestFlight."
+  ],
+  "voces-del-valle": [
+    "Voices of the valley",
+    "HELIOS warnings take priority. Voices have subtitles and a separate volume control."
+  ],
   "doce-nidos": [
     "The chicken yard",
-    "We’re testing twelve nests, a field journal and a reward."
+    "We’re testing twelve nests, a field journal, a reward and a cage with a bell. Wild chickens still need to learn to enter it."
   ],
   "exploracion": ["Explore the valley", "Follow the mission on the map, mark routes and listen to the howls to tell packs apart. At outpost P24-B you can salvage parts from the generator with the wrench. If you die, open the map with M and look for «Tus cosas» (Your things) to recover what you lost."],
   "excavacion": ["Dig and reinforce", "Dig out rooms and connect floors with stairs. Use B to find and place pieces. The hammer reinforces walls and armors partitions."],

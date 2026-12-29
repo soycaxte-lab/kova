@@ -1,8 +1,36 @@
-const revision = "01e388bc-0deb-4315-bdd9-a2575de6e0a6";
+const revision = "689da4ca-2fe7-4526-ad40-771acdd162d6";
 
 const version = "0.2.19";
 
 const entradas = [
+  {
+    "id": "voces-del-valle",
+    "fecha": "2026-12-29",
+    "tipo": "Diario de desarrollo",
+    "foto": "tormenta",
+    "titulo": "HELIOS interrumpe la conversación",
+    "resumen": "¿Cómo suena el valle cuando se acerca una tormenta? Escucha a HELIOS, Venus y Viktor en 18 segundos.",
+    "texto": [
+      "En una prueba interna, Venus nos saludó justo antes de una alerta. HELIOS tomó la palabra y el aviso se oyó entero, incluso cuando intentamos hablar con Viktor.",
+      "Estamos probando 26 frases en español y cuatro efectos. Hay mensajes del vuelo 72, grabaciones del laboratorio y saludos en el mercado. En Esc → Opciones → Volumen de voces puedes bajar las voces a cero y seguir leyendo los subtítulos.",
+      "HELIOS avisa «Se aproxima una tormenta fuerte. Vuelve al refugio y cierra la escotilla». Venus cuenta por qué cultiva en cubetas y Viktor se ofrece a revisar las costuras de tu traje."
+    ],
+    "sonido": "Prueba interna · HELIOS, Venus y Viktor",
+    "audio": "voces-del-valle"
+  },
+  {
+    "id": "campana-del-corral",
+    "fecha": "2026-12-29",
+    "tipo": "Diario de desarrollo",
+    "foto": "domo-granja",
+    "titulo": "Una campanada en el corral",
+    "resumen": "Semillas de lechuga, una puerta y un farol. Así estamos probando la jaula para las gallinas.",
+    "texto": [
+      "En la versión interna ya podemos fabricar la jaula, colocarla en la hierba y cebarla con semillas de lechuga. Al probar el cierre, la puerta cae, la campana suena una vez y el farol cambia a verde.",
+      "Si vuelves a cargar la partida con la puerta cerrada, el farol sigue verde y la campana se queda en silencio. Así sabes cuándo se acaba de cerrar.",
+      "Aún falta que las gallinas silvestres se acerquen al cebo y entren por su cuenta. La jaula sigue fuera del playtest."
+    ]
+  },
   {
     "id": "camara-al-hombro",
     "fecha": "2026-12-29",
@@ -28,6 +56,18 @@ const entradas = [
       "En el playtest 0.2.19 suavizamos la luz del mediodía y el reflejo de la nieve. Puedes ajustar el brillo en Opciones. Al caer la noche hay más animales y se oyen búhos.",
       "Ahora eliges la cara y el cuerpo por separado. Al buscar objetos ves las dos manos en acción y cuando Luki viene a tu encuentro lo hace a la carrera.",
       "También cerramos una pequeña rendija de luz en la entrada del refugio y retiramos la hierba que flotaba sobre el borde."
+    ]
+  },
+  {
+    "id": "kova-lite-iphone",
+    "fecha": "2026-12-28",
+    "tipo": "Diario de desarrollo",
+    "foto": "bahia",
+    "titulo": "KOVA Lite en iPhone",
+    "resumen": "Anunciamos una prueba para una persona en TestFlight. Se juega con el teléfono en horizontal.",
+    "texto": [
+      "El 28 de diciembre compartimos el enlace de KOVA Lite en #anuncios de Discord. Para consultar la invitación, instala TestFlight de Apple y abre el enlace desde tu iPhone. La prueba de Windows tiene su propia descarga.",
+      "Si el juego se cierra o el teléfono se calienta, envíanos una captura desde TestFlight con el modelo de iPhone y lo que estabas haciendo. La imagen de esta entrada muestra el valle en PC."
     ]
   },
   {
@@ -1222,6 +1262,18 @@ const etapas = [
     "CircleDot",
     [
       [
+        "KOVA Lite en iPhone",
+        "Prueba para una persona en horizontal mediante TestFlight.",
+        "valle",
+        "kova-lite-iphone"
+      ],
+      [
+        "Las voces del valle",
+        "HELIOS da prioridad a las alertas. Las voces tienen subtítulos y volumen propio.",
+        "helios",
+        "voces-del-valle"
+      ],
+      [
         "El claro de P24",
         "Estamos probando los árboles talables, la visibilidad de los accesos y la fluidez al girar la cámara en el campamento.",
         "valle",
@@ -1313,7 +1365,7 @@ const etapas = [
       ],
       [
         "El patio de las gallinas",
-        "Estamos probando doce nidos, un diario de búsqueda y una recompensa.",
+        "Probamos doce nidos, un diario de búsqueda, una recompensa y una jaula con campana. Falta que entren las gallinas silvestres.",
         "valle",
         "doce-nidos"
       ]

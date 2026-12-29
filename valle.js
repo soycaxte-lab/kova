@@ -94,7 +94,7 @@ $('#more').onclick=()=>{full=!full;posts()};
 small.addEventListener('change',moreLabel);
 posts();
 const detail=([title,desc],ic='')=>`<details><summary>${ic?icon(ic):''}${esc(title)}${icon('ChevronDown')}</summary><p>${esc(desc)}</p></details>`;
-$('#version').textContent=T('Versión del playtest')+' '+version;
+$('#version').textContent=T('Playtest de PC en desarrollo')+' '+version;
 const fechaAvance=entradas.map(p=>p.fecha).sort().at(-1);
 if(fechaAvance){
  const sello=$('#ruta time');
@@ -263,11 +263,11 @@ function share(){
  const p=entradas.find(x=>location.hash==='#entrada/'+x.id);
  const pub=/^https?:$/.test(location.protocol)&&!/^localhost$|^127\.|^0\.|^192\.168\.|^10\.|^172\.(1[6-9]|2\d|3[01])\.|^\[::1\]$|\.local$/i.test(location.hostname);
  const section=$('nav a[aria-current]')?.hash;
- const topic=section==='#playtest'?['playtest',T('El playtest de KOVA para PC ya está abierto. Conoce a Luki y sobrevive a tu primera tormenta.')]:
+ const topic=section==='#playtest'?['playtest',T('Consulta en Discord la descarga del playtest de Windows y la invitación a KOVA Lite para iPhone.')]:
   section==='#ruta'?['roadmap',T('Del playtest a la beta oficial y al juego completo: nuevos biomas, tormentas de nieve, inundaciones y más. Mira lo que viene en KOVA.')]:
   section==='#historia'?['historia',T('El vuelo 72 se parte sobre el valle. Entre los restos del avión y la próxima tormenta, una señal de radio te pone sobre la pista de HELIOS‑7. Descubre la historia.')]:null;
  const url=location.origin+location.pathname+'?lang='+IDIOMA+(p||!topic?location.hash:section);
- const msg=p?'KOVA — '+p.titulo+'\n\n'+p.resumen:topic?'KOVA — '+T(section==='#playtest'?'Playtest para PC':section==='#ruta'?'Roadmap':'La historia')+'\n\n'+topic[1]:'KOVA\n\n'+T('Entre los pinos del campamento P24 te espera Luki, el perro lobo. ¿Qué le enseñarías primero? Descubre el valle, el mercado y la vida bajo tierra antes de que llegue la tormenta.')+'\n\n'+T('#KOVA #DesarrolloIndie');
+ const msg=p?'KOVA — '+p.titulo+'\n\n'+p.resumen:topic?'KOVA — '+T(section==='#playtest'?'Pruebas para PC y iPhone':section==='#ruta'?'Roadmap':'La historia')+'\n\n'+topic[1]:'KOVA\n\n'+T('Entre los pinos del campamento P24 te espera Luki, el perro lobo. ¿Qué le enseñarías primero? Descubre el valle, el mercado y la vida bajo tierra antes de que llegue la tormenta.')+'\n\n'+T('#KOVA #DesarrolloIndie');
  modal('share-dialog',`<section class="sharebox"><h3 id="modalTitle">${T('Compartir '+(p?'entrada':topic?.[0]||'proyecto'))}</h3><p>${T(pub?'Copia el texto y el enlace para compartirlos.':'Copia el texto para tus redes. Esta vista local no tiene un enlace público.')}</p><textarea id="message" aria-label="${T('Texto para compartir')}" rows="6">${esc(msg+(pub?'\n\n'+url:''))}</textarea><button class="btn primary" data-action="copiar">${icon('Copy')}${T('Copiar texto')}</button></section>`);
 }
 document.addEventListener('click',async e=>{
