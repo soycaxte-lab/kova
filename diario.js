@@ -1,8 +1,35 @@
-const revision = "689da4ca-2fe7-4526-ad40-771acdd162d6";
+const revision = "897ab03e-4c3b-4cc4-84b6-7916d41e332b";
 
 const version = "0.2.19";
 
 const entradas = [
+  {
+    "id": "del-prado-al-gallinero",
+    "fecha": "2026-12-30",
+    "tipo": "Diario de desarrollo",
+    "foto": "manantial",
+    "titulo": "¿Desayuno o pollito?",
+    "resumen": "En la prueba interna, cada amanecer trae una decisión. Puedes llevarte los huevos o dejar uno en el nido.",
+    "texto": [
+      "Si corres detrás de una gallina mutada, lo más probable es que la pierdas. Se asusta con el ruido y corre más que tú. Puedes agacharte para observarla o dejar semillas de lechuga en la jaula y alejarte.",
+      "También puedes esperar junto a un manantial que hayas restaurado. Si la gallina bebe, se cura y deja de huir. Puedes llevarla al gallinero si queda sitio.",
+      "Las adultas que acoges ponen huevos al amanecer. Puedes comerlos o dejar que empollen uno durante seis horas del valle. Cuando el pollito crezca, también pondrá huevos.",
+      "Estamos probando esta crianza en la versión interna 0.3.4. La incubadora de J‑17 sigue reservada para los huevos mutados de los nidos escondidos."
+    ]
+  },
+  {
+    "id": "botas-en-la-cuesta",
+    "fecha": "2026-12-30",
+    "tipo": "Diario de desarrollo",
+    "foto": "camara-carrera",
+    "titulo": "Fíjate en las botas",
+    "resumen": "Al subir una cuesta, un pie puede quedar más alto que el otro. También cambia la zancada cuando pasas del trote a la carrera.",
+    "texto": [
+      "En las pruebas de movimiento, cada bota se inclina según el suelo que tiene debajo. La punta y el talón se apoyan a distinta altura. En el búnker mantenemos el apoyo anterior.",
+      "Al acelerar, el personaje pasa de caminar a trotar y correr sin reiniciar el paso. También estamos probando cómo avanza agachado y cómo mueve las piernas al bucear. En la superficie conserva la misma brazada.",
+      "Estos cambios llegaron después de la versión interna 0.3.4. La imagen es de una prueba anterior de cámara. ¿Dónde notas más el movimiento al jugar, en una pendiente o al cambiar de ritmo?"
+    ]
+  },
   {
     "id": "voces-del-valle",
     "fecha": "2026-12-29",
@@ -28,7 +55,7 @@ const entradas = [
     "texto": [
       "En la versión interna ya podemos fabricar la jaula, colocarla en la hierba y cebarla con semillas de lechuga. Al probar el cierre, la puerta cae, la campana suena una vez y el farol cambia a verde.",
       "Si vuelves a cargar la partida con la puerta cerrada, el farol sigue verde y la campana se queda en silencio. Así sabes cuándo se acaba de cerrar.",
-      "Aún falta que las gallinas silvestres se acerquen al cebo y entren por su cuenta. La jaula sigue fuera del playtest."
+      "Actualización del 30 de diciembre. En las pruebas internas, las gallinas silvestres ya entran por su cuenta si te alejas del cebo. Puedes soltarlas o curarlas y llevarlas al gallinero. La jaula sigue fuera del playtest."
     ]
   },
   {
@@ -1268,6 +1295,12 @@ const etapas = [
         "kova-lite-iphone"
       ],
       [
+        "El paso en las pendientes",
+        "Las botas se adaptan a la cuesta y la zancada cambia con la velocidad. También probamos cómo caminas agachado y cómo pateas al bucear.",
+        "valle",
+        "botas-en-la-cuesta"
+      ],
+      [
         "Las voces del valle",
         "HELIOS da prioridad a las alertas. Las voces tienen subtítulos y volumen propio.",
         "helios",
@@ -1365,7 +1398,7 @@ const etapas = [
       ],
       [
         "El patio de las gallinas",
-        "Probamos doce nidos, un diario de búsqueda, una recompensa y una jaula con campana. Falta que entren las gallinas silvestres.",
+        "Las gallinas silvestres ya entran en la jaula. Puedes acogerlas tras curarlas y dejar un huevo en el nido para que nazca un pollito.",
         "valle",
         "doce-nidos"
       ]

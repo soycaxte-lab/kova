@@ -8,11 +8,14 @@
 // Lo que no esté aquí se muestra en español; nada se rompe.
 window.EN = {
  textos: {
+  "El paso en las pendientes": "Footing on slopes",
+  "Las botas se adaptan a la cuesta y la zancada cambia con la velocidad. También probamos cómo caminas agachado y cómo pateas al bucear.": "Boots follow the slope and your stride changes with your speed. We’re also testing crouch walking and underwater kicks.",
+  "Gallinas silvestres, huevos para comer o incubar y pollo para asar en la fogata. Las voces de HELIOS, el vuelo 72, J‑17 y el mercado tienen subtítulos en español.": "Wild hens, eggs to eat or hatch, and chicken to roast over the campfire. HELIOS, Flight 72, J‑17 and market dialogue have Spanish subtitles.",
   "KOVA Lite": "KOVA Lite",
   "Playtest en desarrollo": "PC development build",
   "Prueba para iPhone anunciada en Discord el 28 de diciembre a través de TestFlight.": "iPhone test announced on Discord on December 28 via TestFlight.",
   "En el taller": "In the works",
-  "Probamos las voces del valle y la jaula con campana en la versión interna.": "We’re testing the voices and the cage in our internal build.",
+  "Después de la 0.3.4 empezamos a probar nuevos movimientos al caminar, correr, agacharnos y bucear.": "After 0.3.4 we started testing new walking, running, crouching and diving animations.",
   "KOVA Lite en iPhone": "KOVA Lite on iPhone",
   "Prueba para una persona en horizontal mediante TestFlight.": "A single-player landscape test through TestFlight.",
   "Las voces del valle": "Voices of the valley",
@@ -172,7 +175,7 @@ window.EN = {
   "Luki crece": "Luki grows up",
   "Entrena su olfato y prepárale su rincón en el búnker.": "Train his nose and set up his own corner in the bunker.",
   "El patio de las gallinas": "The chicken yard",
-  "Probamos doce nidos, un diario de búsqueda, una recompensa y una jaula con campana. Falta que entren las gallinas silvestres.": "We’re testing twelve nests, a field journal, a reward and a cage with a bell. Wild chickens still need to learn to enter it.",
+  "Las gallinas silvestres ya entran en la jaula. Puedes acogerlas tras curarlas y dejar un huevo en el nido para que nazca un pollito.": "Wild hens now walk into the cage. You can take them in once they recover and leave an egg in the nest to hatch.",
   "Así va cada parte del juego": "How each part of the game is going",
   "Playtest abierto · Primer capítulo": "Playtest open · First chapter",
   "Juega el playtest": "Play the playtest",
@@ -337,6 +340,25 @@ window.EN = {
  },
 
  entradas: {
+  "del-prado-al-gallinero": {
+    "titulo": "Breakfast or a chick?",
+    "resumen": "In our internal build, every sunrise brings a choice. Take the eggs with you or leave one in the nest.",
+    "texto": [
+      "Chase a mutated hen and you’ll probably lose her. Noise scares her, and she can outrun you. Crouch to watch her or bait the cage with lettuce seeds and walk away.",
+      "You can also wait by a spring you’ve restored. If she takes a drink, she recovers and stops running away. You can take her to the coop if there’s room.",
+      "The adult hens you take in lay eggs at dawn. Eat the eggs or leave one in the nest for six hours of valley time. Once the chick grows up, she’ll lay eggs too.",
+      "We’re testing this in internal build 0.3.4. The incubator at J‑17 is still for mutated eggs found in hidden nests."
+    ]
+  },
+  "botas-en-la-cuesta": {
+    "titulo": "Watch your boots",
+    "resumen": "Walk uphill and one boot can land higher than the other. Your stride changes too as you go from a jog to a run.",
+    "texto": [
+      "In our movement tests, each boot tilts to match the ground beneath it. The toe and heel can rest at different heights. Inside the bunker, the previous foot placement still applies.",
+      "As you pick up speed, your character moves from a walk to a jog and then a run without breaking stride. We’re also testing a new crouch walk and underwater kick. The swimming stroke at the surface stays the same.",
+      "These changes came after internal build 0.3.4. The image is from an earlier camera test. Where do you notice movement most when playing, on a slope or when changing pace?"
+    ]
+  },
   "voces-del-valle": {
     "titulo": "HELIOS cuts in",
     "resumen": "What does the valley sound like when a storm rolls in? Listen to HELIOS, Venus and Viktor in this 18-second preview.",
@@ -353,7 +375,7 @@ window.EN = {
     "texto": [
       "In our internal build, we can craft the cage, set it in the grass and bait it with lettuce seeds. When we test the trigger, the door drops, the bell rings once and the lantern turns green.",
       "Load a save with the door already closed and the lantern stays green, but the bell stays quiet. That way you only hear the bell when the door actually drops.",
-      "We still need to get wild chickens to approach the bait and walk in on their own. The trap isn’t in the playtest."
+      "December 30 update. In our internal tests, wild hens now walk into the cage on their own if you step away from the bait. You can release them or cure them and bring them to the coop. The trap isn’t in the playtest."
     ]
   },
   "kova-lite-iphone": {
@@ -874,13 +896,17 @@ window.EN = {
     "KOVA Lite on iPhone",
     "A single-player landscape test through TestFlight."
   ],
+  "botas-en-la-cuesta": [
+    "Footing on slopes",
+    "Boots follow the slope and your stride changes with your speed. We’re also testing crouch walking and underwater kicks."
+  ],
   "voces-del-valle": [
     "Voices of the valley",
     "HELIOS warnings take priority. Voices have subtitles and a separate volume control."
   ],
   "doce-nidos": [
     "The chicken yard",
-    "We’re testing twelve nests, a field journal, a reward and a cage with a bell. Wild chickens still need to learn to enter it."
+    "Wild hens now walk into the cage. You can take them in once they recover and leave an egg in the nest to hatch."
   ],
   "exploracion": ["Explore the valley", "Follow the mission on the map, mark routes and listen to the howls to tell packs apart. At outpost P24-B you can salvage parts from the generator with the wrench. If you die, open the map with M and look for «Tus cosas» (Your things) to recover what you lost."],
   "excavacion": ["Dig and reinforce", "Dig out rooms and connect floors with stairs. Use B to find and place pieces. The hammer reinforces walls and armors partitions."],
