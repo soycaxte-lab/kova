@@ -21,6 +21,7 @@ window.EN = {
   "Playtest en desarrollo": "PC development build",
   "Prueba para iPhone anunciada en Discord el 28 de diciembre a través de TestFlight.": "iPhone test announced on Discord on December 28 via TestFlight.",
   "En el taller": "In the works",
+  "También probamos nuevas opciones para personalizar a Liam y a su compañera. En Windows, la instalación de prueba ocupa 265 MiB menos tras ajustar las texturas.": "We’re also testing new ways to customize Liam and his companion. On Windows, the test installation takes up 265 MiB less disk space after the texture changes.",
   "Después de la 0.3.4 empezamos a probar la caseta de la escotilla, las visitas durante la tormenta, la voltereta para esquivar y nuevos movimientos al caminar, correr, agacharnos y bucear.": "After 0.3.4 we started testing the hut over the hatch, visitors during storms, a dodge roll and new walking, running, crouching and diving animations.",
   "KOVA Lite en iPhone": "KOVA Lite on iPhone",
   "Prueba para una persona en horizontal mediante TestFlight.": "A single-player landscape test through TestFlight.",
@@ -383,6 +384,24 @@ window.EN = {
       "We’ve redone the cabin by the river inside and out. It has a dock with fishing rods, a porch with plants and, inside, a stove next to the desk.",
       "Getting out of the water has changed as well. Your character now walks up the bank. Before, it looked like floating.",
       "The new cabin is in internal testing. Where would you sit to watch the afternoon go by, the porch or the dock?"
+    ]
+  },
+  "una-calle-mas-ligera": {
+    "titulo": "A walk through town, 265 MiB lighter",
+    "resumen": "To see where we could save disk space on Windows, we took a closer look at the blue pickup and the rocks by the road.",
+    "texto": [
+      "We tried lowering the resolution of the paint on the vehicles. Up close, some of the detail was gone. We saw the same thing with the moss on the rocks, so we kept the original resolution for both.",
+      "Elsewhere, we could scale down 97 textures that give surfaces their depth and finish. We kept the colors of the houses, vehicles and terrain intact.",
+      "We compared two test installations on Windows. The new one took up 265 MiB less disk space. This screenshot comes from that test. We still need to measure the size of the next download."
+    ]
+  },
+  "vuelve-liam": {
+    "titulo": "Liam is back, freckles optional",
+    "resumen": "The little explorer from the trailer and his companion are back. Now you can even pick the color of their boots.",
+    "texto": [
+      "In the character creator we’re testing, the first option for each feature keeps the familiar face. Try changing the eyebrows, nose or smile. Add a few freckles, a whole lot of them or a bandage.",
+      "You can pick separate colors for your hat, pants and boots. Put the hat on and your hair tucks under the brim.",
+      "The picture comes from the original trailer. These changes are still in internal testing. What would make your character easy to spot from a distance?"
     ]
   },
   "del-prado-al-gallinero": {
@@ -925,6 +944,14 @@ window.EN = {
  },
 
  ruta: {
+  "vuelve-liam": [
+    "Liam and his companion",
+    "Pick facial features and mix and match the colors of your hat, pants and boots."
+  ],
+  "una-calle-mas-ligera": [
+    "Disk space on Windows",
+    "We’re comparing textures up close and measuring how much space the valley takes up after installation."
+  ],
   "techo-sobre-la-escotilla": [
     "Building on the surface",
     "Put up a hut over the hatch, piece by piece. Storms wear it down, and you can repair it or reinforce it with metal."

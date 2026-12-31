@@ -68,6 +68,32 @@ const entradas = [
     ]
   },
   {
+    "id": "una-calle-mas-ligera",
+    "fecha": "2026-12-31",
+    "tipo": "Diario de desarrollo",
+    "foto": "calle-del-valle",
+    "titulo": "Una vuelta por el pueblo, 265 MiB menos",
+    "resumen": "Para ver dónde podíamos ahorrar espacio en Windows, nos acercamos a la camioneta azul y a las rocas del camino.",
+    "texto": [
+      "Probamos a bajar la resolución de la pintura de los vehículos. De cerca se perdían detalles. Nos pasó algo parecido con el musgo de las rocas, así que en ambos casos conservamos la resolución original.",
+      "En otros sitios pudimos reducir 97 texturas que controlan el relieve y el acabado de las superficies. Dejamos intactos los colores de las casas, los vehículos y el terreno.",
+      "Al comparar dos instalaciones de prueba en Windows, la nueva ocupó 265 MiB menos en disco. La captura es de esa prueba. El tamaño de la próxima descarga aún está por medir."
+    ]
+  },
+  {
+    "id": "vuelve-liam",
+    "fecha": "2026-12-30",
+    "tipo": "Diario de desarrollo",
+    "foto": "portada-liam",
+    "titulo": "Vuelve Liam, con o sin pecas",
+    "resumen": "Recuperamos al pequeño explorador del tráiler y a su compañera. Ahora puedes elegir hasta el color de las botas.",
+    "texto": [
+      "En el creador de personajes que estamos probando, la primera opción de cada rasgo conserva la cara de siempre. Prueba a cambiar las cejas, la nariz o la sonrisa. Puedes añadir unas pocas pecas, un montón o una tirita.",
+      "El sombrero, el pantalón y las botas tienen colores independientes. Si te pones el sombrero, el pelo se acomoda debajo del ala.",
+      "La imagen es del tráiler original. Estos cambios siguen en pruebas internas. ¿Qué detalle haría que reconocieras a tu personaje de lejos?"
+    ]
+  },
+  {
     "id": "del-prado-al-gallinero",
     "fecha": "2026-12-30",
     "tipo": "Diario de desarrollo",
@@ -1404,6 +1430,18 @@ const etapas = [
         "Rueda hacia un lado cuando embista el búfalo y contraataca mientras está aturdido.",
         "valle",
         "rueda-a-tiempo"
+      ],
+      [
+        "Liam y su compañera",
+        "Elige los rasgos de la cara y combina los colores del sombrero, el pantalón y las botas.",
+        "valle",
+        "vuelve-liam"
+      ],
+      [
+        "Espacio en disco en Windows",
+        "Comparamos las texturas de cerca y medimos cuánto ocupa el valle una vez instalado.",
+        "valle",
+        "una-calle-mas-ligera"
       ],
       [
         "KOVA Lite en iPhone",
