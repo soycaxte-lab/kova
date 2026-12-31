@@ -8,6 +8,12 @@
 // Lo que no esté aquí se muestra en español; nada se rompe.
 window.EN = {
  textos: {
+  "Construir en la superficie": "Building on the surface",
+  "Levanta una caseta sobre la escotilla, pieza a pieza. Las tormentas la gastan y puedes repararla o reforzarla con metal.": "Put up a hut over the hatch, piece by piece. Storms wear it down, and you can repair it or reinforce it with metal.",
+  "Visitas en la tormenta": "Visitors in the storm",
+  "Un animal llama a la puerta. Mira por la mirilla y decide si le abres.": "An animal knocks at the door. Look through the peephole and decide whether to let it in.",
+  "Esquivar a tiempo": "Dodging in time",
+  "Rueda hacia un lado cuando embista el búfalo y contraataca mientras está aturdido.": "Roll aside when the buffalo charges and strike back while it’s dazed.",
   "El paso en las pendientes": "Footing on slopes",
   "Las botas se adaptan a la cuesta y la zancada cambia con la velocidad. También probamos cómo caminas agachado y cómo pateas al bucear.": "Boots follow the slope and your stride changes with your speed. We’re also testing crouch walking and underwater kicks.",
   "Gallinas silvestres, huevos para comer o incubar y pollo para asar en la fogata. Las voces de HELIOS, el vuelo 72, J‑17 y el mercado tienen subtítulos en español.": "Wild hens, eggs to eat or hatch, and chicken to roast over the campfire. HELIOS, Flight 72, J‑17 and market dialogue have Spanish subtitles.",
@@ -15,7 +21,7 @@ window.EN = {
   "Playtest en desarrollo": "PC development build",
   "Prueba para iPhone anunciada en Discord el 28 de diciembre a través de TestFlight.": "iPhone test announced on Discord on December 28 via TestFlight.",
   "En el taller": "In the works",
-  "Después de la 0.3.4 empezamos a probar nuevos movimientos al caminar, correr, agacharnos y bucear.": "After 0.3.4 we started testing new walking, running, crouching and diving animations.",
+  "Después de la 0.3.4 empezamos a probar la caseta de la escotilla, las visitas durante la tormenta, la voltereta para esquivar y nuevos movimientos al caminar, correr, agacharnos y bucear.": "After 0.3.4 we started testing the hut over the hatch, visitors during storms, a dodge roll and new walking, running, crouching and diving animations.",
   "KOVA Lite en iPhone": "KOVA Lite on iPhone",
   "Prueba para una persona en horizontal mediante TestFlight.": "A single-player landscape test through TestFlight.",
   "Las voces del valle": "Voices of the valley",
@@ -340,6 +346,45 @@ window.EN = {
  },
 
  entradas: {
+  "techo-sobre-la-escotilla": {
+    "titulo": "A roof over the hatch",
+    "resumen": "Until now we’ve been building underground. In the official beta you’ll also be able to put up a hut on the surface, piece by piece.",
+    "texto": [
+      "Walk up to the hatch with your hammer and pick a piece. There are floors, walls, windows, a door and a roof. You see where each one will go before you spend any planks.",
+      "Storms wear down the wood and lightning strikes it. When a piece can’t take any more, it breaks and leaves a gap. Once the storm passes, repair it with planks or reinforce it with metal plates, which hold up much better.",
+      "The hut won’t shelter you from the storm. When it’s closed, it keeps the bunker air clean even if you leave the hatch open. You can also install a shower to wash off toxicity before heading down.",
+      "For now you can build around the hatch, and we’re testing it in our internal build. It’s coming with the official beta, which has no date yet. What’s the first thing you’d build up there?"
+    ]
+  },
+  "alguien-llama-a-la-puerta": {
+    "titulo": "Someone’s at the door",
+    "resumen": "In the middle of a storm, down in the bunker, you hear knocking above. Who could it be?",
+    "texto": [
+      "Climb up to the hut and look through the peephole. It might be a hen, or a bear that can’t stop shivering. It’s up to you whether to open.",
+      "Let them in and they’ll lie down and sleep until the storm is over. In one test the hen climbed onto the bear’s back and they spent the night together.",
+      "In the morning they leave. The next day you might find some fish by the door.",
+      "Visits are in internal testing, for single-player games only for now. They’re coming with the official beta. Would you open the door?"
+    ]
+  },
+  "rueda-a-tiempo": {
+    "titulo": "Roll before it hits",
+    "resumen": "The buffalo no longer runs right through you. Stay put and it knocks you down. Get out of the way in time and it’s the one left dazed.",
+    "texto": [
+      "Tap twice to one side to roll. On the ROG Ally, tilt the stick and press A.",
+      "Dodge the charge and the buffalo is dazed for a moment, so you can strike back. A number shows how much damage you deal and take.",
+      "Falls have changed too. You don’t fall the same way when you’re hit from the front as from behind, and now you can hear every hit.",
+      "These changes are in internal testing and will arrive with the official beta. Which animal would you like to try them on first?"
+    ]
+  },
+  "faroles-en-el-rio": {
+    "titulo": "Lanterns on the river",
+    "resumen": "A dock with a boat, a porch hung with lanterns and a warm stove. This is the new fisherman’s cabin.",
+    "texto": [
+      "We’ve redone the cabin by the river inside and out. It has a dock with fishing rods, a porch with plants and, inside, a stove next to the desk.",
+      "Getting out of the water has changed as well. Your character now walks up the bank. Before, it looked like floating.",
+      "The new cabin is in internal testing. Where would you sit to watch the afternoon go by, the porch or the dock?"
+    ]
+  },
   "del-prado-al-gallinero": {
     "titulo": "Breakfast or a chick?",
     "resumen": "In our internal build, every sunrise brings a choice. Take the eggs with you or leave one in the nest.",
@@ -880,6 +925,18 @@ window.EN = {
  },
 
  ruta: {
+  "techo-sobre-la-escotilla": [
+    "Building on the surface",
+    "Put up a hut over the hatch, piece by piece. Storms wear it down, and you can repair it or reinforce it with metal."
+  ],
+  "alguien-llama-a-la-puerta": [
+    "Visitors in the storm",
+    "An animal knocks at the door. Look through the peephole and decide whether to let it in."
+  ],
+  "rueda-a-tiempo": [
+    "Dodging in time",
+    "Roll aside when the buffalo charges and strike back while it’s dazed."
+  ],
   "valle-v2": [
     "Camera and controls",
     "Switch between classic and over-the-shoulder views. Adjust height, distance and brightness."
@@ -949,6 +1006,13 @@ window.EN = {
  },
 
  medios: {
+  "caseta-escotilla": "The hut over the hatch",
+  "caseta-tormenta": "The wood after the lightning",
+  "caseta-visita": "A night together",
+  "caseta-llega": "A bear by the hut",
+  "esquiva-bufalo": "A well-timed roll",
+  "cabana-rio": "The fisherman’s cabin",
+  "cabana-dentro": "An afternoon by the stove",
   "camara-clasica": "Classic view on the trail",
   "camara-hombro": "The same trail over the shoulder",
   "camara-carrera": "Running through the valley",

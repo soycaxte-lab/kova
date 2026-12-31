@@ -1,8 +1,72 @@
-const revision = "897ab03e-4c3b-4cc4-84b6-7916d41e332b";
+const revision = "6bf3e608-d3d3-4fee-92d2-ac1f924a94ac";
 
 const version = "0.2.19";
 
 const entradas = [
+  {
+    "id": "techo-sobre-la-escotilla",
+    "fecha": "2026-12-31",
+    "tipo": "Diario de desarrollo",
+    "foto": "caseta-escotilla",
+    "fotos": [
+      "caseta-tormenta"
+    ],
+    "titulo": "Un techo sobre la escotilla",
+    "resumen": "Hasta ahora construíamos bajo tierra. En la beta oficial también podrás levantar una caseta arriba, pieza a pieza.",
+    "texto": [
+      "Acércate a la escotilla con el martillo y elige una pieza. Hay piso, paredes, ventanas, puerta y techo. Antes de gastar las tablas ves dónde va a quedar cada una.",
+      "Las tormentas gastan la madera y los rayos la golpean. Si una pieza no aguanta más, se rompe y deja el hueco. Cuando pase el temporal puedes repararla con tablas o reforzarla con placas de metal, que resisten mucho mejor.",
+      "La caseta no te protege de la tormenta. Cerrada, mantiene limpio el aire del búnker aunque dejes abierta la escotilla. También puedes instalar una ducha para quitarte la toxicidad antes de bajar.",
+      "Por ahora se construye alrededor de la escotilla y lo estamos probando en la versión interna. Llegará con la beta oficial, que todavía no tiene fecha. ¿Qué es lo primero que construirías arriba?"
+    ]
+  },
+  {
+    "id": "alguien-llama-a-la-puerta",
+    "fecha": "2026-12-31",
+    "tipo": "Diario de desarrollo",
+    "foto": "caseta-visita",
+    "fotos": [
+      "caseta-llega"
+    ],
+    "titulo": "Alguien llama a la puerta",
+    "resumen": "En plena tormenta, desde el búnker, oyes unos golpes arriba. ¿Quién puede ser?",
+    "texto": [
+      "Sube a la caseta y mira por la mirilla. Puede ser una gallina o un oso que está temblando. Tú decides si abres.",
+      "Si les dejas entrar, se tumban a dormir hasta que pase la tormenta. En una prueba la gallina se subió al lomo del oso y pasaron la noche juntos.",
+      "Por la mañana se marchan. Quizá al día siguiente encuentres pescado junto a la puerta.",
+      "Las visitas están en pruebas internas, por ahora en las partidas de una persona. Llegarán con la beta oficial. ¿Tú abrirías?"
+    ]
+  },
+  {
+    "id": "rueda-a-tiempo",
+    "fecha": "2026-12-31",
+    "tipo": "Diario de desarrollo",
+    "foto": "esquiva-bufalo",
+    "titulo": "Rueda antes de que llegue",
+    "resumen": "El búfalo ya no te atraviesa. Si no te apartas, te tumba. Si te apartas a tiempo, el que se queda mareado es él.",
+    "texto": [
+      "Pulsa dos veces hacia un lado para rodar. En la ROG Ally, inclina la palanca y pulsa A.",
+      "Si esquivas la embestida, el búfalo se queda aturdido un momento y puedes contraatacar. Un número te dice cuánto daño haces y cuánto recibes.",
+      "También cambian las caídas. No caes igual si te golpean de frente que por la espalda, y ahora cada golpe se oye.",
+      "Estos cambios están en pruebas internas y llegarán con la beta oficial. ¿Con qué animal te gustaría probarlos primero?"
+    ]
+  },
+  {
+    "id": "faroles-en-el-rio",
+    "fecha": "2026-12-31",
+    "tipo": "Diario de desarrollo",
+    "foto": "cabana-rio",
+    "fotos": [
+      "cabana-dentro"
+    ],
+    "titulo": "Faroles en el río",
+    "resumen": "Un muelle con su bote, un porche con faroles y una estufa encendida. Así queda la cabaña del pescador.",
+    "texto": [
+      "Hemos renovado la cabaña del río por dentro y por fuera. Tiene un muelle con cañas, un porche con plantas y, dentro, una estufa junto a la mesa de trabajo.",
+      "También cambia la forma de salir del agua. Ahora el personaje sube la orilla caminando. Antes parecía que flotaba.",
+      "La nueva cabaña está en pruebas internas. ¿Dónde te sentarías a ver pasar la tarde, en el porche o en el muelle?"
+    ]
+  },
   {
     "id": "del-prado-al-gallinero",
     "fecha": "2026-12-30",
@@ -864,6 +928,41 @@ const entradas = [
 
 const medios = [
   [
+    "caseta-escotilla",
+    "La caseta sobre la escotilla",
+    "Búnker"
+  ],
+  [
+    "caseta-tormenta",
+    "La madera después de los rayos",
+    "Búnker"
+  ],
+  [
+    "caseta-visita",
+    "Una noche compartida",
+    "Valle"
+  ],
+  [
+    "caseta-llega",
+    "Un oso junto a la caseta",
+    "Valle"
+  ],
+  [
+    "esquiva-bufalo",
+    "Una voltereta a tiempo",
+    "Valle"
+  ],
+  [
+    "cabana-rio",
+    "La cabaña del pescador",
+    "Valle"
+  ],
+  [
+    "cabana-dentro",
+    "Una tarde junto a la estufa",
+    "Valle"
+  ],
+  [
     "camara-clasica",
     "Vista clásica en el sendero",
     "Valle"
@@ -1288,6 +1387,24 @@ const etapas = [
     "En pruebas",
     "CircleDot",
     [
+      [
+        "Construir en la superficie",
+        "Levanta una caseta sobre la escotilla, pieza a pieza. Las tormentas la gastan y puedes repararla o reforzarla con metal.",
+        "base",
+        "techo-sobre-la-escotilla"
+      ],
+      [
+        "Visitas en la tormenta",
+        "Un animal llama a la puerta. Mira por la mirilla y decide si le abres.",
+        "valle",
+        "alguien-llama-a-la-puerta"
+      ],
+      [
+        "Esquivar a tiempo",
+        "Rueda hacia un lado cuando embista el búfalo y contraataca mientras está aturdido.",
+        "valle",
+        "rueda-a-tiempo"
+      ],
       [
         "KOVA Lite en iPhone",
         "Prueba para una persona en horizontal mediante TestFlight.",
