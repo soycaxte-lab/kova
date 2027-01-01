@@ -25,11 +25,11 @@
 <link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css?v=kova29a">
 <script src="iconos.js?v=kova8" defer></script>
-<script src="ingles.js?v=kova31b" defer></script>
-<script src="diario.js?v=kova31b" defer></script>
+<script src="ingles.js?v=kova32a" defer></script>
+<script src="diario.js?v=kova32a" defer></script>
 <script src="crafteo.js?v=valle25" defer></script>
 <script src="idioma.js?v=en2" defer></script>
-<script src="valle.js?v=kova29b" defer></script>
+<script src="valle.js?v=kova30a" defer></script>
 <script src="fabricar.js?v=kova4" defer></script>
 </head>
 <body>
@@ -74,7 +74,7 @@
    <div class="camera-copy">
     <div class="meta"><b><span>Playtest en desarrollo</span> · 0.2.19</b><time datetime="2026-12-29">29 / 12 / 2026</time></div>
     <h2 id="cam-title">Elige tu vista del valle</h2>
-    <p>Compara el mismo sendero y mira cómo gira la cámara al correr. ¿Qué vista dejarías por defecto?</p>
+    <p>Compara las dos vistas del sendero. En la encuesta de Discord, 4 de 5 personas prefirieron empezar con la cámara al hombro.</p>
     <div class="camera-links"><a class="btn luz" href="https://discord.gg/GxBXBzqAqT" target="_blank" rel="noopener noreferrer"><i data-icon="MessageCircle"></i>Opina en Discord</a>
     <a class="more" href="#entrada/camara-al-hombro">Ver los ajustes<i data-icon="ArrowRight"></i></a></div>
    </div>
@@ -97,10 +97,12 @@
    <p><strong>0.2.17</strong> El botón A confirma una sola opción por pulsación.</p>
    <p><strong>0.2.15 – 0.2.16</strong> Descarga más ligera y calidad Mínima para equipos modestos.</p>
    <p><strong>KOVA Lite</strong> Prueba para iPhone anunciada en Discord el 28 de diciembre a través de TestFlight.</p>
+   <p><strong>KOVA Lite en Android</strong> El 30 de diciembre anunciamos 100 plazas en #kova-android de Discord. Las invitaciones llegan por Firebase.</p>
    <p><strong>0.3.4 · <span>En pruebas internas</span></strong> Gallinas silvestres, huevos para comer o incubar y pollo para asar en la fogata. Las voces de HELIOS, el vuelo 72, J‑17 y el mercado tienen subtítulos en español.</p>
    <p><strong>0.3.3 · <span>En pruebas internas</span></strong> Domo, patio de gallinas y cooperativo para dos.</p>
    <p><strong>En el taller</strong> Después de la 0.3.4 empezamos a probar la caseta de la escotilla, las visitas durante la tormenta, la voltereta para esquivar y nuevos movimientos al caminar, correr, agacharnos y bucear.</p>
    <p><strong>En pruebas internas</strong> También probamos nuevas opciones para personalizar a Liam y a su compañera. En Windows, la instalación de prueba ocupa 265 MiB menos tras ajustar las texturas.</p>
+   <p><strong>En pruebas internas</strong> Ecos de la tormenta añade ocho pollitos, un álbum de pistas y un plano para incubar huevos en casa.</p>
    <p>Consulta #anuncios en Discord para descargar el playtest de Windows. El anuncio no especifica la versión.</p>
    <a class="more" href="#diario">Leer el diario<i data-icon="ArrowRight"></i></a>
   </details>
@@ -178,7 +180,7 @@
   <div id="posts"></div>
  </section>
  <section id="ruta" class="wrap block">
-  <div class="row"><h2>Roadmap</h2><p class="sello"><span id="version"></span> · <time datetime="2026-12">Dic 2026</time></p></div>
+  <div class="row"><h2>Roadmap</h2><p class="sello"><span id="version"></span> · <time datetime="2027-01">Ene 2027</time></p></div>
   <p class="intro camino-intro">El playtest es solo el primer capítulo. Esto es lo que viene después, y puede cambiar con lo que nos cuentes al jugar.</p>
   <ul class="camino-clave" aria-label="Estado de los objetivos"><li class="phase-0"><i data-icon="CircleCheck"></i><span>Listo</span></li><li class="phase-1"><i data-icon="CircleDot"></i><span>En pruebas</span></li><li class="phase-2"><i data-icon="CircleDashed"></i><span>En el plan</span></li></ul>
   <ol class="camino">
@@ -196,6 +198,7 @@
      <li class="phase-0"><i data-icon="CircleCheck"></i><div><h4>Tu primer refugio <span class="sr">Listo</span></h4><p>Cavas, cierras la escotilla y esperas a que pase la tormenta tóxica.</p></div></li>
      <li class="phase-0"><i data-icon="CircleCheck"></i><div><h4>Luki <span class="sr">Listo</span></h4><p>Lo curas, te ganas su confianza y te acompaña.</p></div></li>
      <li class="phase-0"><i data-icon="CircleCheck"></i><div><h4>El pantano y su manantial <span class="sr">Listo</span></h4><p>Entras con máscara y limpias la primera agua del valle.</p></div></li>
+     <li class="phase-1"><i data-icon="CircleDot"></i><div><h4>KOVA Lite en Android <span class="sr">En pruebas</span></h4><p>Prueba individual por invitación de Firebase. Consulta #kova-android en Discord.</p></div></li>
      <li class="phase-1"><i data-icon="CircleDot"></i><div><h4>KOVA Lite en iPhone <span class="sr">En pruebas</span></h4><p>Prueba para una persona en horizontal mediante TestFlight.</p></div></li>
      <li class="phase-0"><i data-icon="CircleCheck"></i><div><h4>Nidos y un pollito <span class="sr">Listo</span></h4><p>Busca entre ocho nidos y lleva el huevo a J‑17 para conocer a Rayito.</p></div></li>
     </ul>
@@ -208,6 +211,7 @@
      <p>Todo el valle, abierto. Queremos lanzarla en Steam. Aún no hay fecha.</p>
     </div>
     <ul>
+     <li class="phase-1"><i data-icon="CircleDot"></i><div><h4>Ecos de la tormenta <span class="sr">En pruebas</span></h4><p>Descubre ocho pollitos en el diario y aprende a fabricar una incubadora para tu búnker.</p></div></li>
      <li class="phase-1"><i data-icon="CircleDot"></i><div><h4>Construir en la superficie <span class="sr">En pruebas</span></h4><p>Levanta una caseta sobre la escotilla, pieza a pieza. Las tormentas la gastan y puedes repararla o reforzarla con metal.</p></div></li>
      <li class="phase-1"><i data-icon="CircleDot"></i><div><h4>Visitas en la tormenta <span class="sr">En pruebas</span></h4><p>Un animal llama a la puerta. Mira por la mirilla y decide si le abres.</p></div></li>
      <li class="phase-1"><i data-icon="CircleDot"></i><div><h4>Esquivar a tiempo <span class="sr">En pruebas</span></h4><p>Rueda hacia un lado cuando embista el búfalo y contraataca mientras está aturdido.</p></div></li>
@@ -283,13 +287,13 @@
  <section id="playtest" aria-labelledby="beta-title">
   <img src="assets/luki-campamento.webp?v=kova8" loading="lazy" alt="Luki mira de frente con su pañuelo rojo, junto a la fogata y la tienda del campamento" width="2200" height="1238">
   <div class="wrap beta-copy">
-   <h2 id="beta-title">Prueba KOVA en PC o iPhone</h2>
-   <p>En #anuncios de Discord encontrarás la descarga para Windows y la invitación a KOVA Lite para iPhone. Abre la invitación desde el teléfono con TestFlight instalado.</p>
+   <h2 id="beta-title">Pruebas de KOVA en PC, iPhone y Android</h2>
+   <p>Consulta #anuncios en Discord para la descarga de Windows y la invitación de TestFlight para iPhone. En Android, revisa el formulario de #kova-android y las instrucciones de Firebase.</p>
    <div class="actions">
     <a class="btn luz" href="https://discord.gg/GxBXBzqAqT" target="_blank" rel="noopener noreferrer"><i data-icon="MessageCircle"></i>Ver enlaces en Discord</a>
     <a class="btn claro" href="#ruta">Ver qué viene después</a>
    </div>
-   <p class="nota">PC con Windows 10 u 11 de 64 bits y gráfica dedicada. En iPhone, juega en horizontal. Ambas pruebas son para una persona.</p>
+   <p class="nota">PC con Windows 10 u 11 de 64 bits y gráfica dedicada. En móvil, juega en horizontal. Las tres pruebas son para una persona.</p>
   </div>
  </section>
 </main>

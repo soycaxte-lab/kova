@@ -4,6 +4,21 @@ const version = "0.2.19";
 
 const entradas = [
   {
+    "id": "ecos-de-la-tormenta",
+    "fecha": "2027-01-01",
+    "tipo": "Diario de desarrollo",
+    "foto": "incubadora-bunker",
+    "titulo": "Ocho pollitos por descubrir",
+    "resumen": "¿Qué pollito saldrá esta vez? En las pruebas internas de Ecos de la tormenta, lo que pasa fuera del cascarón influye en lo que nace dentro.",
+    "texto": [
+      "En J‑17, prueba a cambiar la temperatura de la incubadora. Luego acércate con una muestra del valle en la mano y espera unos segundos. ¿Y si vuelves con las manos vacías en plena tormenta?",
+      "El plumaje te da una pista. Para descubrir el don de cada pollito hay que dar con las condiciones de incubación adecuadas. Uno de ellos puede ayudar a que los cultivos cercanos crezcan más rápido.",
+      "Abre el diario con J y busca el álbum Ecos de la tormenta. Al principio verás ocho siluetas, su rareza y una pista para cada una. Cada descubrimiento revela una historia. Si completas las ocho fichas, hay un premio exclusivo.",
+      "También estamos probando un plano para fabricar la incubadora en la mesa de trabajo y llevarla a casa. La foto es de una prueba en el búnker. Solo puedes incubar un huevo a la vez en todo el valle.",
+      "Todo esto sigue en pruebas internas. ¿Dónde pondrías tu incubadora?"
+    ]
+  },
+  {
     "id": "techo-sobre-la-escotilla",
     "fecha": "2026-12-31",
     "tipo": "Diario de desarrollo",
@@ -81,6 +96,18 @@ const entradas = [
     ]
   },
   {
+    "id": "kova-lite-android",
+    "fecha": "2026-12-30",
+    "tipo": "Diario de desarrollo",
+    "foto": "luki-campamento",
+    "titulo": "KOVA Lite en Android",
+    "resumen": "Anunciamos una prueba para una persona en Android. La convocatoria de 100 plazas está en el canal #kova-android de Discord.",
+    "texto": [
+      "Consulta el mensaje fijado en #kova-android para ver el formulario. Usa la misma cuenta de Google que tienes en el teléfono. Si recibes una invitación por correo de Firebase, ábrela en ese dispositivo y acéptala con esa cuenta.",
+      "La prueba anunciada requiere Android 8 o posterior. El APK pesa 1,95 GB y se juega en horizontal. Si algo falla, cuéntanos qué ocurrió, el modelo del teléfono y la versión de Android. La imagen de esta entrada es de PC."
+    ]
+  },
+  {
     "id": "vuelve-liam",
     "fecha": "2026-12-30",
     "tipo": "Diario de desarrollo",
@@ -154,11 +181,11 @@ const entradas = [
     "tipo": "Jugabilidad",
     "foto": "camara-hombro",
     "titulo": "El valle desde el hombro",
-    "resumen": "Mira el mismo sendero con las dos cámaras del playtest 0.2.19. ¿Con cuál empezarías la partida?",
+    "resumen": "Mira el mismo sendero con las dos cámaras del playtest en desarrollo 0.2.19 y descubre qué vista eligió la comunidad.",
     "texto": [
       "Al correr, tu personaje queda a un lado y ves el camino por delante. Al entrar en una cabaña, la cámara se acerca al hombro para que sigas viendo al personaje. Tú decides cuándo pasar a primera persona con V.",
       "En Esc → Opciones → Tercera persona puedes elegir Al hombro o Clásica y ajustar la distancia y la altura. Mantén Alt para mirar alrededor mientras caminas.",
-      "Fíjate en el giro del segundo seis. ¿La cámara te sigue a tiempo o la notas demasiado suave? Cuéntanos qué vista prefieres en #ideas-y-sugerencias de Discord."
+      "La encuesta de Discord cerró el 1 de enero. De cinco votos para la vista inicial, cuatro fueron para Al hombro, uno para Clásica y ninguno para una distancia intermedia. Puedes seguir eligiendo la que te resulte más cómoda."
     ],
     "comparar": true
   },
@@ -954,6 +981,11 @@ const entradas = [
 
 const medios = [
   [
+    "incubadora-bunker",
+    "Un huevo en la incubadora del búnker · Prueba interna",
+    "Búnker"
+  ],
+  [
     "caseta-escotilla",
     "La caseta sobre la escotilla",
     "Búnker"
@@ -1414,6 +1446,12 @@ const etapas = [
     "CircleDot",
     [
       [
+        "Ecos de la tormenta",
+        "Descubre ocho pollitos en el diario y aprende a fabricar una incubadora para tu búnker.",
+        "base",
+        "ecos-de-la-tormenta"
+      ],
+      [
         "Construir en la superficie",
         "Levanta una caseta sobre la escotilla, pieza a pieza. Las tormentas la gastan y puedes repararla o reforzarla con metal.",
         "base",
@@ -1442,6 +1480,12 @@ const etapas = [
         "Comparamos las texturas de cerca y medimos cuánto ocupa el valle una vez instalado.",
         "valle",
         "una-calle-mas-ligera"
+      ],
+      [
+        "KOVA Lite en Android",
+        "Prueba individual por invitación de Firebase. Consulta #kova-android en Discord.",
+        "valle",
+        "kova-lite-android"
       ],
       [
         "KOVA Lite en iPhone",

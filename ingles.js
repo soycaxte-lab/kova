@@ -8,6 +8,13 @@
 // Lo que no esté aquí se muestra en español; nada se rompe.
 window.EN = {
  textos: {
+  "Ene 2027": "Jan 2027",
+  "Ecos de la tormenta": "Ecos de la tormenta (Storm Echoes)",
+  "Descubre ocho pollitos en el diario y aprende a fabricar una incubadora para tu búnker.": "Discover eight chicks in your journal and learn to build an incubator for your bunker.",
+  "KOVA Lite en Android": "KOVA Lite on Android",
+  "Prueba individual por invitación de Firebase. Consulta #kova-android en Discord.": "Single-player test by Firebase invitation. Check #kova-android on Discord.",
+  "El 30 de diciembre anunciamos 100 plazas en #kova-android de Discord. Las invitaciones llegan por Firebase.": "On December 30 we announced 100 spots in #kova-android on Discord. Invitations go out through Firebase.",
+  "Ecos de la tormenta añade ocho pollitos, un álbum de pistas y un plano para incubar huevos en casa.": "Ecos de la tormenta (Storm Echoes) adds eight chicks, an album of clues and a blueprint for hatching eggs at home.",
   "Construir en la superficie": "Building on the surface",
   "Levanta una caseta sobre la escotilla, pieza a pieza. Las tormentas la gastan y puedes repararla o reforzarla con metal.": "Put up a hut over the hatch, piece by piece. Storms wear it down, and you can repair it or reinforce it with metal.",
   "Visitas en la tormenta": "Visitors in the storm",
@@ -39,7 +46,7 @@ window.EN = {
   "Vídeo · 12 s": "Video · 12s",
   "Comparar cámaras": "Compare cameras",
   "Elige tu vista del valle": "Find your view of the valley",
-  "Compara el mismo sendero y mira cómo gira la cámara al correr. ¿Qué vista dejarías por defecto?": "Compare the same trail and see how the camera turns as you run. Which view would you set as the default?",
+  "Compara las dos vistas del sendero. En la encuesta de Discord, 4 de 5 personas prefirieron empezar con la cámara al hombro.": "Compare the two views of the trail. In our Discord poll, 4 of 5 votes went to the over-the-shoulder view for the start of the game.",
   "Opina en Discord": "Join the discussion on Discord",
   "Ver los ajustes": "See camera settings",
   "Versiones y pruebas": "Builds and playtests",
@@ -186,14 +193,14 @@ window.EN = {
   "Así va cada parte del juego": "How each part of the game is going",
   "Playtest abierto · Primer capítulo": "Playtest open · First chapter",
   "Juega el playtest": "Play the playtest",
-  "Prueba KOVA en PC o iPhone": "Try KOVA on PC or iPhone",
-  "En #anuncios de Discord encontrarás la descarga para Windows y la invitación a KOVA Lite para iPhone. Abre la invitación desde el teléfono con TestFlight instalado.": "In #anuncios (announcements) on Discord, you’ll find the Windows download and the KOVA Lite invitation for iPhone. Install TestFlight and open the invitation on your phone.",
+  "Pruebas de KOVA en PC, iPhone y Android": "KOVA playtests on PC, iPhone and Android",
+  "Consulta #anuncios en Discord para la descarga de Windows y la invitación de TestFlight para iPhone. En Android, revisa el formulario de #kova-android y las instrucciones de Firebase.": "Check #anuncios (announcements) on Discord for the Windows download and iPhone TestFlight invitation. For Android, see #kova-android for the form and Firebase instructions.",
   "Uno excava la galería. El otro conecta las luces. El playtest actual se juega en solitario; el modo para dos sigue en pruebas para la beta.": "One digs the tunnel. The other wires up the lights. The current playtest is single-player; two-player mode is still being tested for the beta.",
-  "PC con Windows 10 u 11 de 64 bits y gráfica dedicada. En iPhone, juega en horizontal. Ambas pruebas son para una persona.": "PC requires 64-bit Windows 10 or 11 and a dedicated graphics card. On iPhone, play in landscape. Both tests are single-player.",
+  "PC con Windows 10 u 11 de 64 bits y gráfica dedicada. En móvil, juega en horizontal. Las tres pruebas son para una persona.": "PC requires 64-bit Windows 10 or 11 and a dedicated graphics card. Play in landscape on mobile. All three tests are single-player.",
   "Ver enlaces en Discord": "Find links on Discord",
   "Ver qué viene después": "See what comes next",
   "El playtest ya está abierto en PC con Windows de 64 bits: la descarga está en nuestro Discord. Después vendrá la beta oficial, que queremos lanzar en Steam. Todavía no hay fecha.": "The playtest is open now on 64-bit Windows PCs: the download is on our Discord. The official beta comes after that, and we want to launch it on Steam. There is no date yet.",
-  "Consulta en Discord la descarga del playtest de Windows y la invitación a KOVA Lite para iPhone.": "Visit Discord for the Windows playtest download and the KOVA Lite invitation for iPhone.",
+  "Consulta #anuncios en Discord para Windows y iPhone, y #kova-android para Android.": "Check #anuncios (announcements) on Discord for Windows and iPhone, and #kova-android for Android.",
   "Del playtest a la beta oficial y al juego completo: nuevos biomas, tormentas de nieve, inundaciones y más. Mira lo que viene en KOVA.": "From the playtest to the official beta and the full game: new biomes, snowstorms, floods and more. See what is coming to KOVA.",
 
   // --- Roadmap ---
@@ -316,7 +323,7 @@ window.EN = {
 
   // --- Compartir ---
   "El vuelo 72 se parte sobre el valle. Entre los restos del avión y la próxima tormenta, una señal de radio te pone sobre la pista de HELIOS‑7. Descubre la historia.": "Flight 72 breaks apart over the valley. Between the wreckage and the next storm, a radio signal puts you on the trail of HELIOS‑7. Discover the story.",
-  "Pruebas para PC y iPhone": "PC and iPhone playtests",
+  "Pruebas para PC, iPhone y Android": "PC, iPhone and Android playtests",
   "Entre los pinos del campamento P24 te espera Luki, el perro lobo. ¿Qué le enseñarías primero? Descubre el valle, el mercado y la vida bajo tierra antes de que llegue la tormenta.": "Luki the wolfdog is waiting for you among the pines of Camp P24. What would you teach him first? Discover the valley, the market and life underground before the storm arrives.",
   "#KOVA #DesarrolloIndie": "#KOVA #IndieDev",
   "Compartir playtest": "Share the playtest",
@@ -347,6 +354,17 @@ window.EN = {
  },
 
  entradas: {
+  "ecos-de-la-tormenta": {
+    "titulo": "Eight chicks to discover",
+    "resumen": "Which chick will hatch this time? In our internal tests of Ecos de la tormenta (Storm Echoes), what happens outside the shell shapes what hatches inside.",
+    "texto": [
+      "At J‑17, try adjusting the incubator’s temperature. Then stand close with a sample from the valley in your hand and wait a few seconds. What if you come back empty-handed in the middle of a storm?",
+      "The feathers give you a clue. Each chick needs the right hatching conditions to reveal its gift. One of them can help nearby crops grow faster.",
+      "Press J to open the journal and look for the Ecos de la tormenta (Storm Echoes) album. You’ll start with eight silhouettes, each with a rarity and a hint. Every discovery reveals a story. Complete all eight entries for an exclusive reward.",
+      "We’re also testing a blueprint that lets you build an incubator at the workbench and take it home. The photo shows a test in the bunker. Only one egg can incubate at a time across the valley.",
+      "All of this is still in internal testing. Where would you put your incubator?"
+    ]
+  },
   "techo-sobre-la-escotilla": {
     "titulo": "A roof over the hatch",
     "resumen": "Until now we’ve been building underground. In the official beta you’ll also be able to put up a hut on the surface, piece by piece.",
@@ -393,6 +411,14 @@ window.EN = {
       "We tried lowering the resolution of the paint on the vehicles. Up close, some of the detail was gone. We saw the same thing with the moss on the rocks, so we kept the original resolution for both.",
       "Elsewhere, we could scale down 97 textures that give surfaces their depth and finish. We kept the colors of the houses, vehicles and terrain intact.",
       "We compared two test installations on Windows. The new one took up 265 MiB less disk space. This screenshot comes from that test. We still need to measure the size of the next download."
+    ]
+  },
+  "kova-lite-android": {
+    "titulo": "KOVA Lite on Android",
+    "resumen": "We announced a single-player Android test with 100 spots in the #kova-android channel on Discord.",
+    "texto": [
+      "Look for the form in the pinned message in #kova-android. Use the Google account you use on your phone. If you get an invitation email from Firebase, open it on that device and accept it with the same account.",
+      "The announced test requires Android 8 or later. The APK is 1.95 GB and you play in landscape. If anything goes wrong, tell us what happened, your phone model and your Android version. This image is from PC."
     ]
   },
   "vuelve-liam": {
@@ -452,11 +478,11 @@ window.EN = {
   },
   "camara-al-hombro": {
     "titulo": "Over the shoulder in the valley",
-    "resumen": "See the same trail through both cameras in playtest 0.2.19. Which would you start with?",
+    "resumen": "See the same trail through both cameras in the 0.2.19 development build and find out which view the community chose.",
     "texto": [
       "Run down a trail and your character moves off center, leaving the path in view. Step inside a cabin and the camera moves closer to your shoulder so you can still see your character. Press V when you want to switch to first person.",
       "Go to Esc → Opciones (Options) → Tercera persona (Third person) to choose Al hombro (Shoulder) or Clásica (Classic) and adjust distance and height. Hold Alt to look around as you walk.",
-      "Watch the turn six seconds in. Does the camera keep up or feel a little slow? Tell us which view you prefer in #ideas-y-sugerencias on Discord."
+      "The Discord poll closed on January 1. Of the five votes for the starting view, four went to Al hombro (Shoulder), one to Clásica (Classic) and none to a distance in between. You can still choose whichever feels best."
     ]
   },
   "luki-al-atardecer": {
@@ -952,6 +978,10 @@ window.EN = {
     "Disk space on Windows",
     "We’re comparing textures up close and measuring how much space the valley takes up after installation."
   ],
+  "ecos-de-la-tormenta": [
+    "Ecos de la tormenta (Storm Echoes)",
+    "Discover eight chicks in your journal and learn to build an incubator for your bunker."
+  ],
   "techo-sobre-la-escotilla": [
     "Building on the surface",
     "Put up a hut over the hatch, piece by piece. Storms wear it down, and you can repair it or reinforce it with metal."
@@ -975,6 +1005,10 @@ window.EN = {
   "cepillo-p72": [
     "The dome brush",
     "Share brush upgrades and polish the panes after a storm whenever you like."
+  ],
+  "kova-lite-android": [
+    "KOVA Lite on Android",
+    "Single-player test by Firebase invitation. Check #kova-android on Discord."
   ],
   "kova-lite-iphone": [
     "KOVA Lite on iPhone",
@@ -1033,6 +1067,7 @@ window.EN = {
  },
 
  medios: {
+  "incubadora-bunker": "An egg in the bunker incubator · Internal test",
   "caseta-escotilla": "The hut over the hatch",
   "caseta-tormenta": "The wood after the lightning",
   "caseta-visita": "A night together",
